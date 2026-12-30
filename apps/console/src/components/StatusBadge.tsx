@@ -39,6 +39,7 @@ const META: Record<string, { label: string; tone: 'fail' | 'pass' | 'warn' | 'pe
   superseded: { label: 'Superseded', tone: 'pending', Icon: Ban },
   rejected: { label: 'Rejected', tone: 'fail', Icon: CircleX },
   budget_exhausted: { label: 'Budget exhausted', tone: 'warn', Icon: CircleAlert },
+  awaiting_evidence: { label: 'Awaiting evidence', tone: 'info', Icon: Clock3 },
   complete: { label: 'Complete', tone: 'pass', Icon: CircleCheck },
 }
 

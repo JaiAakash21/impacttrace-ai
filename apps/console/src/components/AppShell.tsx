@@ -1,19 +1,54 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { NavLink, Link } from 'react-router-dom'
-import { FlaskConical, GitBranch, ShieldCheck } from 'lucide-react'
-import { useQuery } from '@tanstack/react-query'
+import { FlaskConical, GitBranch, LogOut, ShieldCheck } from 'lucide-react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
+import { useUiStore } from '../store/uiStore'
 
 export function AppShell({ children, subtitle }: { children: ReactNode; subtitle?: ReactNode }) {
+  const qc = useQueryClient()
+  const authToken = useUiStore((s) => s.authToken)
+  const setAuthToken = useUiStore((s) => s.setAuthToken)
+
+  // Consume GitHub OAuth callback fragment token and scrub URL immediately.
+  useEffect(() => {
+    const hash = window.location.hash
+    if (hash.startsWith('#token=')) {
+      const tok = decodeURIComponent(hash.slice('#token='.length)).trim()
+      if (tok) setAuthToken(tok)
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    }
+  }, [setAuthToken])
+
   const health = useQuery({
     queryKey: ['health'],
     queryFn: api.health,
     staleTime: 30_000,
     retry: 1,
   })
-  const modeLabel = health.data?.github_app_configured
-    ? 'GitHub App ready'
-    : 'Controlled local'
+  const me = useQuery({
+    queryKey: ['auth-me', authToken],
+    queryFn: () => api.authMe(authToken),
+    enabled: Boolean(authToken),
+    retry: 0,
+  })
+  const modeLabel = health.data?.connected_mode
+    ? 'Connected GitHub'
+    : health.data?.github_app_configured
+      ? 'GitHub App ready'
+      : 'Controlled local'
+
+  async function handleLogout() {
+    if (authToken) {
+      try {
+        await api.logout(authToken)
+      } catch {
+        // clear local session regardless
+      }
+    }
+    setAuthToken(null)
+    qc.invalidateQueries()
+  }
 
   return (
     <>
@@ -32,8 +67,14 @@ export function AppShell({ children, subtitle }: { children: ReactNode; subtitle
           </nav>
           <div className="it-header-right flex items-center gap-2">
             {subtitle}
+            {me.data && !me.data.is_demo_guest && (
+              <button type="button" className="it-link-btn inline-flex items-center gap-1" onClick={handleLogout} title="Sign out">
+                <span>{me.data.name}</span>
+                <LogOut size={13} />
+              </button>
+            )}
             <span className="demo inline-flex items-center gap-1.5">
-              {health.data?.github_app_configured ? <ShieldCheck size={14} /> : <FlaskConical size={14} />}
+              {health.data?.github_app_configured || health.data?.connected_mode ? <ShieldCheck size={14} /> : <FlaskConical size={14} />}
               {health.isError ? 'API offline' : modeLabel}
             </span>
           </div>

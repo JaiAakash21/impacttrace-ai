@@ -1,5 +1,5 @@
 import { useId, useRef, useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   ArrowRight, ChevronDown, CircleAlert, CircleCheck, CircleMinus, CircleX,
@@ -34,12 +34,15 @@ function Modal({ title, close, children }: { title: string; close: () => void; c
 
 export function RunFindingPage() {
   const { runId = '' } = useParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
   const qc = useQueryClient()
   const authToken = useUiStore((s) => s.authToken)
   const [openStep, setOpenStep] = useState<number | null>(null)
   const [viewByStep, setViewByStep] = useState<Record<number, string>>({})
   const [modal, setModal] = useState<'review' | 'waiver' | null>(null)
+  const [fixDigestInput, setFixDigestInput] = useState('')
+  const [controlledVariant, setControlledVariant] = useState<'checkout_a_fixed' | 'fixed'>('checkout_a_fixed')
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
 
@@ -48,38 +51,47 @@ export function RunFindingPage() {
     queryFn: () => api.getRun(runId, authToken),
     refetchInterval: (q) => {
       const p = q.state.data?.phase
-      return p && !['complete', 'cancelled', 'superseded', 'system_error'].includes(p) ? 2000 : false
+      return p && !['complete', 'cancelled', 'superseded', 'system_error', 'awaiting_evidence'].includes(p) ? 2000 : false
     },
   })
 
   const run = runQ.data
-  const primaryFinding = run?.findings.find((f) => f.classification === 'regression')
-    ?? run?.findings.find((f) => f.classification === 'intended_change')
+  const isConnected = run?.provenance === 'connected_pull_request'
+  const isInventory = run?.repository.toLowerCase().includes('inventory') ?? false
+
+  const requestedFindingId = searchParams.get('finding')
+  const selectedFinding = run?.findings.find((item) => item.id === requestedFindingId)
+    ?? run?.findings.find((item) => item.classification === 'regression')
+    ?? run?.findings.find((item) => item.classification === 'intended_change')
     ?? run?.findings[0]
 
   const findingDetailQ = useQuery({
-    queryKey: ['finding', primaryFinding?.id],
-    queryFn: () => api.getFinding(primaryFinding!.id, authToken),
-    enabled: Boolean(primaryFinding?.id),
+    queryKey: ['finding', selectedFinding?.id],
+    queryFn: () => api.getFinding(selectedFinding!.id, authToken),
+    enabled: Boolean(selectedFinding?.id),
   })
 
   const verifyMut = useMutation({
-    mutationFn: () =>
-      api.verifyRun(runId, {
-        finding_id: primaryFinding?.id,
-        fix_digest: `checkout-a-fixed-${Date.now()}`,
-        checkout_a_variant: 'checkout_a_fixed',
-      }, authToken),
+    mutationFn: () => {
+      const digest = fixDigestInput.trim()
+      if (!digest) throw new Error('Enter the reviewed immutable fix commit SHA or artifact digest.')
+      return api.verifyRun(runId, {
+        finding_id: selectedFinding?.id,
+        fix_digest: digest,
+        checkout_a_variant: isConnected ? undefined : (isInventory ? 'fixed' : controlledVariant),
+      }, authToken)
+    },
     onSuccess: (res) => {
       setModal(null)
+      setFixDigestInput('')
       qc.invalidateQueries({ queryKey: ['runs'] })
       navigate(`/runs/${res.id}/live`)
     },
-    onError: (err) => setError(err instanceof ApiError ? err.message : 'Could not launch verification run.'),
+    onError: (err) => setError(err instanceof Error ? err.message : 'Could not launch verification run.'),
   })
 
   const replayMut = useMutation({
-    mutationFn: () => api.replayFinding(primaryFinding!.id, authToken),
+    mutationFn: () => api.replayFinding(selectedFinding!.id, authToken),
     onSuccess: (res) => {
       setNotice(`Replay queued: ${res.run_id}.`)
       qc.invalidateQueries({ queryKey: ['runs'] })
@@ -90,13 +102,13 @@ export function RunFindingPage() {
 
   const waiverMut = useMutation({
     mutationFn: (payload: { owner: string; reason: string; expires_at: string }) =>
-      api.createWaiver(primaryFinding!.id, payload, authToken),
+      api.createWaiver(selectedFinding!.id, payload, authToken),
     onSuccess: () => {
       setModal(null)
       setError('')
-      setNotice('Scoped waiver recorded with audit trail. Failed observation remains visible.')
+      setNotice('Scoped waiver recorded with audit trail. Raw failed observation remains preserved.')
       qc.invalidateQueries({ queryKey: ['run', runId] })
-      qc.invalidateQueries({ queryKey: ['finding', primaryFinding?.id] })
+      qc.invalidateQueries({ queryKey: ['finding', selectedFinding?.id] })
     },
     onError: (err) => setError(err instanceof ApiError ? err.message : 'Failed to save waiver.'),
   })
@@ -113,11 +125,10 @@ export function RunFindingPage() {
   }
 
   const fd = findingDetailQ.data
-  const f = primaryFinding
+  const f = selectedFinding
   const tone = run.decision === 'block' ? 'fail' : run.decision === 'pass' ? 'pass' : 'warn'
   const VerdictIcon = run.decision === 'block' ? OctagonX : run.decision === 'pass' ? CircleCheck : run.decision === 'hold' ? CircleAlert : TriangleAlert
 
-  // Pull paired baseline and candidate trace steps directly from real finding detail!
   const execIds = fd?.paired_execution_ids ?? []
   const baseExecId = execIds.find((id) => id.includes('-baseline-')) ?? execIds[0]
   const candExecId = execIds.find((id) => id.includes('-candidate-')) ?? execIds[2] ?? execIds[1]
@@ -127,8 +138,17 @@ export function RunFindingPage() {
   const effectiveOpen = openStep === null ? (baseSteps.length > 0 ? firstDiffIdx : null) : openStep
 
   const evalsForTarget = run.evaluations.filter((e) => !f || e.scenario_id === f.scenario_id)
-  const controlEval = run.evaluations.find((e) => e.scenario_id.includes('checkout-b') && e.classification === 'pass')
-  const baselineFaultEval = run.evaluations.find((e) => e.classification === 'baseline_fault' || e.classification === 'pre_existing')
+  const reportObj = (run.report ?? {}) as {
+    consumers?: Array<{ id: string; slug: string }>
+    policy_version?: string
+    policy_id?: string
+  }
+  const controlEval = run.evaluations.find(
+    (e) => e.classification === 'pass' && f && e.consumer_id !== f.consumer_id,
+  )
+  const baselineFaultEval = run.evaluations.find(
+    (e) => e.classification === 'baseline_fault' || e.classification === 'pre_existing',
+  )
   const proposal = fd?.repair_proposals?.[0]
   const verifiedLink = run.verification_links.find((v) => v.parent_run_id === run.id)
 
@@ -157,11 +177,34 @@ export function RunFindingPage() {
           </div>
         </div>
 
+        {run.findings.length > 1 && (
+          <div className="it-card mb-4 flex flex-wrap items-center gap-3">
+            <label className="text-xs font-semibold text-secondary" htmlFor="finding-selector">
+              Select finding ({run.findings.length} recorded)
+            </label>
+            <select
+              id="finding-selector"
+              className="it-inline-input font-mono text-xs flex-1 min-w-[200px]"
+              value={f?.id || ''}
+              onChange={(e) => {
+                setOpenStep(null)
+                setSearchParams({ finding: e.target.value })
+              }}
+            >
+              {run.findings.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.rule_id} · {item.consumer_id} · {item.scenario_id} ({item.classification.replace('_', ' ')})
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
         <section className={`verdict ${tone}`} aria-labelledby="verdict">
           <VerdictIcon size={29} strokeWidth={2.1} />
           <div>
             <h1 id="verdict">
-              <span>{run.decision_label || run.phase}:</span>{' '}
+              <span>{run.decision_label || run.phase.replace('_', ' ')}:</span>{' '}
               {f ? `${f.consumer_id} · ${f.rule_id} (${f.classification.replace('_', ' ')})` : (run.summary || `Run ${run.phase}`)}
             </h1>
             <p>{f ? f.explanation : run.summary}</p>
@@ -171,7 +214,7 @@ export function RunFindingPage() {
         <section aria-labelledby="comparison">
           <div className="comparison-title flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h2 id="comparison">{f?.consumer_id || run.repository}</h2>
-            <span>{f ? `Scenario ${f.scenario_id} · Rule ${f.rule_id}` : `Revisions ${run.base_revision} → ${run.candidate_revision}`}</span>
+            <span>{f ? `Scenario ${f.scenario_id} · Rule ${f.rule_id} (rev ${f.rule_revision})` : `Revisions ${run.base_revision} → ${run.candidate_revision}`}</span>
           </div>
           <div className="providers grid md:grid-cols-3">
             <article className="provider pass">
@@ -179,18 +222,18 @@ export function RunFindingPage() {
                 <h3>Old provider</h3>
                 <span className="badge"><CircleCheck size={15} />Baseline</span>
               </div>
-              <div className="amount">{f ? formatMoneyValue(f.baseline_observed_value) : 'Passed'}</div>
+              <div className="amount">{f ? formatMoneyValue(f.baseline_observed_value) : (run.decision === 'pass' ? 'Passed' : 'Awaiting data')}</div>
               <div className="breakdown font-mono text-xs">{run.base_revision}</div>
             </article>
-            <article className={`provider ${f?.raw_violation === 'fail' ? 'fail' : 'pass'}`}>
+            <article className={`provider ${f?.raw_violation === 'fail' ? 'fail' : f ? 'pass' : 'pending'}`}>
               <div className="flex items-center justify-between gap-2">
                 <h3>New provider</h3>
                 <span className="badge">
-                  {f?.raw_violation === 'fail' ? <CircleX size={15} /> : <CircleCheck size={15} />}
-                  {f?.raw_violation === 'fail' ? 'Fail' : 'Pass'}
+                  {f?.raw_violation === 'fail' ? <CircleX size={15} /> : f ? <CircleCheck size={15} /> : <Clock3 size={15} />}
+                  {f?.raw_violation === 'fail' ? 'Fail' : f ? 'Pass' : 'Pending'}
                 </span>
               </div>
-              <div className="amount">{f ? formatMoneyValue(f.candidate_observed_value) : 'No violation'}</div>
+              <div className="amount">{f ? formatMoneyValue(f.candidate_observed_value) : (run.decision === 'pass' ? 'No violation' : 'Unavailable')}</div>
               <div className="breakdown font-mono text-xs">{run.candidate_revision}</div>
             </article>
             <article className={`provider ${verifiedLink?.cleared ? 'pass' : 'pending'}`}>
@@ -217,7 +260,7 @@ export function RunFindingPage() {
                 <div className="it-card it-sub">
                   {f?.first_divergence
                     ? `Step ${f.first_divergence.step_index}: ${f.first_divergence.title} (${f.first_divergence.source_location})`
-                    : 'No divergent trace step recorded for this run.'}
+                    : 'Trace steps are unavailable for this run (awaiting execution or no divergent step recorded).'}
                 </div>
               ) : (
                 <ol className="steps">
@@ -273,14 +316,18 @@ export function RunFindingPage() {
                 </ol>
               )}
             </section>
-            {proposal && (
+            {proposal ? (
               <aside className="suggestion">
                 <Sparkles size={18} />
                 <div>
-                  <h3>{proposal.model_identifier.includes('no-llm') ? 'Proposed repair reference (no LLM configured)' : 'AI suggestion'}</h3>
+                  <h3>{proposal.model_identifier.includes('no-llm') ? 'Fixture reference patch (no LLM configured)' : 'AI-proposed repair'}</h3>
                   <p>{proposal.explanation}</p>
                 </div>
               </aside>
+            ) : (
+              <div className="it-card it-sub mt-4">
+                No automated repair proposal available for this finding.
+              </div>
             )}
           </div>
 
@@ -290,43 +337,53 @@ export function RunFindingPage() {
               <div className="trust-item">
                 <ShieldCheck size={19} />
                 <div>
-                  <h3>Approved rules &amp; observed ledger counts</h3>
-                  <p>Deterministic evaluator · Digest <code className="text-xs">{run.policy_digest.slice(0, 14)}…</code></p>
-                  <ol className="rules">
-                    {evalsForTarget.map((ev) => (
-                      <li key={`${ev.scenario_id}-${ev.rule_id}`}>
-                        {ev.classification === 'pass'
-                          ? <CircleCheck size={16} className="text-pass" />
-                          : <CircleX size={16} className="text-fail" />}
-                        <span>
-                          <strong>{ev.rule_id}</strong> {ev.notes}{' '}
-                          <b className={ev.classification === 'pass' ? 'text-pass' : 'text-fail'}>
-                            {ev.classification === 'pass' ? 'Passed' : ev.classification.replace('_', ' ')}
-                          </b>
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
+                  <h3>Approved rules &amp; observed evidence</h3>
+                  <p>
+                    Deterministic evaluator · Policy {reportObj.policy_version ? `v${reportObj.policy_version}` : 'frozen'} · Digest <code className="text-xs">{run.policy_digest.slice(0, 14)}…</code>
+                  </p>
+                  {evalsForTarget.length === 0 ? (
+                    <p className="text-xs text-secondary mt-2">Rule evaluations pending or unavailable.</p>
+                  ) : (
+                    <ol className="rules">
+                      {evalsForTarget.map((ev) => (
+                        <li key={`${ev.scenario_id}-${ev.rule_id}`}>
+                          {ev.classification === 'pass'
+                            ? <CircleCheck size={16} className="text-pass" />
+                            : <CircleX size={16} className="text-fail" />}
+                          <span>
+                            <strong>{ev.rule_id}</strong> {ev.notes}{' '}
+                            <b className={ev.classification === 'pass' ? 'text-pass' : 'text-fail'}>
+                              {ev.classification === 'pass' ? 'Passed' : ev.classification.replace('_', ' ')}
+                            </b>
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                 </div>
               </div>
-              {controlEval && (
-                <div className="trust-item">
-                  <CircleCheck size={18} className="text-pass" />
-                  <div>
-                    <h3>Control passed</h3>
-                    <p>{controlEval.consumer_id} ({controlEval.scenario_id}): {controlEval.notes}</p>
-                  </div>
+              <div className="trust-item">
+                <CircleCheck size={18} className={controlEval ? 'text-pass' : 'text-secondary'} />
+                <div>
+                  <h3>Control consumer</h3>
+                  <p>
+                    {controlEval
+                      ? `${controlEval.consumer_id} (${controlEval.scenario_id}): ${controlEval.notes}`
+                      : 'No passing separate control consumer recorded for this run.'}
+                  </p>
                 </div>
-              )}
-              {baselineFaultEval && (
-                <div className="trust-item">
-                  <TriangleAlert size={18} className="text-warn" />
-                  <div>
-                    <h3>{baselineFaultEval.classification === 'baseline_fault' ? 'Baseline fault isolated' : 'Pre-existing fault'}</h3>
-                    <p>{baselineFaultEval.scenario_id} ({baselineFaultEval.rule_id}): {baselineFaultEval.notes}</p>
-                  </div>
+              </div>
+              <div className="trust-item">
+                <TriangleAlert size={18} className={baselineFaultEval ? 'text-warn' : 'text-secondary'} />
+                <div>
+                  <h3>Pre-existing / baseline faults</h3>
+                  <p>
+                    {baselineFaultEval
+                      ? `${baselineFaultEval.scenario_id} (${baselineFaultEval.rule_id}): ${baselineFaultEval.notes}`
+                      : 'None recorded in this run.'}
+                  </p>
                 </div>
-              )}
+              </div>
             </div>
           </section>
         </div>
@@ -338,14 +395,15 @@ export function RunFindingPage() {
             type="button"
             className="action primary"
             disabled={!proposal}
-            onClick={() => setModal('review')}
+            onClick={() => { setError(''); setModal('review') }}
           >
             <span>Review proposed fix</span><ArrowRight size={18} />
           </button>
           <button
             type="button"
             className="action"
-            disabled={!f || replayMut.isPending}
+            disabled={!f || replayMut.isPending || isConnected}
+            title={isConnected ? 'Connected PR replays run via GitHub Actions workflow' : undefined}
             onClick={() => replayMut.mutate()}
           >
             <RotateCcw size={16} />{replayMut.isPending ? 'Queueing…' : 'Replay this case'}
@@ -354,7 +412,7 @@ export function RunFindingPage() {
             type="button"
             className="action"
             disabled={!f}
-            onClick={() => setModal('waiver')}
+            onClick={() => { setError(''); setModal('waiver') }}
           >
             <Flag size={16} />Mark as intended
           </button>
@@ -363,7 +421,7 @@ export function RunFindingPage() {
       </footer>
 
       {modal === 'review' && proposal && (
-        <Modal title="Review proposed fix" close={() => setModal(null)}>
+        <Modal title="Review proposed fix" close={() => { setModal(null); setError('') }}>
           <div className="proposal-label">
             <Sparkles size={16} />{proposal.model_identifier} · Not verified
           </div>
@@ -373,11 +431,32 @@ export function RunFindingPage() {
             <pre className="removed">- {proposal.before_snippet}</pre>
             <pre className="added">+ {proposal.after_snippet}</pre>
           </div>
+          <div className="mt-4">
+            <label className="it-field">
+              <span>{isConnected ? 'Reviewed fix commit SHA or artifact digest (required)' : 'Immutable fix digest / label (required)'}</span>
+              <input
+                value={fixDigestInput}
+                onChange={(e) => setFixDigestInput(e.target.value)}
+                className="font-mono text-xs"
+                placeholder={isConnected ? '40-char commit SHA of pushed fix' : 'e.g. sha256:... or commit SHA'}
+                required
+              />
+            </label>
+            {!isConnected && !isInventory && (
+              <label className="it-field mt-2">
+                <span>Controlled consumer variant</span>
+                <select value={controlledVariant} onChange={(e) => setControlledVariant(e.target.value as 'checkout_a_fixed' | 'fixed')}>
+                  <option value="checkout_a_fixed">checkout_a_fixed (controlled commerce repair)</option>
+                </select>
+              </label>
+            )}
+            {error && <p role="alert" className="text-fail text-xs mt-2">{error}</p>}
+          </div>
           <div className="flex flex-wrap gap-2 mt-4">
             <button
               type="button"
               className="action primary"
-              disabled={verifyMut.isPending}
+              disabled={verifyMut.isPending || !fixDigestInput.trim()}
               onClick={() => verifyMut.mutate()}
             >
               {verifyMut.isPending ? 'Queueing verification…' : 'Run linked fix verification'}

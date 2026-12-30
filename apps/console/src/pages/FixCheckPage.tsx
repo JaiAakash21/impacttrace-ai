@@ -13,7 +13,7 @@ export function FixCheckPage() {
     queryFn: () => api.getRun(runId, authToken),
     refetchInterval: (q) => {
       const p = q.state.data?.phase
-      return p && !['complete', 'cancelled', 'superseded', 'system_error'].includes(p) ? 2000 : false
+      return p && !['complete', 'cancelled', 'superseded', 'system_error', 'awaiting_evidence'].includes(p) ? 2000 : false
     },
   })
 
@@ -25,12 +25,22 @@ export function FixCheckPage() {
   const check = link?.result
   const done = run.phase === 'complete'
 
+  // Derive checklist labels strictly from run data — zero hardcoded domain or consumer labels!
+  const consumers = Array.from(new Set(run.evaluations.map((e) => e.consumer_id)))
+  const controlLabel = consumers.length > 1
+    ? `Unaffected control consumer(s) (${consumers.slice(1).join(', ')})`
+    : 'Unaffected control consumer check'
+  const effectRules = Array.from(new Set(run.evaluations.filter((e) => e.rule_id === 'R3' || e.rule_id === 'R8').map((e) => e.rule_id)))
+  const effectLabel = effectRules.length > 0
+    ? `Downstream effect integrity (${effectRules.join(', ')})`
+    : 'Observed business-effect counts'
+
   const checklist = [
     { label: 'Original failing case', ok: check?.original_case_passed },
-    { label: 'Unaffected control consumer (Checkout B)', ok: check?.control_case_passed },
-    { label: 'Alternate selection (express)', ok: check?.alternate_selection_passed },
+    { label: controlLabel, ok: check?.control_case_passed },
+    { label: 'Alternate selection / secondary scenario cases', ok: check?.alternate_selection_passed },
     { label: 'Full mandatory scenario suite', ok: check?.mandatory_suite_passed },
-    { label: 'Order, charge & fulfillment counts (R3)', ok: check?.r3_counts_verified },
+    { label: effectLabel, ok: check?.r3_counts_verified },
   ]
 
   return (
@@ -42,7 +52,7 @@ export function FixCheckPage() {
       <section className={`verdict mt-4 ${done && run.decision === 'pass' ? 'pass' : done && run.decision === 'block' ? 'fail' : 'warn'}`}>
         {done && run.decision === 'pass' ? <ShieldCheck size={28} /> : <Clock3 size={28} />}
         <div>
-          <h1><span>{done ? (run.decision_label || run.decision) : 'Running'}:</span> Fix verification run</h1>
+          <h1><span>{done ? (run.decision_label || run.decision) : run.phase.replace('_', ' ')}:</span> Fix verification run</h1>
           <p>{run.summary || `Checking linked repair ${run.id}. Parent evidence remains immutable.`}</p>
         </div>
       </section>
@@ -57,7 +67,7 @@ export function FixCheckPage() {
             <dd className="font-mono text-xs">{run.id}</dd>
             <dt>Provider versions</dt>
             <dd className="font-mono text-xs">{run.base_revision} → {run.candidate_revision}</dd>
-            <dt>Fix consumer digest</dt>
+            <dt>Reviewed fix digest</dt>
             <dd className="font-mono text-xs break-all">{link?.fix_digest || '—'}</dd>
             <dt>Report digest</dt>
             <dd className="font-mono text-xs break-all">{run.report_digest || 'Pending'}</dd>
@@ -84,37 +94,44 @@ export function FixCheckPage() {
               {check.missing_checks.map((m) => <li key={m}>{m}</li>)}
             </ul>
           )}
+          {!check && done && (
+            <p className="text-xs text-secondary mt-3">Verification checklist evidence was not attached to this run.</p>
+          )}
         </div>
       </section>
 
       <section className="it-section">
         <h2 className="mb-3">Executed rule matrix</h2>
-        <div className="it-table-wrap">
-          <table className="it-table">
-            <thead>
-              <tr>
-                <th>Scenario</th>
-                <th>Consumer</th>
-                <th>Rule</th>
-                <th>Baseline</th>
-                <th>Candidate</th>
-                <th>Result</th>
-              </tr>
-            </thead>
-            <tbody>
-              {run.evaluations.map((ev) => (
-                <tr key={`${ev.scenario_id}-${ev.rule_id}`}>
-                  <td data-label="Scenario" className="font-mono text-xs">{ev.scenario_id}</td>
-                  <td data-label="Consumer">{ev.consumer_id}</td>
-                  <td data-label="Rule" className="font-semibold">{ev.rule_id}</td>
-                  <td data-label="Baseline" className="text-xs font-mono">{formatMoneyValue(ev.baseline_observed)} ({ev.baseline_pass_count}P/{ev.baseline_fail_count}F)</td>
-                  <td data-label="Candidate" className="text-xs font-mono">{formatMoneyValue(ev.candidate_observed)} ({ev.candidate_pass_count}P/{ev.candidate_fail_count}F)</td>
-                  <td data-label="Result"><StatusBadge value={ev.classification} /></td>
+        {run.evaluations.length === 0 ? (
+          <div className="it-card it-sub">No rule evaluations recorded yet.</div>
+        ) : (
+          <div className="it-table-wrap">
+            <table className="it-table">
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Consumer</th>
+                  <th>Rule</th>
+                  <th>Baseline</th>
+                  <th>Candidate</th>
+                  <th>Result</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {run.evaluations.map((ev) => (
+                  <tr key={`${ev.scenario_id}-${ev.rule_id}`}>
+                    <td data-label="Scenario" className="font-mono text-xs">{ev.scenario_id}</td>
+                    <td data-label="Consumer">{ev.consumer_id}</td>
+                    <td data-label="Rule" className="font-semibold">{ev.rule_id}</td>
+                    <td data-label="Baseline" className="text-xs font-mono">{formatMoneyValue(ev.baseline_observed)} ({ev.baseline_pass_count}P/{ev.baseline_fail_count}F)</td>
+                    <td data-label="Candidate" className="text-xs font-mono">{formatMoneyValue(ev.candidate_observed)} ({ev.candidate_pass_count}P/{ev.candidate_fail_count}F)</td>
+                    <td data-label="Result"><StatusBadge value={ev.classification} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
     </main>
   )

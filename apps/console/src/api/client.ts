@@ -239,19 +239,46 @@ export interface HealthStatus {
   service: string
   version: string
   execution_mode: string
+  connected_mode?: boolean
+  demo_mode_enabled?: boolean
+  dev_login_enabled?: boolean
   model_adapter: string
   model_available: boolean
   github_app_configured: boolean
+  github_oauth_configured?: boolean
+}
+
+export interface AuthMe {
+  user_id: string
+  email: string
+  name: string
+  role: string
+  is_demo_guest: boolean
+  workspace: { id: string; slug: string; name: string; is_demo: boolean } | null
+}
+
+export interface ProjectSummary {
+  id: string
+  slug: string
+  name: string
+  repository: string
+  domain: string
+  adapter_kind: string
+  is_demo: boolean
 }
 
 export interface GitHubStatus {
   configured: boolean
+  oauth_configured?: boolean
   webhook_secret_configured: boolean
   app_slug: string
+  install_url?: string
   setup_status: string
   installations: Array<{
+    id?: string
     installation_id: number
     account_login: string
+    account_type?: string
     active: boolean
     permissions: Record<string, unknown>
   }>
@@ -260,9 +287,25 @@ export interface GitHubStatus {
 export interface PreflightResult {
   ready: boolean
   mode: string
+  source?: string
+  repository_full_name?: string
+  ref?: string
+  workflow_blob_sha?: string | null
   missing_prerequisites: string[]
   warnings: string[]
   config_digest: string | null
+}
+
+export interface PolicyDiffResponse {
+  policy_id: string
+  from_rev: string
+  to_rev: string
+  changes: Array<{
+    rule_id: string
+    change: 'added' | 'removed' | 'modified'
+    before: Record<string, unknown> | null
+    after: Record<string, unknown> | null
+  }>
 }
 
 async function request<T>(path: string, init?: RequestInit, token?: string | null): Promise<T> {
@@ -296,24 +339,71 @@ async function request<T>(path: string, init?: RequestInit, token?: string | nul
 
 export const api = {
   health: () => request<HealthStatus>('/health'),
-  listRuns: (params?: { verdict?: string; repository?: string; limit?: number; cursor?: string }, token?: string | null) => {
+  authMe: (token?: string | null) => request<AuthMe>('/v1/auth/me', undefined, token),
+  logout: (token?: string | null) => request<{ status: string }>('/v1/auth/logout', { method: 'POST' }, token),
+  githubOAuthLoginUrl: (redirectPath = '/') =>
+    `${API_BASE_URL}/v1/auth/github/login?redirect_path=${encodeURIComponent(redirectPath)}&format=redirect`,
+  listProjects: (token?: string | null) => request<{ items: ProjectSummary[] }>('/v1/projects', undefined, token),
+  createRun: (
+    body: {
+      project_id: string
+      base_revision: string
+      candidate_revision: string
+      pull_request_number?: number | null
+      consumer_revisions?: Record<string, string>
+      policy_revision?: string
+      fixture_revision?: string
+    },
+    idempotencyKey: string,
+    token?: string | null,
+  ) =>
+    request<{ run_id: string; state: string; status_url: string }>('/v1/runs', {
+      method: 'POST',
+      headers: { 'Idempotency-Key': idempotencyKey },
+      body: JSON.stringify(body),
+    }, token),
+  listRuns: (
+    params?: {
+      verdict?: string
+      repository?: string
+      consumer?: string
+      pull_request?: string
+      started_after?: string
+      started_before?: string
+      limit?: number
+      cursor?: string
+    },
+    token?: string | null,
+  ) => {
     const qs = new URLSearchParams()
     if (params?.verdict) qs.set('verdict', params.verdict)
     if (params?.repository) qs.set('repository', params.repository)
+    if (params?.consumer) qs.set('consumer', params.consumer)
+    if (params?.pull_request) qs.set('pull_request', params.pull_request)
+    if (params?.started_after) qs.set('started_after', params.started_after)
+    if (params?.started_before) qs.set('started_before', params.started_before)
     if (params?.limit) qs.set('limit', String(params.limit))
     if (params?.cursor) qs.set('cursor', params.cursor)
     const suffix = qs.toString() ? `?${qs.toString()}` : ''
-    return request<{ items: RunSummary[]; next_cursor: string | null }>(`/v1/runs${suffix}`, undefined, token)
+    return request<{ items: RunSummary[]; total_count?: number; next_cursor: string | null }>(`/v1/runs${suffix}`, undefined, token)
   },
   getRun: (runId: string, token?: string | null) => request<RunDetail>(`/v1/runs/${encodeURIComponent(runId)}`, undefined, token),
   getFinding: (findingId: string, token?: string | null) => request<ApiFinding>(`/v1/findings/${encodeURIComponent(findingId)}`, undefined, token),
-  startDemo: (body: { variant?: 'checkout_a' | 'checkout_a_fixed'; domain?: 'commerce' | 'inventory'; execute_synchronously?: boolean }) =>
+  startDemo: (
+    body: { variant?: 'checkout_a' | 'checkout_a_fixed'; domain?: 'commerce' | 'inventory'; execute_synchronously?: boolean },
+    demoSessionId?: string,
+  ) =>
     request<{ run_id: string; state: string; status_url: string; decision?: string | null; decision_label?: string | null }>('/v1/demo/start', {
       method: 'POST',
+      headers: demoSessionId ? { 'X-Demo-Session': demoSessionId } : undefined,
       body: JSON.stringify(body),
     }),
-  resetDemo: () => request<{ status: string; deleted_runs: number }>('/v1/demo/reset', { method: 'POST' }),
-  verifyRun: (runId: string, body: { finding_id?: string; fix_digest: string; checkout_a_variant?: 'checkout_a_fixed' | 'checkout_b' | 'checkout_a' }, token?: string | null) =>
+  resetDemo: (demoSessionId?: string) =>
+    request<{ status: string; deleted_runs: number }>('/v1/demo/reset', {
+      method: 'POST',
+      headers: demoSessionId ? { 'X-Demo-Session': demoSessionId } : undefined,
+    }),
+  verifyRun: (runId: string, body: { finding_id?: string; fix_digest: string; checkout_a_variant?: 'checkout_a_fixed' | 'checkout_b' | 'checkout_a' | 'fixed' }, token?: string | null) =>
     request<{ id: string; parent: string; state: string; status_url: string }>(`/v1/runs/${encodeURIComponent(runId)}/verify`, {
       method: 'POST',
       body: JSON.stringify(body),
@@ -346,13 +436,46 @@ export const api = {
     method: 'POST',
     body: JSON.stringify(body),
   }, token),
-  approvePolicy: (policyId: string, approvedBy: string, token?: string | null) =>
-    request<{ policy_id: string; revision_id: string; status: string }>(`/v1/policies/${encodeURIComponent(policyId)}/approve`, {
+  updatePolicyDraft: (revisionId: string, body: { description?: string; rules: Array<Record<string, unknown>> }, token?: string | null) =>
+    request<{ revision_id: string; version: string; status: string; content_digest: string }>(`/v1/policies/revisions/${encodeURIComponent(revisionId)}`, {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    }, token),
+  diffPolicyRevisions: (policyId: string, fromRev: string, toRev: string, token?: string | null) =>
+    request<PolicyDiffResponse>(`/v1/policies/${encodeURIComponent(policyId)}/diff?from_rev=${encodeURIComponent(fromRev)}&to_rev=${encodeURIComponent(toRev)}`, undefined, token),
+  approvePolicy: (policyId: string, approvedBy?: string, token?: string | null) =>
+    request<{ policy_id: string; revision_id: string; status: string; approved_by?: string }>(`/v1/policies/${encodeURIComponent(policyId)}/approve`, {
       method: 'POST',
-      body: JSON.stringify({ approved_by: approvedBy }),
+      body: JSON.stringify(approvedBy ? { approved_by: approvedBy } : {}),
     }, token),
   githubStatus: (token?: string | null) => request<GitHubStatus>('/v1/integrations/github', undefined, token),
-  githubPreflight: (body: { repository_full_name: string; config_yaml?: string; has_oidc_workflow_pin?: boolean }, token?: string | null) =>
+  linkInstallation: (body: { installation_id: number; account_login: string; account_type?: 'Organization' | 'User' }, token?: string | null) =>
+    request<{ id: string; installation_id: number; account_login: string; active: boolean }>('/v1/integrations/github/installations', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }, token),
+  listAvailableRepos: (installationId: number, token?: string | null) =>
+    request<{ items: Array<{ github_repo_id: number; full_name: string; default_branch: string; private: boolean }> }>(
+      `/v1/integrations/github/installations/${installationId}/available-repositories`,
+      undefined,
+      token,
+    ),
+  registerRepository: (
+    body: {
+      installation_id: number
+      full_name: string
+      mode?: 'reporting' | 'enforcement'
+      trusted_workflow_path?: string
+      trusted_workflow_sha?: string | null
+    },
+    token?: string | null,
+  ) =>
+    request<{ repository_id: string; github_repo_id: number | null; full_name: string; project_id: string; project_slug: string }>(
+      '/v1/integrations/github/repositories',
+      { method: 'POST', body: JSON.stringify(body) },
+      token,
+    ),
+  githubPreflight: (body: { repository_full_name: string; config_yaml?: string; has_oidc_workflow_pin?: boolean; ref?: string }, token?: string | null) =>
     request<PreflightResult>('/v1/integrations/github/preflight', {
       method: 'POST',
       body: JSON.stringify(body),
@@ -366,6 +489,11 @@ export function formatMoneyValue(value: unknown): string {
       const major = rec.amount_minor / 100
       const sym = rec.currency === 'INR' ? '₹' : `${rec.currency} `
       return Number.isInteger(major) ? `${sym}${major.toLocaleString('en-IN')}` : `${sym}${major.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+    }
+    if ('value' in value && 'unit' in value) {
+      const rec = value as { value: unknown; unit: unknown }
+      const num = typeof rec.value === 'number' ? rec.value.toLocaleString('en-IN') : String(rec.value)
+      return `${num} ${String(rec.unit)}`
     }
     const entries = Object.entries(value as Record<string, unknown>)
     if (entries.length > 0 && entries.every(([, v]) => typeof v === 'number')) {
