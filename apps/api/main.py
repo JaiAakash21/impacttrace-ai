@@ -49,6 +49,7 @@ from apps.api.services.ingestion import (
     ObservationBundleSubmission,
     ingest_runner_observation_bundle,
 )
+from apps.api.services.runner_context import RunnerContextRequest, resolve_runner_context
 from apps.worker.orchestrator import drain_all_jobs
 from apps.worker.publisher import publish_pending_outbox
 from apps.worker.queue import append_run_event, enqueue_stage_job
@@ -499,7 +500,7 @@ def create_app(
     def github_oauth_callback(
         code: str = Query(default=""),
         state: str = Query(default=""),
-        format: str = Query(default="json"),
+        format: str = Query(default="redirect"),
     ) -> Any:
         if not cfg.github_client_id or not cfg.github_client_secret:
             raise HTTPException(status_code=503, detail="GitHub OAuth is not configured.")
@@ -2145,7 +2146,7 @@ def create_app(
         with session_factory() as s:
             ctx = _auth(s, authorization)
             require_role(ctx, "maintainer")
-            results = publish_pending_outbox(s, gh_client)
+            results = publish_pending_outbox(s, gh_client, workspace_id=ctx.workspace_id)
             return {"processed": len(results), "results": results}
 
     @app.get("/v1/integrations/github/outbox")
@@ -2485,6 +2486,18 @@ def create_app(
 
             s.commit()
             return {"status": "recorded", "delivery_id": ev.delivery_id}
+
+    @app.post("/v1/runner/context")
+    def runner_context(body: RunnerContextRequest, authorization: str | None = Header(default=None)) -> Any:
+        if not authorization or not authorization.lower().startswith("bearer "):
+            return _err_response(401, "MISSING_OIDC_TOKEN", "Bearer GitHub Actions OIDC token required.")
+        with session_factory() as session:
+            try:
+                return resolve_runner_context(session, body, authorization.split(" ", 1)[1],
+                    cfg, gh_client, oidc_public_key_pem)
+            except IngestionError as error:
+                session.rollback()
+                return _err_response(error.status_code, error.code, error.message)
 
     @app.post("/v1/runner/artifacts", status_code=202)
     async def ingest_runner_artifact(

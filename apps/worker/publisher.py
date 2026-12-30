@@ -28,6 +28,7 @@ def publish_pending_outbox(
     session: Session,
     gh_client: GitHubAppClient,
     *,
+    workspace_id: str | None = None,
     max_batch: int = 10,
     max_attempts: int = 5,
 ) -> list[dict[str, str]]:
@@ -42,6 +43,7 @@ def publish_pending_outbox(
         select(PublicationOutbox)
         .where(
             PublicationOutbox.destination == "github_check",
+            *([PublicationOutbox.workspace_id == workspace_id] if workspace_id else []),
             PublicationOutbox.status.in_(["pending", "failed"]),
             PublicationOutbox.attempt_count < max_attempts,
             or_(PublicationOutbox.next_retry_at.is_(None), PublicationOutbox.next_retry_at <= now),
@@ -49,6 +51,7 @@ def publish_pending_outbox(
         )
         .order_by(PublicationOutbox.created_at.asc())
         .limit(max_batch)
+        .with_for_update(skip_locked=True)
     ).all()
 
     results: list[dict[str, str]] = []

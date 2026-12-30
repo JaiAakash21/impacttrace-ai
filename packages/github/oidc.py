@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -81,10 +82,18 @@ def verify_github_oidc_token(
         )
 
     workflow_ref = str(claims.get("job_workflow_ref") or claims.get("workflow_ref") or "")
-    if expected_workflow_ref_prefix and not workflow_ref.startswith(expected_workflow_ref_prefix):
-        raise OidcVerificationError(
-            f"Untrusted workflow_ref '{workflow_ref}'; expected prefix '{expected_workflow_ref_prefix}'."
-        )
+    if expected_workflow_ref_prefix:
+        expected_path, _, expected_ref = expected_workflow_ref_prefix.partition("@")
+        pinned_sha = bool(re.fullmatch(r"[0-9a-f]{40}", expected_ref))
+        if pinned_sha:
+            workflow_sha = str(claims.get("job_workflow_sha") or claims.get("workflow_sha") or "")
+            trusted = workflow_ref == expected_workflow_ref_prefix or (
+                workflow_ref.startswith(expected_path + "@") and workflow_sha == expected_ref
+            )
+        else:
+            trusted = workflow_ref.startswith(expected_workflow_ref_prefix)
+        if not trusted:
+            raise OidcVerificationError("Workflow path or approved workflow revision does not match.")
 
     sha = str(claims.get("sha", ""))
     if expected_sha and sha != expected_sha:

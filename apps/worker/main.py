@@ -8,9 +8,11 @@ import time
 from pathlib import Path
 
 from apps.worker.orchestrator import process_one_job
+from apps.worker.publisher import publish_pending_outbox
 from db import create_db_engine, create_session_factory
 from packages.agents import AgentBudget, build_model_adapter
 from packages.evidence import build_artifact_store
+from packages.github.app_client import GitHubAppClient
 from packages.observability import configure_logging, get_logger
 
 logger = get_logger("impacttrace.worker.main")
@@ -48,6 +50,11 @@ def main() -> None:
         max_extra_scenario_pairs=int(os.environ.get("MODEL_BUDGET_MAX_EXTRA_SCENARIO_PAIRS", "6")),
         model_call_timeout_seconds=float(os.environ.get("MODEL_CALL_TIMEOUT_SECONDS", "20")),
     )
+    github = GitHubAppClient(
+        app_id=os.environ.get("GITHUB_APP_ID", ""),
+        private_key_pem=os.environ.get("GITHUB_PRIVATE_KEY", ""),
+        api_base_url=os.environ.get("GITHUB_API_BASE_URL", "https://api.github.com"),
+    )
     worker_id = f"{socket.gethostname()}-{os.getpid()}"
     poll_s = float(os.environ.get("WORKER_POLL_INTERVAL_SECONDS", "1.0"))
     lease_s = int(os.environ.get("WORKER_LEASE_SECONDS", "60"))
@@ -64,6 +71,9 @@ def main() -> None:
                 lease_seconds=lease_s,
                 max_concurrency_per_repo=max_conc,
             )
+            if github.is_configured:
+                with session_factory() as publication_session:
+                    publish_pending_outbox(publication_session, github)
             if not did_work:
                 time.sleep(poll_s)
         except KeyboardInterrupt:

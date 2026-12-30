@@ -49,6 +49,7 @@ export function StartPage() {
   const [selectedInstallId, setSelectedInstallId] = useState<number | null>(null)
   const [repoName, setRepoName] = useState('')
   const [workflowSha, setWorkflowSha] = useState('')
+  const [workflowPath, setWorkflowPath] = useState('.github/workflows/impacttrace-replay.yml')
   const [configYaml, setConfigYaml] = useState(SAMPLE_CONFIG_YAML)
   const [preflight, setPreflight] = useState<PreflightResult | null>(null)
   const [registeredProjectSlug, setRegisteredProjectSlug] = useState('')
@@ -146,6 +147,7 @@ export function StartPage() {
         installation_id: activeInstId,
         full_name: repoName.trim(),
         mode: 'reporting',
+        trusted_workflow_path: workflowPath.trim(),
         trusted_workflow_sha: workflowSha.trim() || null,
       }, authToken)
     },
@@ -315,6 +317,10 @@ export function StartPage() {
                 <input value={repoName} onChange={(e) => setRepoName(e.target.value)} placeholder="owner/repo" />
               </label>
             )}
+            <label className="it-field">
+              <span>Trusted reusable workflow path</span>
+              <input value={workflowPath} onChange={(e) => setWorkflowPath(e.target.value)} className="font-mono text-xs" />
+            </label>
             <label className="it-field">
               <span>Pinned trusted workflow commit SHA (optional for reporting)</span>
               <input value={workflowSha} onChange={(e) => setWorkflowSha(e.target.value)} className="font-mono text-xs" placeholder="40-char commit SHA" />

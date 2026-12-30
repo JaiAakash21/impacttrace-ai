@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from apps.api.config import ApiSettings
 from apps.worker.orchestrator import _load_active_waivers
-from apps.worker.queue import append_run_event
+from apps.worker.queue import append_run_event, enqueue_stage_job
 from db.models import (
     AuditLog,
     EvidenceArtifact,
@@ -255,7 +255,7 @@ def ingest_runner_observation_bundle(
             expected_repository=repo.full_name,
             expected_repository_id=str(expected_repo_id),
             expected_workflow_ref_prefix=expected_wf_prefix,
-            expected_sha=run.candidate_revision,
+            expected_sha=None,
             expected_run_id=submission.actions_run_id,
             expected_run_attempt=submission.actions_run_attempt,
             require_jti=True,
@@ -263,6 +263,9 @@ def ingest_runner_observation_bundle(
         )
     except OidcVerificationError as exc:
         raise IngestionError(403, "OIDC_VERIFICATION_FAILED", str(exc)) from exc
+
+    if claims.sha not in {run.candidate_revision, run.merge_sha}:
+        raise IngestionError(403, "SHA_MISMATCH", "Token does not identify the pinned head or verified merge.")
 
     if claims.workflow_ref and submission.workflow_ref != claims.workflow_ref:
         raise IngestionError(403, "WORKFLOW_REF_MISMATCH", "Submitted workflow_ref does not match OIDC claim.")
@@ -550,9 +553,9 @@ def ingest_runner_observation_bundle(
     run.coverage_json = report.coverage.model_dump(mode="json")
     run.report_json = report.model_dump(mode="json")
     run.report_digest = report.report_digest
-    run.phase = "complete"
+    run.phase = "confirmation"
     run.elapsed_ms = elapsed_ms
-    run.finished_at = now
+    run.finished_at = None
 
     enforce = bool(repo.mode == "enforcement" and not run.is_fork)
     check_payload = build_check_run_payload(
@@ -602,6 +605,7 @@ def ingest_runner_observation_bundle(
             },
         )
     )
+    enqueue_stage_job(session, run, "confirmation")
     session.commit()
     return {
         "status": "accepted",

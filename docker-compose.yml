@@ -52,7 +52,7 @@ services:
     volumes:
       - artifacts:/app/artifacts/local-storage
     depends_on:
-      postgres:
+      api:
         condition: service_healthy
 
   console:

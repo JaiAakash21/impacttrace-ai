@@ -90,3 +90,14 @@ reference implementations emitting `EvidenceBundle` v1.0.0 with independent ledg
 | 409 | `POLICY_DIGEST_MISMATCH` / `FIXTURE_DIGEST_MISMATCH` | Submitted digest mismatches pinned server record |
 | 409 | `CONFLICTING_DUPLICATE` | Run already ingested different evidence or attempt |
 | 422 | `EMPTY_EVIDENCE` / `INVALID_OBSERVATION_BUNDLE` | Empty bundle or strict schema failure |
+
+
+## Prepared reusable workflow update
+
+Use impacttrace-replay.yml at a reviewed immutable commit. Its three jobs are prepare, replay and handoff. Prepare calls POST /v1/runner/context with an Actions OIDC token, exact repository and PR revisions and the Actions attempt. The response supplies the canonical run ID, frozen policy and fixture and fixed consumer revisions. No pending/actions fallback IDs are used.
+
+The workflow SHA is taken from the signed job_workflow_sha claim, and the API validates it against the approved workflow pin. Checkout of the harness in trusted jobs uses that SHA rather than caller-controlled code. Actions are pinned to resolved commits.
+
+The commerce adapter additionally requires --consumer-dir and --context. It validates all three Git checkout SHAs, uses the same provider flag on both sides so source changes drive differences, and runs both sides against the same consumer checkout. The supplied adapter is specific to this reference application.
+
+A caller workflow must reference the reusable workflow by its reviewed commit SHA. Register that reusable workflow path and SHA in repository onboarding. Review the policy and fixture before enabling execution. Reporting mode remains appropriate while validating isolation and live handoff.

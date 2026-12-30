@@ -636,3 +636,47 @@ def test_runner_ingestion_rejects_mismatches_stale_cancelled_empty_and_inactive(
         json=_submission(ctx, bundle),
     )
     assert r_can.status_code == 409 and r_can.json()["code"] == "RUN_CANCELLED"
+
+
+def test_runner_context_resolves_canonical_id_and_rejects_wrong_workflow(tmp_path: Path) -> None:
+    app, client, private, ctx = _setup_env(tmp_path)
+    body = {
+        "repository": REPO_NAME, "repository_id": str(REPO_ID),
+        "base_sha": BASE_SHA, "head_sha": HEAD_SHA,
+        "actions_run_id": "777001", "actions_run_attempt": "1",
+        "pull_request_number": 19,
+    }
+    assert client.post("/v1/runner/context", json=body).status_code == 401
+    token = _mint_oidc(private)
+    mismatch = client.post("/v1/runner/context", json=body,
+                           headers={"Authorization": f"Bearer {token}"})
+    assert mismatch.status_code == 403
+    assert mismatch.json()["code"] == "HARNESS_PIN_MISMATCH"
+    with app.state.session_factory() as session:
+        run = session.get(InvestigationRun, ctx["run_id"])
+        run.approved_harness_sha = WF_SHA
+        session.commit()
+    result = client.post("/v1/runner/context", json=body,
+                         headers={"Authorization": f"Bearer {token}"})
+    assert result.status_code == 200, result.text
+    assert result.json()["run_id"] == ctx["run_id"]
+    assert result.json()["consumer_revisions"] == {"checkout-svc": CONSUMER_REV}
+    branch_claims = jwt.decode(token, options={"verify_signature": False})
+    branch_claims["job_workflow_ref"] = f"{REPO_NAME}/{WF_PATH}@refs/heads/main"
+    branch_claims["job_workflow_sha"] = WF_SHA
+    branch_token = jwt.encode(branch_claims, private, algorithm="RS256")
+    assert client.post("/v1/runner/context", json=body,
+                       headers={"Authorization": f"Bearer {branch_token}"}).status_code == 200
+    branch_claims["job_workflow_sha"] = "d" * 40
+    unapproved = jwt.encode(branch_claims, private, algorithm="RS256")
+    assert client.post("/v1/runner/context", json=body,
+                       headers={"Authorization": f"Bearer {unapproved}"}).status_code == 403
+    with app.state.session_factory() as session:
+        run = session.get(InvestigationRun, ctx["run_id"])
+        assert run.actions_run_id == "777001"
+    wrong = _mint_oidc(private, workflow_ref=WF_REF + "-unapproved")
+    assert client.post("/v1/runner/context", json=body,
+                      headers={"Authorization": f"Bearer {wrong}"}).status_code == 403
+    moved = {**body, "head_sha": "9" * 40}
+    assert client.post("/v1/runner/context", json=moved,
+                      headers={"Authorization": f"Bearer {token}"}).status_code == 409

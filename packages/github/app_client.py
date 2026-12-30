@@ -219,6 +219,15 @@ class GitHubAppClient:
             decoded = base64.b64decode(str(body.get("content", "")).encode("ascii")).decode("utf-8")
             return decoded, str(body.get("sha", ""))
 
+    def get_pull_request(self, *, installation_id: int, repository_full_name: str, pull_number: int) -> dict[str, Any]:
+        with self._http() as client:
+            response = client.get(
+                f"{self._api_base_url}/repos/{repository_full_name}/pulls/{pull_number}",
+                headers=self._inst_headers(installation_id),
+            )
+            response.raise_for_status()
+            return response.json()
+
     def list_pull_request_files(
         self,
         *,
