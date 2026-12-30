@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | 1. Explicit adapter dispatch + no demo fallback | PASS (LOCAL) | `tests/test_v41_connected_security.py` (3/3 passed) |
 | 1. Server-owned OIDC ingestion + recomputed verdict | PASS (LOCAL) | `tests/test_v41_connected_security.py` (3/3 passed) |
-| 2. GitHub OAuth, install linking, repo preflight, publisher, workflow | PENDING | `tests/test_v41_github_lifecycle.py` |
+| 2. GitHub OAuth, install linking, repo preflight, publisher, workflow | PASS (LOCAL) | `tests/test_v41_github_lifecycle.py` (3/3 passed) |
 | 3. Chained 5-agent execution + probe alters run + repair diff | PENDING | `tests/test_v41_agents_execution.py` |
 | 4. All 6 screens V4.1 UX + Playwright 1440/1024/768/390 | PENDING | `docs/screenshots/v41/` |
 | 5. Concurrent workers, lease renewal, outbox, Docker Compose | PENDING | `tests/test_v41_resilience.py` |

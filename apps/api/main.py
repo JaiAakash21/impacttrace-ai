@@ -3,19 +3,22 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
+import secrets
 import uuid
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager, suppress
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
+from urllib.parse import urlencode
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, PlainTextResponse, StreamingResponse
+from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse, StreamingResponse
 from pydantic import ValidationError
-from sqlalchemy import case, desc, or_, select, text
+from sqlalchemy import case, desc, func, or_, select, text
 from sqlalchemy.orm import Session
 
 from apps.api.auth import (
@@ -35,7 +38,10 @@ from apps.api.schemas import (
     CreateWaiverRequest,
     DemoStartRequest,
     DevLoginRequest,
+    LinkInstallationRequest,
+    RegisterRepositoryRequest,
     RepoPreflightRequest,
+    UpdatePolicyDraftRequest,
     VerifyRunRequest,
 )
 from apps.api.services.ingestion import (
@@ -44,6 +50,7 @@ from apps.api.services.ingestion import (
     ingest_runner_observation_bundle,
 )
 from apps.worker.orchestrator import drain_all_jobs
+from apps.worker.publisher import publish_pending_outbox
 from apps.worker.queue import append_run_event, enqueue_stage_job
 from db import create_db_engine, create_session_factory
 from db.models import (
@@ -58,6 +65,7 @@ from db.models import (
     GitHubInstallation,
     IdempotencyRecord,
     InvestigationRun,
+    OAuthState,
     Policy,
     PolicyRevision,
     Project,
@@ -211,6 +219,7 @@ def _create_run_record(
         fixture_digest=fx.content_digest if fx else sha256_digest({"fixture": req.fixture_revision}),
         required_repeats=req.required_repeats,
         run_kind=run_kind,
+        adapter_kind=project.adapter_kind or "unknown",
         checkout_a_variant=req.checkout_a_variant,
         consumer_fault_mode=req.consumer_fault_mode,
     )
@@ -269,13 +278,18 @@ def create_app(
         openai_base_url=cfg.openai_base_url,
         openai_api_key=cfg.openai_api_key,
     )
-    gh_client = github_client or GitHubAppClient(app_id=cfg.github_app_id, private_key_pem=cfg.github_private_key)
+    gh_client = github_client or GitHubAppClient(
+        app_id=cfg.github_app_id,
+        private_key_pem=cfg.github_private_key,
+        api_base_url=cfg.github_api_base_url,
+        oauth_base_url=cfg.github_oauth_base_url,
+    )
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
         if auto_create_schema:
             Base.metadata.create_all(bind=engine)
-        if auto_seed_demo and cfg.enable_demo_mode:
+        if auto_seed_demo and cfg.effective_enable_demo_mode:
             with session_factory() as s:
                 seed_demo_workspace(s)
         yield
@@ -339,7 +353,7 @@ def create_app(
         )
 
     def _auth(session: Session, authorization: str | None) -> AuthContext:
-        return resolve_auth_context(session, authorization, enable_demo_mode=cfg.enable_demo_mode)
+        return resolve_auth_context(session, authorization, enable_demo_mode=cfg.effective_enable_demo_mode)
 
     def _resolve_project(session: Session, ctx: AuthContext, project_id_or_slug: str) -> Project:
         proj = session.scalar(
@@ -363,9 +377,13 @@ def create_app(
             "service": "impacttrace-api",
             "version": "1.0.0",
             "execution_mode": cfg.execution_mode,
+            "connected_mode": cfg.connected_mode,
+            "demo_mode_enabled": cfg.effective_enable_demo_mode,
+            "dev_login_enabled": cfg.effective_allow_dev_login,
             "model_adapter": adapter.model_identifier,
             "model_available": adapter.available,
             "github_app_configured": gh_client.is_configured,
+            "github_oauth_configured": bool(cfg.github_client_id and cfg.github_client_secret),
         }
 
     @app.get("/ready")
@@ -389,8 +407,11 @@ def create_app(
 
     @app.post("/v1/auth/dev-session")
     def create_dev_session(body: DevLoginRequest) -> dict[str, Any]:
-        if not cfg.allow_local_dev_login:
-            raise HTTPException(status_code=403, detail="Local developer login is disabled.")
+        if not cfg.effective_allow_dev_login:
+            raise HTTPException(
+                status_code=403,
+                detail="Local developer login is disabled in connected mode or by server configuration.",
+            )
         with session_factory() as s:
             ws = s.scalar(select(Workspace).where(Workspace.slug == body.workspace_slug))
             if ws is None:
@@ -438,6 +459,146 @@ def create_app(
                 s.commit()
         return {"status": "logged_out"}
 
+    @app.get("/v1/auth/github/login")
+    def github_oauth_login(
+        redirect_path: str = Query(default="/"),
+        workspace_slug: str | None = Query(default=None),
+        format: str = Query(default="redirect"),
+    ) -> Any:
+        if not cfg.github_client_id or not cfg.github_client_secret:
+            raise HTTPException(
+                status_code=503,
+                detail="GitHub OAuth is not configured (GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET required).",
+            )
+        safe_redirect = redirect_path if redirect_path.startswith("/") and not redirect_path.startswith("//") else "/"
+        state_val = secrets.token_urlsafe(32)
+        with session_factory() as s:
+            s.add(
+                OAuthState(
+                    state=state_val,
+                    redirect_path=safe_redirect,
+                    workspace_slug=workspace_slug,
+                    expires_at=_utcnow() + timedelta(minutes=10),
+                )
+            )
+            s.commit()
+        qs = urlencode(
+            {
+                "client_id": cfg.github_client_id,
+                "redirect_uri": cfg.github_oauth_redirect_url,
+                "scope": "read:user user:email",
+                "state": state_val,
+            }
+        )
+        auth_url = f"{cfg.github_oauth_base_url.rstrip('/')}/login/oauth/authorize?{qs}"
+        if format == "json":
+            return {"authorization_url": auth_url, "state": state_val}
+        return RedirectResponse(url=auth_url, status_code=302)
+
+    @app.get("/v1/auth/github/callback")
+    def github_oauth_callback(
+        code: str = Query(default=""),
+        state: str = Query(default=""),
+        format: str = Query(default="json"),
+    ) -> Any:
+        if not cfg.github_client_id or not cfg.github_client_secret:
+            raise HTTPException(status_code=503, detail="GitHub OAuth is not configured.")
+        if not code.strip() or not state.strip():
+            raise HTTPException(status_code=400, detail="Missing OAuth code or state parameter.")
+        now = _utcnow()
+        with session_factory() as s:
+            st_row = s.get(OAuthState, state)
+            if st_row is None or st_row.consumed_at is not None:
+                raise HTTPException(status_code=403, detail="Invalid or already-consumed OAuth state.")
+            exp = st_row.expires_at if st_row.expires_at.tzinfo else st_row.expires_at.replace(tzinfo=UTC)
+            if exp <= now:
+                raise HTTPException(status_code=403, detail="OAuth state expired; restart sign-in.")
+            st_row.consumed_at = now
+            redirect_path = st_row.redirect_path
+            requested_ws_slug = st_row.workspace_slug
+            s.commit()
+
+        try:
+            gh_token = gh_client.exchange_oauth_code(
+                client_id=cfg.github_client_id,
+                client_secret=cfg.github_client_secret,
+                code=code,
+                redirect_uri=cfg.github_oauth_redirect_url,
+            )
+            gh_user = gh_client.get_authenticated_user(gh_token)
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(status_code=502, detail=f"GitHub OAuth exchange failed: {exc}") from exc
+
+        gh_login = str(gh_user.get("login") or "").strip()
+        if not gh_login:
+            raise HTTPException(status_code=502, detail="GitHub user profile lacked a login identifier.")
+        email = str(gh_user.get("email") or f"{gh_login}@users.noreply.github.com").strip()
+        name = str(gh_user.get("name") or gh_login).strip()
+
+        with session_factory() as s:
+            user = s.scalar(select(User).where(or_(User.github_login == gh_login, User.email == email)))
+            if user is None:
+                user = User(email=email, name=name, github_login=gh_login, is_active=True)
+                s.add(user)
+                s.flush()
+            else:
+                user.github_login = gh_login
+                user.name = name
+
+            # Separate user identity from installation access: default user to their own personal workspace.
+            ws_slug = requested_ws_slug or f"gh-{gh_login.lower()}"
+            ws = s.scalar(select(Workspace).where(Workspace.slug == ws_slug))
+            if ws is None:
+                ws = Workspace(slug=ws_slug, name=f"{gh_login} Workspace", is_demo=False)
+                s.add(ws)
+                s.flush()
+                s.add(WorkspaceMembership(workspace_id=ws.id, user_id=user.id, role="owner", active=True))
+                s.flush()
+            else:
+                mem = s.scalar(
+                    select(WorkspaceMembership).where(
+                        WorkspaceMembership.workspace_id == ws.id,
+                        WorkspaceMembership.user_id == user.id,
+                    )
+                )
+                if mem is None:
+                    raise HTTPException(
+                        status_code=403,
+                        detail=f"User '{gh_login}' is not a member of workspace '{ws_slug}'.",
+                    )
+            mem = s.scalar(
+                select(WorkspaceMembership).where(
+                    WorkspaceMembership.workspace_id == ws.id,
+                    WorkspaceMembership.user_id == user.id,
+                    WorkspaceMembership.active.is_(True),
+                )
+            )
+            if mem is None:
+                raise HTTPException(status_code=403, detail="Workspace membership is inactive.")
+            token, ses = create_session_token(s, user_id=user.id, workspace_id=ws.id, ttl_hours=cfg.session_ttl_hours)
+            s.add(
+                AuditLog(
+                    workspace_id=ws.id,
+                    actor=gh_login,
+                    action="github_oauth_login",
+                    target_type="user_session",
+                    target_id=ses.id,
+                )
+            )
+            s.commit()
+            payload = {
+                "token": token,
+                "user": {"id": user.id, "email": user.email, "name": user.name, "github_login": gh_login},
+                "workspace": {"id": ws.id, "slug": ws.slug, "name": ws.name, "is_demo": ws.is_demo},
+                "role": mem.role,
+                "expires_at": ses.expires_at.isoformat(),
+                "redirect_path": redirect_path,
+            }
+        if format == "redirect":
+            dest = f"{cfg.frontend_url.rstrip('/')}{redirect_path}#token={token}"
+            return RedirectResponse(url=dest, status_code=302)
+        return payload
+
     @app.get("/v1/auth/me")
     def auth_me(authorization: str | None = Header(default=None)) -> dict[str, Any]:
         with session_factory() as s:
@@ -456,28 +617,58 @@ def create_app(
     # Demo start & reset (isolated ONLY to demo workspace)
     # ------------------------------------------------------------------
 
+    def _resolve_demo_workspace(session: Session, demo_session_id: str | None) -> tuple[str, bool]:
+        if demo_session_id and demo_session_id.strip():
+            digest = hashlib.sha256(demo_session_id.strip().encode("utf-8")).hexdigest()[:16]
+            ws_id = f"ws_demo_{digest}"
+            ws = session.get(Workspace, ws_id)
+            if ws is None:
+                ws = Workspace(id=ws_id, slug=f"demo-{digest}", name=f"Demo Session {digest[:6]}", is_demo=True)
+                session.add(ws)
+                session.flush()
+            proj = session.scalar(select(Project).where(Project.workspace_id == ws_id, Project.slug == "commerce"))
+            if proj is None:
+                session.add(
+                    Project(
+                        workspace_id=ws_id,
+                        slug="commerce",
+                        name="Controlled Commerce Proof",
+                        repository_name="acme / checkout-service",
+                        domain="commerce",
+                        adapter_kind="commerce_controlled",
+                        is_demo=True,
+                    )
+                )
+                session.flush()
+            return ws_id, True
+        seed_demo_workspace(session)
+        return DEMO_WORKSPACE_ID, False
+
     @app.post("/v1/demo/start", status_code=202)
-    def demo_start(body: DemoStartRequest) -> Any:
-        if not cfg.enable_demo_mode:
-            raise HTTPException(status_code=403, detail="Demo mode is disabled.")
+    def demo_start(
+        body: DemoStartRequest,
+        x_demo_session: str | None = Header(default=None, alias="X-Demo-Session"),
+    ) -> Any:
+        if not cfg.effective_enable_demo_mode:
+            raise HTTPException(status_code=403, detail="Demo mode is disabled in connected mode.")
         with session_factory() as s:
-            seed_demo_workspace(s)
+            ws_id, _isolated = _resolve_demo_workspace(s, x_demo_session)
             ctx = AuthContext(
                 user_id="usr_demo_reviewer",
                 email="demo@impacttrace.local",
                 name="Demo Reviewer",
-                workspace_id=DEMO_WORKSPACE_ID,
+                workspace_id=ws_id,
                 role="owner",
                 is_demo_guest=True,
             )
             project_slug = "commerce"
             if body.domain == "inventory":
                 inv_proj = s.scalar(
-                    select(Project).where(Project.workspace_id == DEMO_WORKSPACE_ID, Project.slug == "inventory")
+                    select(Project).where(Project.workspace_id == ws_id, Project.slug == "inventory")
                 )
                 if inv_proj is None:
                     inv_proj = Project(
-                        workspace_id=DEMO_WORKSPACE_ID,
+                        workspace_id=ws_id,
                         slug="inventory",
                         name="Inventory Reservation Proof",
                         repository_name="warehouse / inventory-api",
@@ -528,36 +719,40 @@ def create_app(
         return {"run_id": run_id, "state": "queued", "status_url": f"/v1/runs/{run_id}"}
 
     @app.post("/v1/demo/reset")
-    def demo_reset() -> dict[str, Any]:
-        if not cfg.enable_demo_mode:
-            raise HTTPException(status_code=403, detail="Demo mode is disabled.")
+    def demo_reset(
+        x_demo_session: str | None = Header(default=None, alias="X-Demo-Session"),
+    ) -> dict[str, Any]:
+        if not cfg.effective_enable_demo_mode:
+            raise HTTPException(status_code=403, detail="Demo mode is disabled in connected mode.")
         with session_factory() as s:
-            ws = s.get(Workspace, DEMO_WORKSPACE_ID)
+            ws_id, isolated = _resolve_demo_workspace(s, x_demo_session)
+            ws = s.get(Workspace, ws_id)
             if ws is not None and not ws.is_demo:
                 raise HTTPException(status_code=403, detail="Refusing to reset non-demo workspace.")
             demo_runs = s.scalars(
-                select(InvestigationRun).where(InvestigationRun.workspace_id == DEMO_WORKSPACE_ID)
+                select(InvestigationRun).where(InvestigationRun.workspace_id == ws_id)
             ).all()
             deleted_count = len(demo_runs)
             for dr in demo_runs:
                 s.delete(dr)
             s.flush()
-            for w in s.scalars(select(Waiver).where(Waiver.workspace_id == DEMO_WORKSPACE_ID)).all():
+            for w in s.scalars(select(Waiver).where(Waiver.workspace_id == ws_id)).all():
                 s.delete(w)
             s.add(
                 AuditLog(
-                    workspace_id=DEMO_WORKSPACE_ID,
-                    project_id=DEMO_PROJECT_ID,
+                    workspace_id=ws_id,
+                    project_id=DEMO_PROJECT_ID if not isolated else None,
                     actor="demo-reset",
                     action="demo_workspace_reset",
                     target_type="workspace",
-                    target_id=DEMO_WORKSPACE_ID,
-                    metadata_json={"deleted_runs": deleted_count},
+                    target_id=ws_id,
+                    metadata_json={"deleted_runs": deleted_count, "isolated_session": isolated},
                 )
             )
             s.commit()
-            seed_demo_workspace(s)
-        return {"status": "reset", "workspace_id": DEMO_WORKSPACE_ID, "deleted_runs": deleted_count}
+            if not isolated:
+                seed_demo_workspace(s)
+        return {"status": "reset", "workspace_id": ws_id, "deleted_runs": deleted_count}
 
     # ------------------------------------------------------------------
     # Runs & SSE
@@ -624,6 +819,10 @@ def create_app(
         state: str | None = Query(default=None),
         verdict: str | None = Query(default=None),
         repository: str | None = Query(default=None),
+        consumer: str | None = Query(default=None),
+        pull_request: int | None = Query(default=None),
+        started_after: str | None = Query(default=None),
+        started_before: str | None = Query(default=None),
         limit: int = Query(default=25, ge=1, le=100),
         cursor: str | None = Query(default=None),
         authorization: str | None = Header(default=None),
@@ -640,7 +839,32 @@ def create_app(
                 stmt = stmt.where(InvestigationRun.decision == verdict)
             if repository:
                 stmt = stmt.where(InvestigationRun.repository_name.ilike(f"%{repository}%"))
+            if pull_request is not None:
+                stmt = stmt.where(InvestigationRun.pull_request_number == pull_request)
+            if started_after:
+                try:
+                    after_dt = datetime.fromisoformat(started_after.replace("Z", "+00:00"))
+                    if after_dt.tzinfo is None:
+                        after_dt = after_dt.replace(tzinfo=UTC)
+                    stmt = stmt.where(InvestigationRun.created_at >= after_dt)
+                except ValueError as exc:
+                    raise HTTPException(status_code=422, detail="Invalid started_after ISO timestamp.") from exc
+            if started_before:
+                try:
+                    before_dt = datetime.fromisoformat(started_before.replace("Z", "+00:00"))
+                    if before_dt.tzinfo is None:
+                        before_dt = before_dt.replace(tzinfo=UTC)
+                    stmt = stmt.where(InvestigationRun.created_at <= before_dt)
+                except ValueError as exc:
+                    raise HTTPException(status_code=422, detail="Invalid started_before ISO timestamp.") from exc
+            if consumer:
+                cons_match = select(Finding.run_id).where(
+                    Finding.workspace_id == ctx.workspace_id,
+                    Finding.consumer_slug.ilike(f"%{consumer}%"),
+                )
+                stmt = stmt.where(InvestigationRun.id.in_(cons_match))
 
+            total_count = s.scalar(select(func.count()).select_from(stmt.subquery())) or 0
             priority = case(
                 (InvestigationRun.decision == "block", 0),
                 (InvestigationRun.decision == "hold", 1),
@@ -662,6 +886,7 @@ def create_app(
             items = [_serialize_run_summary(r) for r in rows[:limit]]
             return {
                 "items": items,
+                "total_count": int(total_count),
                 "next_cursor": str(offset + limit) if has_more else None,
             }
 
@@ -836,14 +1061,25 @@ def create_app(
             p_findings = [body.finding_id] if body.finding_id else [
                 f.id for f in s.scalars(select(Finding).where(Finding.run_id == parent.id, Finding.classification == "regression")).all()
             ]
+            if parent.provenance == "connected_pull_request":
+                # Connected PR repairs must never substitute controlled checkout variants.
+                updated_consumers = dict(parent.consumer_revisions_json or {})
+                cand_rev = body.fix_digest
+            else:
+                updated_consumers = (
+                    {**parent.consumer_revisions_json, "checkout-a": body.fix_digest}
+                    if project.adapter_kind == "commerce_controlled"
+                    else dict(parent.consumer_revisions_json or {})
+                )
+                cand_rev = parent.candidate_revision
             req = CreateRunRequest(
                 project_id=project.slug,
                 base_revision=parent.base_revision,
-                candidate_revision=parent.candidate_revision,
-                consumer_revisions={**parent.consumer_revisions_json, "checkout-a": body.fix_digest},
+                candidate_revision=cand_rev,
+                consumer_revisions=updated_consumers,
                 pull_request_number=parent.pull_request_number,
                 required_repeats=parent.required_repeats,
-                checkout_a_variant=body.checkout_a_variant,
+                checkout_a_variant=body.checkout_a_variant if parent.provenance != "connected_pull_request" else "checkout_a",
             )
             v_run = _create_run_record(
                 s,
@@ -855,6 +1091,12 @@ def create_app(
                 parent_run_id=parent.id,
                 parent_finding_ids=p_findings,
             )
+            v_run.github_repository_id = parent.github_repository_id
+            v_run.github_installation_id = parent.github_installation_id
+            v_run.approved_workflow_ref = parent.approved_workflow_ref
+            v_run.approved_harness_sha = parent.approved_harness_sha
+            v_run.is_fork = parent.is_fork
+            v_run.enforcement_mode = parent.enforcement_mode
             s.add(
                 VerificationRun(
                     workspace_id=ctx.workspace_id,
@@ -1442,6 +1684,104 @@ def create_app(
                 ],
             }
 
+    @app.put("/v1/policies/revisions/{revision_id}")
+    def update_policy_draft(
+        revision_id: str,
+        body: UpdatePolicyDraftRequest,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        with session_factory() as s:
+            ctx = _auth(s, authorization)
+            require_role(ctx, "maintainer")
+            rev = s.scalar(
+                select(PolicyRevision).where(
+                    PolicyRevision.id == revision_id,
+                    PolicyRevision.workspace_id == ctx.workspace_id,
+                )
+            )
+            if rev is None:
+                raise HTTPException(status_code=404, detail="Policy revision not found.")
+            if rev.status == "approved":
+                raise HTTPException(
+                    status_code=409,
+                    detail="Approved policy revisions are immutable; create a new draft revision instead.",
+                )
+            validated_rules = [RuleSpec.model_validate(r) for r in body.rules]
+            digest = PolicyContract.compute_digest(rev.version, validated_rules)
+            rev.rules_json = [r.model_dump(mode="json") for r in validated_rules]
+            rev.content_digest = digest
+            if body.description is not None:
+                pol = s.get(Policy, rev.policy_id)
+                if pol is not None:
+                    pol.description = body.description
+            for existing_br in s.scalars(select(BusinessRule).where(BusinessRule.policy_revision_id == rev.id)).all():
+                s.delete(existing_br)
+            s.flush()
+            for r in validated_rules:
+                s.add(
+                    BusinessRule(
+                        workspace_id=ctx.workspace_id,
+                        policy_revision_id=rev.id,
+                        rule_id=r.id,
+                        revision=r.revision,
+                        title=r.title,
+                        description=r.description,
+                        evaluator_kind=r.evaluator_kind,
+                        approval_status=r.approval_status.value,
+                        approved_by=r.approved_by,
+                        mandatory=r.mandatory,
+                        config_json=r.config,
+                        applies_to_workflows=r.applies_to_workflows,
+                    )
+                )
+            s.add(
+                AuditLog(
+                    workspace_id=ctx.workspace_id,
+                    actor=ctx.email,
+                    action="policy_draft_updated",
+                    target_type="policy_revision",
+                    target_id=rev.id,
+                    after_ref=digest,
+                )
+            )
+            s.commit()
+            return {"revision_id": rev.id, "version": rev.version, "status": rev.status, "content_digest": digest}
+
+    @app.get("/v1/policies/{policy_id}/diff")
+    def diff_policy_revisions(
+        policy_id: str,
+        from_rev: str = Query(...),
+        to_rev: str = Query(...),
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        with session_factory() as s:
+            ctx = _auth(s, authorization)
+            pol = s.scalar(select(Policy).where(Policy.id == policy_id, Policy.workspace_id == ctx.workspace_id))
+            if pol is None:
+                raise HTTPException(status_code=404, detail="Policy not found.")
+            r_from = s.scalar(
+                select(PolicyRevision).where(PolicyRevision.policy_id == pol.id, PolicyRevision.version == from_rev)
+            )
+            r_to = s.scalar(
+                select(PolicyRevision).where(PolicyRevision.policy_id == pol.id, PolicyRevision.version == to_rev)
+            )
+            if r_from is None or r_to is None:
+                raise HTTPException(status_code=404, detail="One or both policy revisions were not found.")
+            map_a = {str(r.get("id")): r for r in r_from.rules_json}
+            map_b = {str(r.get("id")): r for r in r_to.rules_json}
+            all_ids = sorted(set(map_a.keys()) | set(map_b.keys()))
+            changes = []
+            for rid in all_ids:
+                a = map_a.get(rid)
+                b = map_b.get(rid)
+                if a is None:
+                    changes.append({"rule_id": rid, "change": "added", "before": None, "after": b})
+                elif b is None:
+                    changes.append({"rule_id": rid, "change": "removed", "before": a, "after": None})
+                elif a != b:
+                    changes.append({"rule_id": rid, "change": "modified", "before": a, "after": b})
+            return {"policy_id": pol.id, "from_rev": from_rev, "to_rev": to_rev, "changes": changes}
+
     @app.post("/v1/policies/{policy_id}/approve")
     def approve_policy(
         policy_id: str,
@@ -1461,8 +1801,15 @@ def create_app(
                 raise HTTPException(status_code=404, detail="Policy revision not found.")
             if rev.status == "approved":
                 return {"policy_id": rev.policy_id, "revision_id": rev.id, "status": "approved", "content_digest": rev.content_digest}
+            # Bind approver identity strictly to authenticated principal outside demo guest mode.
+            approver = ctx.email if not ctx.is_demo_guest else (body.approved_by or ctx.email).strip()
+            if not ctx.is_demo_guest and body.approved_by and body.approved_by.strip().lower() != ctx.email.lower():
+                raise HTTPException(
+                    status_code=403,
+                    detail="Approver identity must match the authenticated user.",
+                )
             rev.status = "approved"
-            rev.approved_by = body.approved_by.strip()
+            rev.approved_by = approver
             rev.approved_at = _utcnow()
             pol = s.get(Policy, rev.policy_id)
             if pol is not None:
@@ -1471,7 +1818,7 @@ def create_app(
                 AuditLog(
                     workspace_id=ctx.workspace_id,
                     project_id=pol.project_id if pol else None,
-                    actor=body.approved_by.strip(),
+                    actor=approver,
                     action="policy_approved",
                     target_type="policy_revision",
                     target_id=rev.id,
@@ -1479,7 +1826,14 @@ def create_app(
                 )
             )
             s.commit()
-            return {"policy_id": rev.policy_id, "revision_id": rev.id, "version": rev.version, "status": "approved", "content_digest": rev.content_digest}
+            return {
+                "policy_id": rev.policy_id,
+                "revision_id": rev.id,
+                "version": rev.version,
+                "status": "approved",
+                "approved_by": approver,
+                "content_digest": rev.content_digest,
+            }
 
     # ------------------------------------------------------------------
     # GitHub integration, preflight, webhooks & OIDC artifact ingestion
@@ -1494,12 +1848,16 @@ def create_app(
             ).all()
             return {
                 "configured": gh_client.is_configured,
+                "oauth_configured": bool(cfg.github_client_id and cfg.github_client_secret),
                 "webhook_secret_configured": bool(cfg.github_webhook_secret),
                 "app_slug": cfg.github_app_slug,
+                "install_url": f"https://github.com/apps/{cfg.github_app_slug}/installations/new",
                 "installations": [
                     {
+                        "id": i.id,
                         "installation_id": i.installation_id,
                         "account_login": i.account_login,
+                        "account_type": i.account_type,
                         "active": i.active,
                         "permissions": i.permissions,
                     }
@@ -1512,6 +1870,183 @@ def create_app(
                 ),
             }
 
+    @app.post("/v1/integrations/github/installations", status_code=201)
+    def link_github_installation(
+        body: LinkInstallationRequest,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        with session_factory() as s:
+            ctx = _auth(s, authorization)
+            require_role(ctx, "owner")
+            existing = s.scalar(
+                select(GitHubInstallation).where(GitHubInstallation.installation_id == body.installation_id)
+            )
+            if existing is not None:
+                if existing.workspace_id != ctx.workspace_id:
+                    raise HTTPException(
+                        status_code=409,
+                        detail="GitHub App installation is already linked to another workspace.",
+                    )
+                existing.active = True
+                existing.removed_at = None
+                existing.account_login = body.account_login
+                existing.permissions = body.permissions
+                inst = existing
+            else:
+                inst = GitHubInstallation(
+                    workspace_id=ctx.workspace_id,
+                    installation_id=body.installation_id,
+                    account_login=body.account_login,
+                    account_type=body.account_type,
+                    permissions=body.permissions,
+                    active=True,
+                )
+                s.add(inst)
+            s.flush()
+            s.add(
+                AuditLog(
+                    workspace_id=ctx.workspace_id,
+                    actor=ctx.email,
+                    action="github_installation_linked",
+                    target_type="github_installation",
+                    target_id=str(inst.installation_id),
+                )
+            )
+            s.commit()
+            return {
+                "id": inst.id,
+                "installation_id": inst.installation_id,
+                "account_login": inst.account_login,
+                "active": inst.active,
+            }
+
+    @app.get("/v1/integrations/github/installations/{installation_id}/available-repositories")
+    def list_available_github_repos(
+        installation_id: int,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        with session_factory() as s:
+            ctx = _auth(s, authorization)
+            require_role(ctx, "maintainer")
+            inst = s.scalar(
+                select(GitHubInstallation).where(
+                    GitHubInstallation.workspace_id == ctx.workspace_id,
+                    GitHubInstallation.installation_id == installation_id,
+                    GitHubInstallation.active.is_(True),
+                )
+            )
+            if inst is None:
+                raise HTTPException(status_code=404, detail="Active GitHub installation not found in this workspace.")
+        if not gh_client.is_configured:
+            raise HTTPException(status_code=503, detail="GitHub App credentials are not configured.")
+        try:
+            repos = gh_client.list_installation_repositories(installation_id)
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(status_code=502, detail=f"Failed to query GitHub repositories: {exc}") from exc
+        return {
+            "items": [
+                {
+                    "github_repo_id": r.get("id"),
+                    "full_name": r.get("full_name"),
+                    "default_branch": r.get("default_branch", "main"),
+                    "private": bool(r.get("private")),
+                }
+                for r in repos
+            ]
+        }
+
+    @app.post("/v1/integrations/github/repositories", status_code=201)
+    def register_github_repository(
+        body: RegisterRepositoryRequest,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        with session_factory() as s:
+            ctx = _auth(s, authorization)
+            require_role(ctx, "maintainer")
+            inst = s.scalar(
+                select(GitHubInstallation).where(
+                    GitHubInstallation.workspace_id == ctx.workspace_id,
+                    GitHubInstallation.installation_id == body.installation_id,
+                    GitHubInstallation.active.is_(True),
+                )
+            )
+            if inst is None:
+                raise HTTPException(status_code=404, detail="Active GitHub installation not found.")
+
+            gh_repo_id: int | None = None
+            default_branch = "main"
+            if gh_client.is_configured:
+                try:
+                    meta = gh_client.get_repository_metadata(
+                        installation_id=body.installation_id, repository_full_name=body.full_name
+                    )
+                    gh_repo_id = int(meta["id"]) if meta.get("id") is not None else None
+                    default_branch = str(meta.get("default_branch") or "main")
+                except Exception as exc:  # noqa: BLE001
+                    raise HTTPException(
+                        status_code=502,
+                        detail=f"Could not verify repository '{body.full_name}' on GitHub: {exc}",
+                    ) from exc
+
+            repo = s.scalar(
+                select(Repository).where(
+                    Repository.workspace_id == ctx.workspace_id,
+                    Repository.full_name == body.full_name,
+                )
+            )
+            if repo is None:
+                repo = Repository(
+                    workspace_id=ctx.workspace_id,
+                    installation_id=inst.id,
+                    github_repo_id=gh_repo_id,
+                    full_name=body.full_name,
+                    default_branch=default_branch,
+                    mode=body.mode,
+                    trusted_workflow_path=body.trusted_workflow_path,
+                    trusted_workflow_sha=body.trusted_workflow_sha,
+                    active=True,
+                )
+                s.add(repo)
+            else:
+                repo.installation_id = inst.id
+                repo.github_repo_id = gh_repo_id or repo.github_repo_id
+                repo.default_branch = default_branch
+                repo.mode = body.mode
+                repo.trusted_workflow_path = body.trusted_workflow_path
+                repo.trusted_workflow_sha = body.trusted_workflow_sha
+                repo.active = True
+            s.flush()
+
+            slug = body.project_slug or body.full_name.split("/")[-1].lower().replace("_", "-")
+            proj = s.scalar(select(Project).where(Project.workspace_id == ctx.workspace_id, Project.slug == slug))
+            if proj is None:
+                proj = Project(
+                    workspace_id=ctx.workspace_id,
+                    repository_id=repo.id,
+                    slug=slug,
+                    name=body.project_name or body.full_name,
+                    repository_name=body.full_name,
+                    domain=body.domain,
+                    adapter_kind="connected_github",
+                    is_demo=False,
+                )
+                s.add(proj)
+                s.flush()
+            else:
+                proj.repository_id = repo.id
+                proj.repository_name = body.full_name
+                proj.adapter_kind = "connected_github"
+            s.commit()
+            return {
+                "repository_id": repo.id,
+                "github_repo_id": repo.github_repo_id,
+                "full_name": repo.full_name,
+                "default_branch": repo.default_branch,
+                "mode": repo.mode,
+                "project_id": proj.id,
+                "project_slug": proj.slug,
+            }
+
     @app.get("/v1/integrations/github/repositories")
     def github_repositories(authorization: str | None = Header(default=None)) -> dict[str, Any]:
         with session_factory() as s:
@@ -1521,11 +2056,13 @@ def create_app(
                 "items": [
                     {
                         "id": r.id,
+                        "github_repo_id": r.github_repo_id,
                         "full_name": r.full_name,
                         "default_branch": r.default_branch,
                         "mode": r.mode,
                         "preflight_status": r.preflight_status,
                         "trusted_workflow_path": r.trusted_workflow_path,
+                        "trusted_workflow_sha": r.trusted_workflow_sha,
                         "active": r.active,
                     }
                     for r in repos
@@ -1536,31 +2073,108 @@ def create_app(
     def github_preflight(body: RepoPreflightRequest, authorization: str | None = Header(default=None)) -> dict[str, Any]:
         with session_factory() as s:
             ctx = _auth(s, authorization)
-            has_install = s.scalar(
+            inst = s.scalar(
                 select(GitHubInstallation).where(
                     GitHubInstallation.workspace_id == ctx.workspace_id,
                     GitHubInstallation.active.is_(True),
                 )
-            ) is not None
+            )
+            has_install = inst is not None
+            repo_row = s.scalar(
+                select(Repository).where(
+                    Repository.workspace_id == ctx.workspace_id,
+                    Repository.full_name == body.repository_full_name,
+                )
+            )
             has_approved_pol = s.scalar(
                 select(PolicyRevision).where(
                     PolicyRevision.workspace_id == ctx.workspace_id,
                     PolicyRevision.status == "approved",
                 )
             ) is not None
+            inst_num = inst.installation_id if inst is not None else None
+            wf_path = (
+                repo_row.trusted_workflow_path
+                if repo_row and repo_row.trusted_workflow_path
+                else ".github/workflows/impacttrace-verify.yml"
+            )
+            ref = body.ref or (repo_row.default_branch if repo_row else "main")
+
+        source = "pasted_dry_run" if body.config_yaml else "github_api"
+        yaml_text = body.config_yaml
+        wf_sha_found: str | None = repo_row.trusted_workflow_sha if repo_row else None
+        if not yaml_text and inst_num is not None and gh_client.is_configured:
+            found_cfg = gh_client.get_repository_file(
+                installation_id=inst_num,
+                repository_full_name=body.repository_full_name,
+                path=".impacttrace/config.yaml",
+                ref=ref,
+            )
+            if found_cfg is not None:
+                yaml_text = found_cfg[0]
+            found_wf = gh_client.get_repository_file(
+                installation_id=inst_num,
+                repository_full_name=body.repository_full_name,
+                path=wf_path,
+                ref=ref,
+            )
+            if found_wf is not None and not wf_sha_found:
+                wf_sha_found = found_wf[1]
+
         parsed_cfg = None
-        if body.config_yaml:
+        if yaml_text:
             try:
-                parsed_cfg = parse_repo_config_yaml(body.config_yaml)
+                parsed_cfg = parse_repo_config_yaml(yaml_text)
             except ValueError as exc:
                 raise HTTPException(status_code=422, detail=str(exc)) from exc
         report = run_preflight_checks(
             parsed_cfg,
             has_installation=has_install,
-            has_oidc_workflow_pin=body.has_oidc_workflow_pin,
+            has_oidc_workflow_pin=bool(body.has_oidc_workflow_pin or (repo_row and repo_row.trusted_workflow_sha)),
             has_approved_policy=has_approved_pol,
         )
-        return report.model_dump(mode="json")
+        res = report.model_dump(mode="json")
+        res["source"] = source
+        res["repository_full_name"] = body.repository_full_name
+        res["ref"] = ref
+        res["workflow_blob_sha"] = wf_sha_found
+        return res
+
+    @app.post("/v1/integrations/github/publish")
+    def trigger_github_publisher(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+        with session_factory() as s:
+            ctx = _auth(s, authorization)
+            require_role(ctx, "maintainer")
+            results = publish_pending_outbox(s, gh_client)
+            return {"processed": len(results), "results": results}
+
+    @app.get("/v1/integrations/github/outbox")
+    def list_github_outbox(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+        with session_factory() as s:
+            ctx = _auth(s, authorization)
+            require_role(ctx, "reviewer")
+            rows = s.scalars(
+                select(PublicationOutbox)
+                .where(PublicationOutbox.workspace_id == ctx.workspace_id)
+                .order_by(PublicationOutbox.created_at.desc())
+                .limit(50)
+            ).all()
+            return {
+                "items": [
+                    {
+                        "id": r.id,
+                        "run_id": r.run_id,
+                        "tested_revision": r.tested_revision,
+                        "destination": r.destination,
+                        "status": r.status,
+                        "provider_check_id": r.provider_check_id,
+                        "github_check_url": r.github_check_url,
+                        "attempt_count": r.attempt_count,
+                        "last_error": r.last_error,
+                    }
+                    for r in rows
+                ]
+            }
 
     @app.post("/v1/webhooks/github", status_code=202)
     async def github_webhook(
@@ -1599,13 +2213,164 @@ def create_app(
             s.add(delivery)
             s.flush()
 
-            if ev.event_name == "installation" and ev.action == "deleted" and ev.installation_id:
+            if ev.event_name == "installation" and ev.action in ("deleted", "suspend") and ev.installation_id:
                 inst = s.scalar(select(GitHubInstallation).where(GitHubInstallation.installation_id == ev.installation_id))
                 if inst is not None:
                     inst.active = False
                     inst.removed_at = _utcnow()
+                    for r in s.scalars(select(Repository).where(Repository.installation_id == inst.id)).all():
+                        for out in s.scalars(
+                            select(PublicationOutbox)
+                            .join(InvestigationRun, InvestigationRun.id == PublicationOutbox.run_id)
+                            .where(
+                                InvestigationRun.repository_name == r.full_name,
+                                InvestigationRun.workspace_id == r.workspace_id,
+                                PublicationOutbox.status == "pending",
+                            )
+                        ).all():
+                            out.status = "superseded"
+                            out.last_error = "Installation removed or suspended."
                 s.commit()
                 return {"status": "installation_deactivated", "delivery_id": ev.delivery_id}
+
+            if ev.event_name == "installation_repositories" and ev.installation_id:
+                removed = ev.raw_payload.get("repositories_removed") or []
+                for rem in removed:
+                    full_name = str(rem.get("full_name") or "")
+                    if not full_name:
+                        continue
+                    for r in s.scalars(select(Repository).where(Repository.full_name == full_name)).all():
+                        r.active = False
+                        for out in s.scalars(
+                            select(PublicationOutbox)
+                            .join(InvestigationRun, InvestigationRun.id == PublicationOutbox.run_id)
+                            .where(
+                                InvestigationRun.repository_name == r.full_name,
+                                InvestigationRun.workspace_id == r.workspace_id,
+                                PublicationOutbox.status == "pending",
+                            )
+                        ).all():
+                            out.status = "superseded"
+                            out.last_error = "Repository removed from installation."
+                s.commit()
+                return {"status": "installation_repositories_updated", "delivery_id": ev.delivery_id}
+
+            if (
+                ev.event_name == "pull_request"
+                and ev.action == "closed"
+                and ev.repository_full_name
+                and ev.pull_request_number is not None
+            ):
+                repo = s.scalar(select(Repository).where(Repository.full_name == ev.repository_full_name))
+                if repo is not None:
+                    active_runs = s.scalars(
+                        select(InvestigationRun).where(
+                            InvestigationRun.workspace_id == repo.workspace_id,
+                            InvestigationRun.repository_name == repo.full_name,
+                            InvestigationRun.pull_request_number == ev.pull_request_number,
+                            InvestigationRun.phase.notin_(["complete", "cancelled", "superseded", "system_error"]),
+                        )
+                    ).all()
+                    for ar in active_runs:
+                        ar.cancel_requested = True
+                        ar.cancel_reason = "Pull request closed."
+                        ar.phase = "cancelled"
+                        ar.finished_at = _utcnow()
+                        for out in s.scalars(
+                            select(PublicationOutbox).where(
+                                PublicationOutbox.run_id == ar.id,
+                                PublicationOutbox.status == "pending",
+                            )
+                        ).all():
+                            out.status = "superseded"
+                            out.last_error = "Pull request closed."
+                s.commit()
+                return {"status": "pull_request_closed_handled", "delivery_id": ev.delivery_id}
+
+            if ev.event_name == "workflow_run" and ev.action == "completed" and ev.repository_full_name:
+                wf_run = ev.raw_payload.get("workflow_run") or {}
+                wf_head = str(wf_run.get("head_sha") or "")
+                wf_id = str(wf_run.get("id") or "")
+                wf_att = str(wf_run.get("run_attempt") or "1")
+                conclusion = str(wf_run.get("conclusion") or "")
+                repo = s.scalar(select(Repository).where(Repository.full_name == ev.repository_full_name))
+                if repo is None or not wf_head:
+                    delivery.status = "ignored_workflow_run"
+                    s.commit()
+                    return {"status": "ignored", "delivery_id": ev.delivery_id}
+                project = s.scalar(select(Project).where(Project.repository_id == repo.id))
+                if project is None:
+                    delivery.status = "no_project_mapping"
+                    s.commit()
+                    return {"status": "ignored_no_project", "delivery_id": ev.delivery_id}
+                existing_run = s.scalar(
+                    select(InvestigationRun).where(
+                        InvestigationRun.project_id == project.id,
+                        InvestigationRun.candidate_revision == wf_head,
+                        InvestigationRun.phase.notin_(["cancelled", "superseded"]),
+                    ).order_by(InvestigationRun.created_at.desc())
+                )
+                if existing_run is None:
+                    # Actions completed/arrived before pull_request webhook — bind awaiting record!
+                    ctx = AuthContext(
+                        user_id="github-app",
+                        email="github-app@impacttrace.local",
+                        name="GitHub App",
+                        workspace_id=repo.workspace_id,
+                        role="operator",
+                    )
+                    req = CreateRunRequest(
+                        project_id=project.slug,
+                        base_revision=str(wf_run.get("base_sha") or wf_head),
+                        candidate_revision=wf_head,
+                    )
+                    existing_run = _create_run_record(
+                        s, ctx=ctx, project=project, req=req, provenance="connected_pull_request"
+                    )
+                    existing_run.github_repository_id = ev.repository_id or repo.github_repo_id
+                    existing_run.github_installation_id = ev.installation_id
+                    existing_run.phase = "awaiting_evidence"
+                existing_run.actions_run_id = existing_run.actions_run_id or wf_id
+                existing_run.actions_run_attempt = existing_run.actions_run_attempt or wf_att
+                if conclusion in ("failure", "timed_out", "cancelled") and existing_run.phase in ("queued", "awaiting_evidence"):
+                    existing_run.phase = "cancelled" if conclusion == "cancelled" else "complete"
+                    existing_run.decision = None if conclusion == "cancelled" else "hold"
+                    existing_run.decision_label = None if conclusion == "cancelled" else "Inconclusive"
+                    existing_run.summary = f"GitHub Actions workflow concluded with '{conclusion}' before submitting verified evidence."
+                    existing_run.finished_at = _utcnow()
+                    append_run_event(
+                        s,
+                        existing_run,
+                        event_type="workflow.failed",
+                        stage="replay",
+                        summary=existing_run.summary,
+                        payload={"actions_run_id": wf_id, "conclusion": conclusion},
+                    )
+                    if conclusion != "cancelled":
+                        s.add(
+                            PublicationOutbox(
+                                workspace_id=existing_run.workspace_id,
+                                run_id=existing_run.id,
+                                tested_revision=existing_run.candidate_revision,
+                                destination="github_check",
+                                report_version=1,
+                                payload_json={
+                                    "name": "ImpactTrace AI — Semantic Compatibility",
+                                    "head_sha": existing_run.candidate_revision,
+                                    "external_id": f"{existing_run.id}:wf_fail",
+                                    "status": "completed",
+                                    "conclusion": "failure" if existing_run.enforcement_mode and not existing_run.is_fork else "action_required",
+                                    "output": {
+                                        "title": f"Inconclusive — workflow {conclusion}",
+                                        "summary": existing_run.summary,
+                                    },
+                                },
+                                status="pending",
+                            )
+                        )
+                delivery.run_id = existing_run.id
+                s.commit()
+                return {"status": "workflow_run_linked", "delivery_id": ev.delivery_id, "run_id": existing_run.id}
 
             if (
                 ev.event_name == "pull_request"
@@ -1625,22 +2390,73 @@ def create_app(
                     s.commit()
                     return {"status": "ignored_no_project", "delivery_id": ev.delivery_id}
 
-                ctx = AuthContext(
-                    user_id="github-app",
-                    email="github-app@impacttrace.local",
-                    name="GitHub App",
-                    workspace_id=repo.workspace_id,
-                    role="operator",
+                # Check if Actions workflow_run already arrived first for this head_sha!
+                pre_bound = s.scalar(
+                    select(InvestigationRun).where(
+                        InvestigationRun.project_id == project.id,
+                        InvestigationRun.candidate_revision == ev.head_sha,
+                        InvestigationRun.pull_request_number.is_(None),
+                        InvestigationRun.phase.notin_(["cancelled", "superseded"]),
+                    )
                 )
-                req = CreateRunRequest(
-                    project_id=project.slug,
-                    base_revision=ev.base_sha,
-                    candidate_revision=ev.head_sha,
-                    pull_request_number=ev.pull_request_number,
+                diff_files: list[dict[str, Any]] = []
+                if gh_client.is_configured and ev.installation_id and ev.pull_request_number is not None:
+                    with suppress(Exception):
+                        raw_files = gh_client.list_pull_request_files(
+                            installation_id=ev.installation_id,
+                            repository_full_name=ev.repository_full_name,
+                            pull_number=ev.pull_request_number,
+                        )
+                        diff_files = [
+                            {
+                                "filename": f.get("filename"),
+                                "status": f.get("status"),
+                                "additions": f.get("additions"),
+                                "deletions": f.get("deletions"),
+                                "patch": str(f.get("patch") or "")[:4000],
+                            }
+                            for f in raw_files[:30]
+                        ]
+                wf_ref = (
+                    f"{repo.full_name}/{repo.trusted_workflow_path}@{repo.trusted_workflow_sha}"
+                    if repo.trusted_workflow_path and repo.trusted_workflow_sha
+                    else (f"{repo.full_name}/{repo.trusted_workflow_path}@" if repo.trusted_workflow_path else None)
                 )
-                new_run = _create_run_record(
-                    s, ctx=ctx, project=project, req=req, provenance="connected_pull_request"
-                )
+                if pre_bound is not None:
+                    pre_bound.pull_request_number = ev.pull_request_number
+                    pre_bound.base_revision = ev.base_sha
+                    pre_bound.github_repository_id = ev.repository_id or repo.github_repo_id
+                    pre_bound.github_installation_id = ev.installation_id
+                    pre_bound.approved_workflow_ref = wf_ref
+                    pre_bound.is_fork = ev.is_fork
+                    pre_bound.enforcement_mode = bool(repo.mode == "enforcement" and not ev.is_fork)
+                    if diff_files:
+                        pre_bound.diff_context_json = {"changed_files": diff_files}
+                    new_run = pre_bound
+                else:
+                    ctx = AuthContext(
+                        user_id="github-app",
+                        email="github-app@impacttrace.local",
+                        name="GitHub App",
+                        workspace_id=repo.workspace_id,
+                        role="operator",
+                    )
+                    req = CreateRunRequest(
+                        project_id=project.slug,
+                        base_revision=ev.base_sha,
+                        candidate_revision=ev.head_sha,
+                        pull_request_number=ev.pull_request_number,
+                    )
+                    new_run = _create_run_record(
+                        s, ctx=ctx, project=project, req=req, provenance="connected_pull_request"
+                    )
+                    new_run.github_repository_id = ev.repository_id or repo.github_repo_id
+                    new_run.github_installation_id = ev.installation_id
+                    new_run.approved_workflow_ref = wf_ref
+                    new_run.is_fork = ev.is_fork
+                    new_run.enforcement_mode = bool(repo.mode == "enforcement" and not ev.is_fork)
+                    if diff_files:
+                        new_run.diff_context_json = {"changed_files": diff_files}
                 # Supersede any prior active runs for the same PR on older heads!
                 if ev.pull_request_number is not None:
                     older_runs = s.scalars(

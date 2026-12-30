@@ -73,8 +73,13 @@ class CreatePolicyDraftRequest(_Strict):
     rules: list[dict[str, Any]] = Field(min_length=1)
 
 
+class UpdatePolicyDraftRequest(_Strict):
+    description: str | None = None
+    rules: list[dict[str, Any]] = Field(min_length=1)
+
+
 class ApprovePolicyRequest(_Strict):
-    approved_by: str = Field(min_length=1, max_length=255)
+    approved_by: str | None = None
 
 
 class DevLoginRequest(_Strict):
@@ -84,10 +89,29 @@ class DevLoginRequest(_Strict):
     role: Literal["owner", "maintainer", "operator", "reviewer", "viewer"] = "owner"
 
 
+class LinkInstallationRequest(_Strict):
+    installation_id: int = Field(gt=0)
+    account_login: str = Field(min_length=1, max_length=255)
+    account_type: Literal["Organization", "User"] = "Organization"
+    permissions: dict[str, Any] = Field(default_factory=dict)
+
+
+class RegisterRepositoryRequest(_Strict):
+    installation_id: int = Field(gt=0)
+    full_name: str = Field(min_length=3, max_length=255)
+    project_slug: str | None = None
+    project_name: str | None = None
+    domain: str = Field(default="connected", max_length=64)
+    mode: Literal["reporting", "enforcement"] = "reporting"
+    trusted_workflow_path: str = ".github/workflows/impacttrace-verify.yml"
+    trusted_workflow_sha: str | None = None
+
+
 class RepoPreflightRequest(_Strict):
     repository_full_name: str = Field(min_length=1)
     config_yaml: str | None = None
     has_oidc_workflow_pin: bool = False
+    ref: str | None = None
 
 
 class DemoStartRequest(_Strict):

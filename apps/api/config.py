@@ -30,12 +30,32 @@ class ApiSettings:
     github_app_slug: str = field(default_factory=lambda: os.environ.get("GITHUB_APP_SLUG", "impacttrace-ai"))
     github_private_key: str = field(default_factory=lambda: os.environ.get("GITHUB_PRIVATE_KEY", ""))
     github_webhook_secret: str = field(default_factory=lambda: os.environ.get("GITHUB_WEBHOOK_SECRET", ""))
+    github_client_id: str = field(default_factory=lambda: os.environ.get("GITHUB_CLIENT_ID", ""))
+    github_client_secret: str = field(default_factory=lambda: os.environ.get("GITHUB_CLIENT_SECRET", ""))
+    github_oauth_redirect_url: str = field(
+        default_factory=lambda: os.environ.get("GITHUB_OAUTH_REDIRECT_URL", "http://127.0.0.1:8000/v1/auth/github/callback")
+    )
+    github_api_base_url: str = field(default_factory=lambda: os.environ.get("GITHUB_API_BASE_URL", "https://api.github.com"))
+    github_oauth_base_url: str = field(default_factory=lambda: os.environ.get("GITHUB_OAUTH_BASE_URL", "https://github.com"))
+    frontend_url: str = field(default_factory=lambda: os.environ.get("FRONTEND_URL", "http://127.0.0.1:5174"))
     github_oidc_issuer: str = field(
         default_factory=lambda: os.environ.get("GITHUB_OIDC_ISSUER", "https://token.actions.githubusercontent.com")
     )
     github_oidc_audience: str = field(
         default_factory=lambda: os.environ.get("GITHUB_OIDC_AUDIENCE", "impacttrace-ai")
     )
+
+    @property
+    def connected_mode(self) -> bool:
+        return self.execution_mode == "connected_github"
+
+    @property
+    def effective_allow_dev_login(self) -> bool:
+        return self.allow_local_dev_login and not self.connected_mode
+
+    @property
+    def effective_enable_demo_mode(self) -> bool:
+        return self.enable_demo_mode and not self.connected_mode
     model_provider: str = field(default_factory=lambda: os.environ.get("MODEL_PROVIDER", "none"))
     model_name: str = field(default_factory=lambda: os.environ.get("MODEL_NAME", "gemini-2.5-flash-lite"))
     gemini_api_key: str = field(default_factory=lambda: os.environ.get("GEMINI_API_KEY", ""))
