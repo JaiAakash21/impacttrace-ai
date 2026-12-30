@@ -1,0 +1,157 @@
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Ban, ShieldCheck, Sparkles } from 'lucide-react'
+import { api, API_BASE_URL, type RunEventItem } from '../api/client'
+import { useUiStore } from '../store/uiStore'
+import { StatusBadge } from '../components/StatusBadge'
+
+const ORDERED_STAGES = [
+  { key: 'change_analyst', label: 'Change Analyst', kind: 'AI agent' },
+  { key: 'impact_mapper', label: 'Impact Mapper', kind: 'AI agent' },
+  { key: 'probe_designer', label: 'Probe Designer', kind: 'AI agent' },
+  { key: 'replay', label: 'Execution Runner', kind: 'Isolated replay' },
+  { key: 'evaluation', label: 'Rule Evaluator', kind: 'Deterministic (no AI)' },
+  { key: 'skeptic', label: 'Skeptic', kind: 'AI agent' },
+  { key: 'reporting', label: 'Check & Report', kind: 'Evidence publisher' },
+]
+
+export function LiveRunPage() {
+  const { runId = '' } = useParams()
+  const qc = useQueryClient()
+  const authToken = useUiStore((s) => s.authToken)
+  const [events, setEvents] = useState<RunEventItem[]>([])
+  const [sseMode, setSseMode] = useState<'connecting' | 'streaming' | 'polling'>('connecting')
+
+  const runQ = useQuery({
+    queryKey: ['run', runId],
+    queryFn: () => api.getRun(runId, authToken),
+    refetchInterval: (q) => {
+      const p = q.state.data?.phase
+      return p && !['complete', 'cancelled', 'superseded', 'system_error'].includes(p) ? 5000 : false
+    },
+  })
+
+  useEffect(() => {
+    if (!runId) return
+    const es = new EventSource(`${API_BASE_URL}/v1/runs/${encodeURIComponent(runId)}/events`)
+    es.onopen = () => setSseMode('streaming')
+    const handle = (ev: MessageEvent) => {
+      try {
+        const parsed = JSON.parse(ev.data) as RunEventItem
+        setEvents((prev) => (prev.some((x) => x.sequence === parsed.sequence) ? prev : [...prev, parsed]))
+        qc.invalidateQueries({ queryKey: ['run', runId] })
+      } catch {
+        // ignore malformed frame
+      }
+    }
+    ;['run.queued', 'agent.completed', 'agent.unavailable', 'agent.rejected', 'agent.budget_exhausted', 'stage.started', 'replay.completed', 'evaluation.completed', 'run.completed', 'run.cancelled', 'run.superseded', 'run.system_error'].forEach((t) => {
+      es.addEventListener(t, handle as EventListener)
+    })
+    es.onerror = () => {
+      setSseMode('polling')
+      es.close()
+    }
+    return () => es.close()
+  }, [runId, qc])
+
+  const cancelMut = useMutation({
+    mutationFn: () => api.cancelRun(runId, 'Cancelled from Live run console.', authToken),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['run', runId] }),
+  })
+
+  if (runQ.isLoading) return <main id="main" className="frame it-page" role="status">Loading live run…</main>
+  if (runQ.isError || !runQ.data) return <main id="main" className="frame it-page"><div className="it-banner it-banner-fail">Run not found or API unavailable.</div></main>
+
+  const run = runQ.data
+  const terminal = ['complete', 'cancelled', 'superseded', 'system_error'].includes(run.phase)
+  const cov = run.coverage as { mandatory_scenarios_completed?: number; mandatory_scenarios_total?: number }
+
+  return (
+    <main id="main" className="frame it-page">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="it-h1">Live run</h1>
+          <p className="it-sub font-mono text-xs break-all">{run.id}</p>
+          <p className="it-sub">
+            {run.repository}{run.pull_request ? ` · PR #${run.pull_request}` : ''} · Stream: {sseMode}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <StatusBadge value={run.decision || run.phase} labelOverride={run.decision_label || undefined} />
+          {!terminal && (
+            <button type="button" className="action" disabled={cancelMut.isPending} onClick={() => cancelMut.mutate()}>
+              <Ban size={15} /> Cancel run
+            </button>
+          )}
+          <Link to={`/runs/${run.id}`} className="action primary">Open finding</Link>
+        </div>
+      </div>
+
+      <section className="it-stats-row mt-5">
+        <div className="it-stat"><span className="it-stat-label">Mandatory coverage</span><strong>{cov.mandatory_scenarios_total ? `${cov.mandatory_scenarios_completed ?? 0} / ${cov.mandatory_scenarios_total}` : 'Pending'}</strong></div>
+        <div className="it-stat"><span className="it-stat-label">Replay duration</span><strong>{run.elapsed_ms ? `${(run.elapsed_ms / 1000).toFixed(2)}s` : '—'}</strong></div>
+        <div className="it-stat"><span className="it-stat-label">Model tokens</span><strong>{(run.model_input_tokens + run.model_output_tokens).toLocaleString()}</strong></div>
+        <div className="it-stat"><span className="it-stat-label">Measured model cost</span><strong>{run.model_cost_usd > 0 ? `$${run.model_cost_usd.toFixed(5)}` : 'No model calls'}</strong></div>
+      </section>
+
+      <section className="it-section">
+        <h2 className="mb-3">Investigation timeline</h2>
+        <ol className="it-timeline">
+          {ORDERED_STAGES.map((stage) => {
+            const agentRec = run.agents.find((a) => a.role === stage.key)
+            let status = 'pending'
+            let summary = 'Waiting for stage.'
+            if (agentRec) {
+              status = agentRec.status
+              summary = agentRec.summary
+            } else if (stage.key === 'replay') {
+              status = ['evaluation', 'confirmation', 'reporting', 'complete'].includes(run.phase) ? 'completed' : run.phase === 'replay' ? 'running' : 'pending'
+              summary = status === 'completed' ? `Executed isolated attempts in ${(run.elapsed_ms / 1000).toFixed(2)}s.` : 'Isolated differential replay.'
+            } else if (stage.key === 'evaluation') {
+              status = ['confirmation', 'reporting', 'complete'].includes(run.phase) ? 'completed' : run.phase === 'evaluation' ? 'running' : 'pending'
+              summary = run.decision_label ? `Deterministic verdict: ${run.decision_label}.` : 'Pure R1–R8 rule evaluation.'
+            } else if (stage.key === 'reporting') {
+              status = run.phase === 'complete' ? 'completed' : run.phase === 'reporting' ? 'running' : 'pending'
+              summary = run.summary || 'Persist sanitized report and outbox.'
+            }
+            const isDet = stage.key === 'evaluation'
+            return (
+              <li key={stage.key} className={`it-timeline-item ${isDet ? 'deterministic' : ''}`}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    {isDet ? <ShieldCheck size={17} className="text-pass" /> : <Sparkles size={16} className="text-primary" />}
+                    <strong>{stage.label}</strong>
+                    <span className="it-kind-tag">{stage.kind}</span>
+                  </div>
+                  <StatusBadge value={status} />
+                </div>
+                <p className="text-sm text-secondary mt-1">{summary}</p>
+                {agentRec && (
+                  <div className="text-xs font-mono text-secondary mt-1">
+                    model={agentRec.model_identifier} · prompt={agentRec.prompt_revision} · tokens={agentRec.input_tokens}/{agentRec.output_tokens}
+                  </div>
+                )}
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+
+      {events.length > 0 && (
+        <section className="it-section">
+          <h2 className="mb-3">Ordered event log</h2>
+          <div className="it-card font-mono text-xs it-event-log">
+            {events.map((e) => (
+              <div key={e.sequence} className="it-event-line">
+                <span className="text-secondary">#{e.sequence}</span>
+                <span className="font-semibold">{e.stage}</span>
+                <span>{e.summary}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  )
+}

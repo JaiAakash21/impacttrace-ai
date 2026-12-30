@@ -1,0 +1,133 @@
+{
+  "run_id": "run_3458a21637ba4f42b3360f5025cb968a",
+  "inv_id": "run_900f4b2b33dc4bddbff79239287c2265",
+  "verify_run_id": "run_5950b1d024cf43adace4e89a95eb28ef",
+  "screens": {
+    "01-start": {
+      "1440": {
+        "route": "/",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | Find API changes that break business behavior. |  | Compare real"
+      },
+      "390": {
+        "route": "/",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | Find API changes that break business behavior. |  | Compare real"
+      }
+    },
+    "02-runs": {
+      "1440": {
+        "route": "/runs",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | Runs |  | Ordered blocked first, held next, running, then cleare"
+      },
+      "390": {
+        "route": "/runs",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | Runs |  | Ordered blocked first, held next, running, then cleare"
+      }
+    },
+    "03-finding-live": {
+      "1440": {
+        "route": "/runs/run_3458a21637ba4f42b3360f5025cb968a",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | storefront / checkout-api · PR #42 · Controlled execution | Li"
+      },
+      "390": {
+        "route": "/runs/run_3458a21637ba4f42b3360f5025cb968a",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | storefront / checkout-api · PR #42 · Controlled execution | Li"
+      }
+    },
+    "04-fix-check": {
+      "1440": {
+        "route": "/runs/run_5950b1d024cf43adace4e89a95eb28ef/verify",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | Back to parent finding | No violation found: Fix verification "
+      },
+      "390": {
+        "route": "/runs/run_5950b1d024cf43adace4e89a95eb28ef/verify",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | Back to parent finding | No violation found: Fix verification "
+      }
+    },
+    "05-live-run": {
+      "1440": {
+        "route": "/runs/run_3458a21637ba4f42b3360f5025cb968a/live",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | Live run · run_3458a21637ba4f42b3360f5025cb968a |  | storefront "
+      },
+      "390": {
+        "route": "/runs/run_3458a21637ba4f42b3360f5025cb968a/live",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | Live run · run_3458a21637ba4f42b3360f5025cb968a |  | storefront "
+      }
+    },
+    "06-rules": {
+      "1440": {
+        "route": "/rules",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | Business rules |  | Approved revisions are immutable. AI can sug"
+      },
+      "390": {
+        "route": "/rules",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to content | ImpactTrace AI | Start | Runs | Rules | Sample Finding | Controlled local | Business rules |  | Approved revisions are immutable. AI can sug"
+      }
+    },
+    "07-finding-sample": {
+      "1440": {
+        "route": "/finding-preview",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to finding | ImpactTrace AI | storefront / checkout-api | PR #42 | Synthetic data | Blocked: standard delivery became express |  | Checkout A charged"
+      },
+      "390": {
+        "route": "/finding-preview",
+        "overflow": false,
+        "h1Count": 1,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "preview": "Skip to finding | ImpactTrace AI | storefront / checkout-api | PR #42 | Synthetic data | Blocked: standard delivery became express |  | Checkout A charged"
+      }
+    }
+  }
+}

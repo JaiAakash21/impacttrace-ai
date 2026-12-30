@@ -1,0 +1,365 @@
+{
+  "url": "http://127.0.0.1:5174/",
+  "mode": "baseline",
+  "viewports": {
+    "1440": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "overflowInit": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflow": false
+      },
+      "stepOverflows": [],
+      "contrastChecked": 57,
+      "contrastFails": [],
+      "dialogContrastFails": [],
+      "minContrast": 5.4,
+      "a11y": {
+        "issues": [],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Blocked: standard delivery became expres"
+          },
+          {
+            "level": 2,
+            "text": "Checkout A"
+          },
+          {
+            "level": 3,
+            "text": "Old provider"
+          },
+          {
+            "level": 3,
+            "text": "New provider"
+          },
+          {
+            "level": 3,
+            "text": "With fix"
+          },
+          {
+            "level": 2,
+            "text": "Where it first differs"
+          },
+          {
+            "level": 3,
+            "text": "AI suggestion"
+          },
+          {
+            "level": 2,
+            "text": "Why trust this"
+          },
+          {
+            "level": 3,
+            "text": "Approved rules"
+          },
+          {
+            "level": 3,
+            "text": "Control passed"
+          },
+          {
+            "level": 3,
+            "text": "Pre-existing fault"
+          }
+        ],
+        "landmarks": [
+          {
+            "tag": "header",
+            "labelled": null
+          },
+          {
+            "tag": "main",
+            "labelled": null
+          },
+          {
+            "tag": "section",
+            "labelled": "verdict"
+          },
+          {
+            "tag": "section",
+            "labelled": "comparison"
+          },
+          {
+            "tag": "section",
+            "labelled": "trace"
+          },
+          {
+            "tag": "aside",
+            "labelled": null
+          },
+          {
+            "tag": "section",
+            "labelled": "trust"
+          },
+          {
+            "tag": "footer",
+            "labelled": null
+          }
+        ],
+        "fontsLoaded": [
+          "Inter Variable (100 900)",
+          "JetBrains Mono Variable (100 800)"
+        ],
+        "bodyFont": "\"Inter Variable\", sans-serif",
+        "codeFont": "\"JetBrains Mono Variable\", monospace",
+        "lang": "en",
+        "title": "Finding · ImpactTrace AI"
+      },
+      "focusCheck": {
+        "footerInfo": {
+          "height": 69,
+          "top": 831,
+          "position": "sticky"
+        },
+        "count": 5,
+        "issues": [],
+        "sampleOutlines": [
+          {
+            "sig": "BUTTON|Code line|",
+            "outlineWidth": "3px"
+          },
+          {
+            "sig": "BUTTON|Checkout calculates the order |",
+            "outlineWidth": "3px"
+          },
+          {
+            "sig": "BUTTON|Review proposed fix|",
+            "outlineWidth": "3px"
+          },
+          {
+            "sig": "BUTTON|Replay this case|",
+            "outlineWidth": "3px"
+          },
+          {
+            "sig": "BUTTON|Mark as intended|",
+            "outlineWidth": "3px"
+          }
+        ]
+      },
+      "screenshots": [
+        "C:\\Users\\keshv\\.gemini\\antigravity\\scratch\\impacttrace-ai\\artifacts\\review\\finding\\finding-1440-viewport.png",
+        "C:\\Users\\keshv\\.gemini\\antigravity\\scratch\\impacttrace-ai\\artifacts\\review\\finding\\finding-1440-full.png"
+      ]
+    },
+    "390": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "overflowInit": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "bodyScrollWidth": 390,
+        "overflow": false
+      },
+      "stepOverflows": [],
+      "contrastChecked": 56,
+      "contrastFails": [],
+      "dialogContrastFails": [],
+      "minContrast": 5.4,
+      "a11y": {
+        "issues": [],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Blocked: standard delivery became expres"
+          },
+          {
+            "level": 2,
+            "text": "Checkout A"
+          },
+          {
+            "level": 3,
+            "text": "Old provider"
+          },
+          {
+            "level": 3,
+            "text": "New provider"
+          },
+          {
+            "level": 3,
+            "text": "With fix"
+          },
+          {
+            "level": 2,
+            "text": "Where it first differs"
+          },
+          {
+            "level": 3,
+            "text": "AI suggestion"
+          },
+          {
+            "level": 2,
+            "text": "Why trust this"
+          },
+          {
+            "level": 3,
+            "text": "Approved rules"
+          },
+          {
+            "level": 3,
+            "text": "Control passed"
+          },
+          {
+            "level": 3,
+            "text": "Pre-existing fault"
+          }
+        ],
+        "landmarks": [
+          {
+            "tag": "header",
+            "labelled": null
+          },
+          {
+            "tag": "main",
+            "labelled": null
+          },
+          {
+            "tag": "section",
+            "labelled": "verdict"
+          },
+          {
+            "tag": "section",
+            "labelled": "comparison"
+          },
+          {
+            "tag": "section",
+            "labelled": "trace"
+          },
+          {
+            "tag": "aside",
+            "labelled": null
+          },
+          {
+            "tag": "section",
+            "labelled": "trust"
+          },
+          {
+            "tag": "footer",
+            "labelled": null
+          }
+        ],
+        "fontsLoaded": [
+          "Inter Variable (100 900)",
+          "JetBrains Mono Variable (100 800)"
+        ],
+        "bodyFont": "\"Inter Variable\", sans-serif",
+        "codeFont": "\"JetBrains Mono Variable\", monospace",
+        "lang": "en",
+        "title": "Finding · ImpactTrace AI"
+      },
+      "focusCheck": {
+        "footerInfo": {
+          "height": 121,
+          "top": 723,
+          "position": "sticky"
+        },
+        "count": 5,
+        "issues": [],
+        "sampleOutlines": [
+          {
+            "sig": "BUTTON|Code line|",
+            "outlineWidth": "3px"
+          },
+          {
+            "sig": "BUTTON|Checkout calculates the order |",
+            "outlineWidth": "3px"
+          },
+          {
+            "sig": "BUTTON|Review proposed fix|",
+            "outlineWidth": "3px"
+          },
+          {
+            "sig": "BUTTON|Replay this case|",
+            "outlineWidth": "3px"
+          },
+          {
+            "sig": "BUTTON|Mark as intended|",
+            "outlineWidth": "3px"
+          }
+        ]
+      },
+      "screenshots": [
+        "C:\\Users\\keshv\\.gemini\\antigravity\\scratch\\impacttrace-ai\\artifacts\\review\\finding\\finding-390-viewport.png",
+        "C:\\Users\\keshv\\.gemini\\antigravity\\scratch\\impacttrace-ai\\artifacts\\review\\finding\\finding-390-full.png"
+      ]
+    }
+  },
+  "interactions": {
+    "initialChecks": {
+      "hasBlockedHeading": true,
+      "hasOld1050": true,
+      "hasNew1150": true,
+      "hasDelta100": true,
+      "hasNotRunYet": true,
+      "hasSynthetic": true,
+      "hasAISuggestion": true,
+      "hasR3NotTested": true,
+      "hasPreExisting": true,
+      "hasControlPassed": true,
+      "step2ExpandedInit": true,
+      "step0ExpandedInit": true
+    },
+    "fixDialog": {
+      "openedByEnter": true,
+      "initialFocusInDialog": true,
+      "tabAndShiftTabContained": false,
+      "focusReturnedOnEscape": true,
+      "focusReturnedOnBackBtn": true,
+      "focusReturnedOnCloseX": true
+    },
+    "replay": {
+      "busyTextDuringReplay": "Replay this case",
+      "noticeAfterReplay": "Demo replay complete. 2 of 2 runs failed rules 1 and 2.",
+      "stillNotRunYet": true
+    },
+    "focusWithNotice1440": {
+      "footerInfo": {
+        "height": 102,
+        "top": 798,
+        "position": "sticky"
+      },
+      "issues": []
+    },
+    "waiver": {
+      "whitespaceOwnerBlocked": true,
+      "whitespaceOwnerValidity": "Please match the requested format.",
+      "whitespaceReasonBlocked": true,
+      "whitespaceReasonAlert": "Enter a reason for this waiver.",
+      "whitespaceReasonFocused": true,
+      "pastDateBlocked": true,
+      "pastDateValidity": "Value must be 30-12-2026 or later.",
+      "savedClosed": true,
+      "savedHeading": "Intended change: standard delivery became express",
+      "savedNotice": "Demo waiver saved in this tab.",
+      "savedKeepsFailCard": true,
+      "savedKeepsR1Fail": true,
+      "savedEditLabel": true,
+      "reloadedHeading": "Intended change: standard delivery became express",
+      "reloadedHasWaiver": true,
+      "expiredHeading": "Blocked: standard delivery became express",
+      "expiredStorageCleared": true,
+      "malformedJsonResult": "System error. Reload to retry.",
+      "freshTabHeading": "Blocked: standard delivery became express"
+    },
+    "focusWithNotice390": {
+      "footerInfo": {
+        "height": 175,
+        "top": 669,
+        "position": "sticky"
+      },
+      "issues": []
+    },
+    "skipLink": {
+      "tag": "A",
+      "text": "Skip to finding",
+      "top": 8,
+      "left": 16,
+      "width": 127.015625,
+      "height": 45,
+      "clipPath": "none"
+    }
+  }
+}
