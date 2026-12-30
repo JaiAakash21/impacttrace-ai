@@ -1,0 +1,1040 @@
+{
+  "applied_waivers": [],
+  "artifacts": [
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:9ec3285a5688935d070a3247c779d447b3737148ef924aeed9f4d64a98ee5e6f",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:f7e5642aa81c64b135ca01d87c73cbe298b97c70b575707303acc93badd60a3a",
+      "size_bytes": 213
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:ac97f113b70f342398ab6c759d227073c7a84b5d01b019352081fa9e87608392",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:945834db92606b7db3f45e0e03be416ca8172eacb378d0974524dbd7d78043a4",
+      "size_bytes": 213
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-standard-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:ebd8a973e23bb894fc93ed59d0cdab13bf916514b812c4b40d94c2dac10fb5f1",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-standard-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:0f5cda26ec997cff37a7e8eeea971f5ac27da8abe07d1e788a5c3ec819fdb1ee",
+      "size_bytes": 213
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-standard-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:c791525d696f4833bd54c3e28a29820dd0cd3c62993ae2f52784372fd47928c1",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-standard-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:96d3facd717478569342ff610126b308831177d0846cde1723483a81f69ff9e1",
+      "size_bytes": 213
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-express-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:ed2127e9d94fc5e4a129ae87fe555ef6aa378c118d190270e12d996b9bd23e11",
+      "size_bytes": 211
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-express-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:5b5c2b482c1d90ce7f87037089466cfe5548960c8ffae35dd6273c621af50b8b",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-express-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:d25fcfdd7caee1fb9b2f622098e01fb2dc7a53302689410762754a048de3b0bb",
+      "size_bytes": 211
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-express-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:a8259c27a64de7d371ee7e7699fee2f1aa14a264efa536c1795aef1d4cae2449",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-express-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:32aabd10ac28ad1c8fdb5dd9d29cb64ef09e58d8908bda928f1685db369245e4",
+      "size_bytes": 211
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-express-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:fd97de2aa5be2b07bd397790725fda6541e69864dfffb933bd4912417c773372",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-express-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:4d4aea8029dc3cb76eaa07bf2ca76a4f33d94f86e9bf6ed5a08cc430876ee9cd",
+      "size_bytes": 211
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-express-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:f05305c366861f650e7fc8f53c20a2bfcc9312322e9d9ef78c6f5a208c4af729",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-retry-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:1ff39f4696dfebbd3cc1f2f8a90b1214cbc1b420f438af568f59f94a4d8ff2c7",
+      "size_bytes": 218
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-retry-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:3dc35ffe1281ef008c8687ae8cfb1fab40070a3a84ddf38fc9c4b1b9f9d5a109",
+      "size_bytes": 219
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-retry-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:62bd82e8778250cae0c8ca54b25e7102a2ab6f46d3ab28877aaad5071b2ac5ac",
+      "size_bytes": 218
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-retry-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:fa3243edf0e4e1b13f8d80e4b03e2807f9e66d06e0cfeb2bd110c9700305e1f8",
+      "size_bytes": 219
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/evidence_bundle.v1.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:6950e354a842b749092bcf872a449d30623529ddfa183a0ede8f0beb46db98a3",
+      "size_bytes": 160364
+    }
+  ],
+  "base_revision": {
+    "kind": "content_digest",
+    "label": "shipping-provider-v1",
+    "source_path": "examples/commerce/provider/server.py",
+    "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+  },
+  "candidate_revision": {
+    "kind": "content_digest",
+    "label": "shipping-provider-v2",
+    "source_path": "examples/commerce/provider/server.py",
+    "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+  },
+  "consumers": [
+    {
+      "id": "checkout-a",
+      "manifest_revision": "1.0.0",
+      "name": "Checkout A",
+      "owner": "Checkout team",
+      "project_id": "proj-commerce",
+      "repository": "local/impacttrace-commerce-fixture",
+      "revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "slug": "checkout-a"
+    },
+    {
+      "id": "checkout-b",
+      "manifest_revision": "1.0.0",
+      "name": "Checkout B",
+      "owner": "Checkout team",
+      "project_id": "proj-commerce",
+      "repository": "local/impacttrace-commerce-fixture",
+      "revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "slug": "checkout-b"
+    }
+  ],
+  "coverage": {
+    "consumers_covered": [
+      "checkout-a",
+      "checkout-b"
+    ],
+    "infra_errors": 0,
+    "mandatory_rules_evaluated": 15,
+    "mandatory_rules_missing": 0,
+    "mandatory_scenarios_completed": 5,
+    "mandatory_scenarios_total": 5,
+    "rules_covered": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "untested_rules": []
+  },
+  "decision": "pass",
+  "decision_label": "No violation found",
+  "elapsed_ms": 32479,
+  "evaluations": [
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": "standard",
+      "baseline_fail_count": 0,
+      "baseline_observed": "standard",
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": "standard",
+      "candidate_fail_count": 0,
+      "candidate_observed": "standard",
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-a",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-a-standard-baseline-r1:obs:0",
+        "proof-repair-verified-checkout-a-standard-baseline-r2:obs:0",
+        "proof-repair-verified-checkout-a-standard-candidate-r1:obs:0",
+        "proof-repair-verified-checkout-a-standard-candidate-r2:obs:0"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R1",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-a-standard",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "baseline_fail_count": 0,
+      "baseline_observed": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "candidate_fail_count": 0,
+      "candidate_observed": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-a",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-a-standard-baseline-r1:obs:1",
+        "proof-repair-verified-checkout-a-standard-baseline-r1:obs:2",
+        "proof-repair-verified-checkout-a-standard-baseline-r2:obs:1",
+        "proof-repair-verified-checkout-a-standard-baseline-r2:obs:2",
+        "proof-repair-verified-checkout-a-standard-candidate-r1:obs:1",
+        "proof-repair-verified-checkout-a-standard-candidate-r1:obs:2",
+        "proof-repair-verified-checkout-a-standard-candidate-r2:obs:1",
+        "proof-repair-verified-checkout-a-standard-candidate-r2:obs:2"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R2",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-a-standard",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "baseline_fail_count": 0,
+      "baseline_observed": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "candidate_fail_count": 0,
+      "candidate_observed": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-a",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-a-standard-baseline-r1:obs:3",
+        "proof-repair-verified-checkout-a-standard-baseline-r1:obs:4",
+        "proof-repair-verified-checkout-a-standard-baseline-r1:obs:5",
+        "proof-repair-verified-checkout-a-standard-baseline-r2:obs:3",
+        "proof-repair-verified-checkout-a-standard-baseline-r2:obs:4",
+        "proof-repair-verified-checkout-a-standard-baseline-r2:obs:5",
+        "proof-repair-verified-checkout-a-standard-candidate-r1:obs:3",
+        "proof-repair-verified-checkout-a-standard-candidate-r1:obs:4",
+        "proof-repair-verified-checkout-a-standard-candidate-r1:obs:5",
+        "proof-repair-verified-checkout-a-standard-candidate-r2:obs:3",
+        "proof-repair-verified-checkout-a-standard-candidate-r2:obs:4",
+        "proof-repair-verified-checkout-a-standard-candidate-r2:obs:5"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R3",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-a-standard",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": "standard",
+      "baseline_fail_count": 0,
+      "baseline_observed": "standard",
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": "standard",
+      "candidate_fail_count": 0,
+      "candidate_observed": "standard",
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-b",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-b-standard-baseline-r1:obs:0",
+        "proof-repair-verified-checkout-b-standard-baseline-r2:obs:0",
+        "proof-repair-verified-checkout-b-standard-candidate-r1:obs:0",
+        "proof-repair-verified-checkout-b-standard-candidate-r2:obs:0"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R1",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-b-standard",
+      "workflow_id": "wf-checkout-b"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "baseline_fail_count": 0,
+      "baseline_observed": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "candidate_fail_count": 0,
+      "candidate_observed": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-b",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-b-standard-baseline-r1:obs:1",
+        "proof-repair-verified-checkout-b-standard-baseline-r1:obs:2",
+        "proof-repair-verified-checkout-b-standard-baseline-r2:obs:1",
+        "proof-repair-verified-checkout-b-standard-baseline-r2:obs:2",
+        "proof-repair-verified-checkout-b-standard-candidate-r1:obs:1",
+        "proof-repair-verified-checkout-b-standard-candidate-r1:obs:2",
+        "proof-repair-verified-checkout-b-standard-candidate-r2:obs:1",
+        "proof-repair-verified-checkout-b-standard-candidate-r2:obs:2"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R2",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-b-standard",
+      "workflow_id": "wf-checkout-b"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "baseline_fail_count": 0,
+      "baseline_observed": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "candidate_fail_count": 0,
+      "candidate_observed": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-b",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-b-standard-baseline-r1:obs:3",
+        "proof-repair-verified-checkout-b-standard-baseline-r1:obs:4",
+        "proof-repair-verified-checkout-b-standard-baseline-r1:obs:5",
+        "proof-repair-verified-checkout-b-standard-baseline-r2:obs:3",
+        "proof-repair-verified-checkout-b-standard-baseline-r2:obs:4",
+        "proof-repair-verified-checkout-b-standard-baseline-r2:obs:5",
+        "proof-repair-verified-checkout-b-standard-candidate-r1:obs:3",
+        "proof-repair-verified-checkout-b-standard-candidate-r1:obs:4",
+        "proof-repair-verified-checkout-b-standard-candidate-r1:obs:5",
+        "proof-repair-verified-checkout-b-standard-candidate-r2:obs:3",
+        "proof-repair-verified-checkout-b-standard-candidate-r2:obs:4",
+        "proof-repair-verified-checkout-b-standard-candidate-r2:obs:5"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R3",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-b-standard",
+      "workflow_id": "wf-checkout-b"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": "express",
+      "baseline_fail_count": 0,
+      "baseline_observed": "express",
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": "express",
+      "candidate_fail_count": 0,
+      "candidate_observed": "express",
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-a",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-a-express-baseline-r1:obs:0",
+        "proof-repair-verified-checkout-a-express-baseline-r2:obs:0",
+        "proof-repair-verified-checkout-a-express-candidate-r1:obs:0",
+        "proof-repair-verified-checkout-a-express-candidate-r2:obs:0"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R1",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-a-express",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": {
+        "amount_minor": 115000,
+        "currency": "INR"
+      },
+      "baseline_fail_count": 0,
+      "baseline_observed": {
+        "amount_minor": 115000,
+        "currency": "INR"
+      },
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": {
+        "amount_minor": 115000,
+        "currency": "INR"
+      },
+      "candidate_fail_count": 0,
+      "candidate_observed": {
+        "amount_minor": 115000,
+        "currency": "INR"
+      },
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-a",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-a-express-baseline-r1:obs:1",
+        "proof-repair-verified-checkout-a-express-baseline-r1:obs:2",
+        "proof-repair-verified-checkout-a-express-baseline-r2:obs:1",
+        "proof-repair-verified-checkout-a-express-baseline-r2:obs:2",
+        "proof-repair-verified-checkout-a-express-candidate-r1:obs:1",
+        "proof-repair-verified-checkout-a-express-candidate-r1:obs:2",
+        "proof-repair-verified-checkout-a-express-candidate-r2:obs:1",
+        "proof-repair-verified-checkout-a-express-candidate-r2:obs:2"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R2",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-a-express",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "baseline_fail_count": 0,
+      "baseline_observed": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "candidate_fail_count": 0,
+      "candidate_observed": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-a",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-a-express-baseline-r1:obs:3",
+        "proof-repair-verified-checkout-a-express-baseline-r1:obs:4",
+        "proof-repair-verified-checkout-a-express-baseline-r1:obs:5",
+        "proof-repair-verified-checkout-a-express-baseline-r2:obs:3",
+        "proof-repair-verified-checkout-a-express-baseline-r2:obs:4",
+        "proof-repair-verified-checkout-a-express-baseline-r2:obs:5",
+        "proof-repair-verified-checkout-a-express-candidate-r1:obs:3",
+        "proof-repair-verified-checkout-a-express-candidate-r1:obs:4",
+        "proof-repair-verified-checkout-a-express-candidate-r1:obs:5",
+        "proof-repair-verified-checkout-a-express-candidate-r2:obs:3",
+        "proof-repair-verified-checkout-a-express-candidate-r2:obs:4",
+        "proof-repair-verified-checkout-a-express-candidate-r2:obs:5"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R3",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-a-express",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": "express",
+      "baseline_fail_count": 0,
+      "baseline_observed": "express",
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": "express",
+      "candidate_fail_count": 0,
+      "candidate_observed": "express",
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-b",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-b-express-baseline-r1:obs:0",
+        "proof-repair-verified-checkout-b-express-baseline-r2:obs:0",
+        "proof-repair-verified-checkout-b-express-candidate-r1:obs:0",
+        "proof-repair-verified-checkout-b-express-candidate-r2:obs:0"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R1",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-b-express",
+      "workflow_id": "wf-checkout-b"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": {
+        "amount_minor": 115000,
+        "currency": "INR"
+      },
+      "baseline_fail_count": 0,
+      "baseline_observed": {
+        "amount_minor": 115000,
+        "currency": "INR"
+      },
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": {
+        "amount_minor": 115000,
+        "currency": "INR"
+      },
+      "candidate_fail_count": 0,
+      "candidate_observed": {
+        "amount_minor": 115000,
+        "currency": "INR"
+      },
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-b",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-b-express-baseline-r1:obs:1",
+        "proof-repair-verified-checkout-b-express-baseline-r1:obs:2",
+        "proof-repair-verified-checkout-b-express-baseline-r2:obs:1",
+        "proof-repair-verified-checkout-b-express-baseline-r2:obs:2",
+        "proof-repair-verified-checkout-b-express-candidate-r1:obs:1",
+        "proof-repair-verified-checkout-b-express-candidate-r1:obs:2",
+        "proof-repair-verified-checkout-b-express-candidate-r2:obs:1",
+        "proof-repair-verified-checkout-b-express-candidate-r2:obs:2"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R2",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-b-express",
+      "workflow_id": "wf-checkout-b"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "baseline_fail_count": 0,
+      "baseline_observed": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "candidate_fail_count": 0,
+      "candidate_observed": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-b",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-b-express-baseline-r1:obs:3",
+        "proof-repair-verified-checkout-b-express-baseline-r1:obs:4",
+        "proof-repair-verified-checkout-b-express-baseline-r1:obs:5",
+        "proof-repair-verified-checkout-b-express-baseline-r2:obs:3",
+        "proof-repair-verified-checkout-b-express-baseline-r2:obs:4",
+        "proof-repair-verified-checkout-b-express-baseline-r2:obs:5",
+        "proof-repair-verified-checkout-b-express-candidate-r1:obs:3",
+        "proof-repair-verified-checkout-b-express-candidate-r1:obs:4",
+        "proof-repair-verified-checkout-b-express-candidate-r1:obs:5",
+        "proof-repair-verified-checkout-b-express-candidate-r2:obs:3",
+        "proof-repair-verified-checkout-b-express-candidate-r2:obs:4",
+        "proof-repair-verified-checkout-b-express-candidate-r2:obs:5"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R3",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-b-express",
+      "workflow_id": "wf-checkout-b"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": "standard",
+      "baseline_fail_count": 0,
+      "baseline_observed": "standard",
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": "standard",
+      "candidate_fail_count": 0,
+      "candidate_observed": "standard",
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-a",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:0",
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:0",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:0",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:0"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R1",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-a-standard-retry",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "baseline_fail_count": 0,
+      "baseline_observed": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "candidate_fail_count": 0,
+      "candidate_observed": {
+        "amount_minor": 105000,
+        "currency": "INR"
+      },
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-a",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:1",
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:2",
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:1",
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:2",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:1",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:2",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:1",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:2"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R2",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-a-standard-retry",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "applied_waiver_id": null,
+      "approval_status": "approved",
+      "baseline_expected": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "baseline_fail_count": 0,
+      "baseline_observed": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "baseline_pass_count": 2,
+      "baseline_statuses": [
+        "pass",
+        "pass"
+      ],
+      "candidate_expected": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "candidate_fail_count": 0,
+      "candidate_observed": {
+        "charge_count": 1,
+        "fulfillment_count": 1,
+        "order_count": 1
+      },
+      "candidate_pass_count": 2,
+      "candidate_statuses": [
+        "pass",
+        "pass"
+      ],
+      "classification": "pass",
+      "consumer_id": "checkout-a",
+      "evidence_observation_ids": [
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:3",
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:4",
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:5",
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:3",
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:4",
+        "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:5",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:3",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:4",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:5",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:3",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:4",
+        "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:5"
+      ],
+      "mandatory": true,
+      "notes": "Both baseline and candidate passed 2/2.",
+      "raw_violation": "pass",
+      "rule_id": "R3",
+      "rule_revision": "1.0.0",
+      "scenario_id": "checkout-a-standard-retry",
+      "workflow_id": "wf-checkout-a"
+    }
+  ],
+  "evidence_bundle_digest": "sha256:6950e354a842b749092bcf872a449d30623529ddfa183a0ede8f0beb46db98a3",
+  "findings": [],
+  "finished_at": "2026-12-30T11:00:52.496878Z",
+  "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+  "fixture_id": "fixture-cart-v1",
+  "limitations": [
+    "Controlled execution fixture; does not represent a connected external GitHub repository.",
+    "No AI agents or external model calls executed in Phase 1."
+  ],
+  "phase": "complete",
+  "policy_digest": "sha256:7313e476a788cb621dac3dcddaa6470a70e3a37e56e255b0a73e5e0be5ec241a",
+  "policy_id": "policy-commerce-v1",
+  "policy_version": "1.0.0",
+  "project": {
+    "created_at": "2026-12-30T00:00:00Z",
+    "id": "proj-commerce",
+    "repository": "local/impacttrace-commerce-fixture",
+    "slug": "commerce-shipping-proof",
+    "workspace_id": "ws-local-controlled"
+  },
+  "provenance": "controlled_execution",
+  "repair_check": {
+    "alternate_selection_passed": true,
+    "cleared": true,
+    "control_case_passed": true,
+    "mandatory_suite_passed": true,
+    "missing_checks": [],
+    "original_case_passed": true,
+    "parent_finding_ids": [
+      "proof-unpatched:checkout-a-standard:checkout-a:R1",
+      "proof-unpatched:checkout-a-standard:checkout-a:R2",
+      "proof-unpatched:checkout-a-standard-retry:checkout-a:R1",
+      "proof-unpatched:checkout-a-standard-retry:checkout-a:R2"
+    ],
+    "parent_run_id": "proof-unpatched",
+    "r3_counts_verified": true
+  },
+  "report_digest": "sha256:0758d8b4faf5993c0a5ebd90b097e515f24ca0127b68fd9af92a25535907fd15",
+  "required_repeats": 2,
+  "run_id": "proof-repair-verified",
+  "schema_version": "1.0.0",
+  "simulated_dependencies": [
+    "SQLite test-mode order, charge, and fulfillment ledgers (no real payments).",
+    "Local loopback HTTP processes standing in for disposable GitHub Actions runners."
+  ],
+  "started_at": "2026-12-30T11:00:20.017519Z",
+  "summary": "No violation found: 5/5 mandatory scenarios and 15 rule checks passed.",
+  "verification_link": {
+    "changed_consumers": [
+      "checkout-a"
+    ],
+    "consumer_revisions_after": {
+      "checkout-a": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864",
+      "checkout-b": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+    },
+    "consumer_revisions_before": {
+      "checkout-a": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a",
+      "checkout-b": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+    },
+    "fix_digest": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864",
+    "parent_finding_ids": [
+      "proof-unpatched:checkout-a-standard:checkout-a:R1",
+      "proof-unpatched:checkout-a-standard:checkout-a:R2",
+      "proof-unpatched:checkout-a-standard-retry:checkout-a:R1",
+      "proof-unpatched:checkout-a-standard-retry:checkout-a:R2"
+    ],
+    "parent_run_id": "proof-unpatched",
+    "verified_all_mandatory": true
+  },
+  "workflows": [
+    {
+      "consumer_id": "checkout-a",
+      "critical": true,
+      "id": "wf-checkout-a",
+      "name": "Checkout A order flow",
+      "registered_actions": [
+        "checkout.submit"
+      ],
+      "slug": "checkout-a-flow"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "critical": true,
+      "id": "wf-checkout-b",
+      "name": "Checkout B order flow",
+      "registered_actions": [
+        "checkout.submit"
+      ],
+      "slug": "checkout-b-flow"
+    }
+  ],
+  "workspace": {
+    "created_at": "2026-12-30T00:00:00Z",
+    "id": "ws-local-controlled",
+    "name": "Local Controlled Proof Workspace",
+    "slug": "local-controlled"
+  }
+}

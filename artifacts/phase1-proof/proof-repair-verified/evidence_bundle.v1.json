@@ -1,0 +1,3922 @@
+{
+  "artifacts": [
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:9ec3285a5688935d070a3247c779d447b3737148ef924aeed9f4d64a98ee5e6f",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:f7e5642aa81c64b135ca01d87c73cbe298b97c70b575707303acc93badd60a3a",
+      "size_bytes": 213
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:ac97f113b70f342398ab6c759d227073c7a84b5d01b019352081fa9e87608392",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:945834db92606b7db3f45e0e03be416ca8172eacb378d0974524dbd7d78043a4",
+      "size_bytes": 213
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-standard-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:ebd8a973e23bb894fc93ed59d0cdab13bf916514b812c4b40d94c2dac10fb5f1",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-standard-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:0f5cda26ec997cff37a7e8eeea971f5ac27da8abe07d1e788a5c3ec819fdb1ee",
+      "size_bytes": 213
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-standard-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:c791525d696f4833bd54c3e28a29820dd0cd3c62993ae2f52784372fd47928c1",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-standard-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:96d3facd717478569342ff610126b308831177d0846cde1723483a81f69ff9e1",
+      "size_bytes": 213
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-express-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:ed2127e9d94fc5e4a129ae87fe555ef6aa378c118d190270e12d996b9bd23e11",
+      "size_bytes": 211
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-express-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:5b5c2b482c1d90ce7f87037089466cfe5548960c8ffae35dd6273c621af50b8b",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-express-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:d25fcfdd7caee1fb9b2f622098e01fb2dc7a53302689410762754a048de3b0bb",
+      "size_bytes": 211
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-express-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:a8259c27a64de7d371ee7e7699fee2f1aa14a264efa536c1795aef1d4cae2449",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-express-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:32aabd10ac28ad1c8fdb5dd9d29cb64ef09e58d8908bda928f1685db369245e4",
+      "size_bytes": 211
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-express-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:fd97de2aa5be2b07bd397790725fda6541e69864dfffb933bd4912417c773372",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-express-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:4d4aea8029dc3cb76eaa07bf2ca76a4f33d94f86e9bf6ed5a08cc430876ee9cd",
+      "size_bytes": 211
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-b-express-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:f05305c366861f650e7fc8f53c20a2bfcc9312322e9d9ef78c6f5a208c4af729",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-retry-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:1ff39f4696dfebbd3cc1f2f8a90b1214cbc1b420f438af568f59f94a4d8ff2c7",
+      "size_bytes": 218
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-retry-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:3dc35ffe1281ef008c8687ae8cfb1fab40070a3a84ddf38fc9c4b1b9f9d5a109",
+      "size_bytes": 219
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-retry-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:62bd82e8778250cae0c8ca54b25e7102a2ab6f46d3ab28877aaad5071b2ac5ac",
+      "size_bytes": 218
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-repair-verified/artifacts/proof-repair-verified-checkout-a-standard-retry-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:fa3243edf0e4e1b13f8d80e4b03e2807f9e66d06e0cfeb2bd110c9700305e1f8",
+      "size_bytes": 219
+    }
+  ],
+  "attempts": [
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r1",
+      "finished_at": "2026-12-30T11:00:21.535988Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-130d88ca6984",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 1,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-standard",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:20.019809Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r1",
+      "finished_at": "2026-12-30T11:00:23.246489Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-56206df2ee19",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 1,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-standard",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:21.538009Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r2",
+      "finished_at": "2026-12-30T11:00:24.704553Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-76374865809a",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 2,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-standard",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:23.246489Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r2",
+      "finished_at": "2026-12-30T11:00:26.521138Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-977e78f66e79",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 2,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-standard",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:24.705571Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r1",
+      "finished_at": "2026-12-30T11:00:28.065709Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-9de987aac83f",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 1,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-b-standard",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:26.522141Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r1",
+      "finished_at": "2026-12-30T11:00:29.605362Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-f53ebe53981b",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 1,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-b-standard",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:28.066734Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r2",
+      "finished_at": "2026-12-30T11:00:31.377653Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-1d58558ffe4a",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 2,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-b-standard",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:29.606463Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r2",
+      "finished_at": "2026-12-30T11:00:33.409606Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-802e891fb3a6",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 2,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-b-standard",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:31.378653Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r1",
+      "finished_at": "2026-12-30T11:00:35.047199Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-21b3b8056a38",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 1,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-express",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:33.410577Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r1",
+      "finished_at": "2026-12-30T11:00:36.703551Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-0e75b1384384",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 1,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-express",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:35.048205Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r2",
+      "finished_at": "2026-12-30T11:00:38.454413Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-25c949e43a31",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 2,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-express",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:36.704551Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r2",
+      "finished_at": "2026-12-30T11:00:40.102248Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-256b48e4c709",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 2,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-express",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:38.456677Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r1",
+      "finished_at": "2026-12-30T11:00:41.568956Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-6b2d0c90936e",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 1,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-b-express",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:40.103854Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r1",
+      "finished_at": "2026-12-30T11:00:43.108867Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-728733ce9fe5",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 1,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-b-express",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:41.569955Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r2",
+      "finished_at": "2026-12-30T11:00:44.596184Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-5810ce01d6b9",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 2,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-b-express",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:43.109867Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r2",
+      "finished_at": "2026-12-30T11:00:46.108177Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-ad30ef2c3060",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 2,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-b-express",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:44.597205Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "finished_at": "2026-12-30T11:00:47.786105Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-20667895d68f",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 1,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-standard-retry",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:46.109194Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "finished_at": "2026-12-30T11:00:49.411878Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-99c9c2df4c92",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 1,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-standard-retry",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:47.787124Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "finished_at": "2026-12-30T11:00:51.042155Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-0b09720705a8",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 2,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-standard-retry",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:49.411878Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a_fixed",
+        "source_path": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+        "value": "sha256:261b4edc456e5e5f75fd62ce5066f94cda30f193f0cca27dfa3d0f00e8c7d864"
+      },
+      "error_message": null,
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "finished_at": "2026-12-30T11:00:52.481454Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-503d3c445896",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 2,
+      "run_id": "proof-repair-verified",
+      "scenario_id": "checkout-a-standard-retry",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:51.043160Z",
+      "status": "completed"
+    }
+  ],
+  "fixture": {
+    "content_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+    "currency": "INR",
+    "data": {
+      "basket_minor": 100000,
+      "notes": "Independent reference price list kept separate from provider and consumer implementations.",
+      "price_list_minor": {
+        "express": 15000,
+        "standard": 5000
+      }
+    },
+    "frozen_clock": "2026-12-30T00:00:00Z",
+    "id": "fixture-cart-v1",
+    "project_id": "proj-commerce",
+    "random_seed": 42,
+    "version": "1.0.0"
+  },
+  "observations": [
+    {
+      "artifact_digest": "sha256:ca4b24de104c6a0a35cb40ec897fcfac8b36db8134194a8f558d34745323d665",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:ca4b24de104c6a0a35cb40ec897fcfac8b36db8134194a8f558d34745323d665",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:ca4b24de104c6a0a35cb40ec897fcfac8b36db8134194a8f558d34745323d665",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:ca4b24de104c6a0a35cb40ec897fcfac8b36db8134194a8f558d34745323d665",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:ca4b24de104c6a0a35cb40ec897fcfac8b36db8134194a8f558d34745323d665",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:ca4b24de104c6a0a35cb40ec897fcfac8b36db8134194a8f558d34745323d665",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:7e54afcbcf8baa507e328d2b574e21e2b16ecd0e1420e7a41483a9af8903e638",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:7e54afcbcf8baa507e328d2b574e21e2b16ecd0e1420e7a41483a9af8903e638",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:7e54afcbcf8baa507e328d2b574e21e2b16ecd0e1420e7a41483a9af8903e638",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:7e54afcbcf8baa507e328d2b574e21e2b16ecd0e1420e7a41483a9af8903e638",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:7e54afcbcf8baa507e328d2b574e21e2b16ecd0e1420e7a41483a9af8903e638",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:7e54afcbcf8baa507e328d2b574e21e2b16ecd0e1420e7a41483a9af8903e638",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:3bd0d3af89e05a77446735a939d177a8f085fc0047da962e594d41834ab8b408",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:3bd0d3af89e05a77446735a939d177a8f085fc0047da962e594d41834ab8b408",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:3bd0d3af89e05a77446735a939d177a8f085fc0047da962e594d41834ab8b408",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:3bd0d3af89e05a77446735a939d177a8f085fc0047da962e594d41834ab8b408",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:3bd0d3af89e05a77446735a939d177a8f085fc0047da962e594d41834ab8b408",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:3bd0d3af89e05a77446735a939d177a8f085fc0047da962e594d41834ab8b408",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-standard-baseline-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:0f170f8640a2fb8eaaadd3e1629fa94e968269414b5f60da35a8237c70eb2a52",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:0f170f8640a2fb8eaaadd3e1629fa94e968269414b5f60da35a8237c70eb2a52",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:0f170f8640a2fb8eaaadd3e1629fa94e968269414b5f60da35a8237c70eb2a52",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:0f170f8640a2fb8eaaadd3e1629fa94e968269414b5f60da35a8237c70eb2a52",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:0f170f8640a2fb8eaaadd3e1629fa94e968269414b5f60da35a8237c70eb2a52",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:0f170f8640a2fb8eaaadd3e1629fa94e968269414b5f60da35a8237c70eb2a52",
+      "attempt_key": "proof-repair-verified:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-standard-candidate-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:42c5fbaa3544076cdbd190dbc3838260e009b0a71b926449f393f088f4058e0b",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:42c5fbaa3544076cdbd190dbc3838260e009b0a71b926449f393f088f4058e0b",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:42c5fbaa3544076cdbd190dbc3838260e009b0a71b926449f393f088f4058e0b",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:42c5fbaa3544076cdbd190dbc3838260e009b0a71b926449f393f088f4058e0b",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:42c5fbaa3544076cdbd190dbc3838260e009b0a71b926449f393f088f4058e0b",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:42c5fbaa3544076cdbd190dbc3838260e009b0a71b926449f393f088f4058e0b",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:e1a5c6352235d1cc242229460d540e9e329157bf3536796a9a094b36eaa96e67",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:e1a5c6352235d1cc242229460d540e9e329157bf3536796a9a094b36eaa96e67",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:e1a5c6352235d1cc242229460d540e9e329157bf3536796a9a094b36eaa96e67",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:e1a5c6352235d1cc242229460d540e9e329157bf3536796a9a094b36eaa96e67",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:e1a5c6352235d1cc242229460d540e9e329157bf3536796a9a094b36eaa96e67",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:e1a5c6352235d1cc242229460d540e9e329157bf3536796a9a094b36eaa96e67",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:0a1d84e2ca5193671f42eac2116a61709c174e2d81d106b22a962848f953d140",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:0a1d84e2ca5193671f42eac2116a61709c174e2d81d106b22a962848f953d140",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:0a1d84e2ca5193671f42eac2116a61709c174e2d81d106b22a962848f953d140",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:0a1d84e2ca5193671f42eac2116a61709c174e2d81d106b22a962848f953d140",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:0a1d84e2ca5193671f42eac2116a61709c174e2d81d106b22a962848f953d140",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:0a1d84e2ca5193671f42eac2116a61709c174e2d81d106b22a962848f953d140",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-b-standard-baseline-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:76c4218ffb3cd5af36a0fa8f8f7f40acdd97615b8e43061e7d74bf845145d3ce",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:76c4218ffb3cd5af36a0fa8f8f7f40acdd97615b8e43061e7d74bf845145d3ce",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:76c4218ffb3cd5af36a0fa8f8f7f40acdd97615b8e43061e7d74bf845145d3ce",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:76c4218ffb3cd5af36a0fa8f8f7f40acdd97615b8e43061e7d74bf845145d3ce",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:76c4218ffb3cd5af36a0fa8f8f7f40acdd97615b8e43061e7d74bf845145d3ce",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:76c4218ffb3cd5af36a0fa8f8f7f40acdd97615b8e43061e7d74bf845145d3ce",
+      "attempt_key": "proof-repair-verified:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-b-standard-candidate-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d1747c1de06bbbe7ebd8770a0376d4644f76cd83744a01931b944326ce4d8da1",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r1",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:d1747c1de06bbbe7ebd8770a0376d4644f76cd83744a01931b944326ce4d8da1",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r1",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d1747c1de06bbbe7ebd8770a0376d4644f76cd83744a01931b944326ce4d8da1",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:d1747c1de06bbbe7ebd8770a0376d4644f76cd83744a01931b944326ce4d8da1",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d1747c1de06bbbe7ebd8770a0376d4644f76cd83744a01931b944326ce4d8da1",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d1747c1de06bbbe7ebd8770a0376d4644f76cd83744a01931b944326ce4d8da1",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:34e51b15b2ae1384c7e48b9ed4c4adb020acc0c2a99ac061abf0eda4aee86b65",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r1",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:34e51b15b2ae1384c7e48b9ed4c4adb020acc0c2a99ac061abf0eda4aee86b65",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r1",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:34e51b15b2ae1384c7e48b9ed4c4adb020acc0c2a99ac061abf0eda4aee86b65",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:34e51b15b2ae1384c7e48b9ed4c4adb020acc0c2a99ac061abf0eda4aee86b65",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:34e51b15b2ae1384c7e48b9ed4c4adb020acc0c2a99ac061abf0eda4aee86b65",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:34e51b15b2ae1384c7e48b9ed4c4adb020acc0c2a99ac061abf0eda4aee86b65",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:da39a893a2076cee90ba61cd1770b66592ce7c8a9a209df107002499cfcc28ec",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r2",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:da39a893a2076cee90ba61cd1770b66592ce7c8a9a209df107002499cfcc28ec",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r2",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:da39a893a2076cee90ba61cd1770b66592ce7c8a9a209df107002499cfcc28ec",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:da39a893a2076cee90ba61cd1770b66592ce7c8a9a209df107002499cfcc28ec",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:da39a893a2076cee90ba61cd1770b66592ce7c8a9a209df107002499cfcc28ec",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:da39a893a2076cee90ba61cd1770b66592ce7c8a9a209df107002499cfcc28ec",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-baseline-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-express-baseline-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:f9140695dd640685f08e5b0d9cabc10301e425c2f0c1aaa138d5085e25a38b70",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r2",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:f9140695dd640685f08e5b0d9cabc10301e425c2f0c1aaa138d5085e25a38b70",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r2",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:f9140695dd640685f08e5b0d9cabc10301e425c2f0c1aaa138d5085e25a38b70",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:f9140695dd640685f08e5b0d9cabc10301e425c2f0c1aaa138d5085e25a38b70",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:f9140695dd640685f08e5b0d9cabc10301e425c2f0c1aaa138d5085e25a38b70",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:f9140695dd640685f08e5b0d9cabc10301e425c2f0c1aaa138d5085e25a38b70",
+      "attempt_key": "proof-repair-verified:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-express-candidate-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-express-candidate-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:a48c64c018412c88edbd8ffb09fe20ea70b117f23fb6979a3e7ca8d13f6b87c7",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r1",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:a48c64c018412c88edbd8ffb09fe20ea70b117f23fb6979a3e7ca8d13f6b87c7",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r1",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:a48c64c018412c88edbd8ffb09fe20ea70b117f23fb6979a3e7ca8d13f6b87c7",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:a48c64c018412c88edbd8ffb09fe20ea70b117f23fb6979a3e7ca8d13f6b87c7",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:a48c64c018412c88edbd8ffb09fe20ea70b117f23fb6979a3e7ca8d13f6b87c7",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:a48c64c018412c88edbd8ffb09fe20ea70b117f23fb6979a3e7ca8d13f6b87c7",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:202e8d93a0ddeba3686eee2c04d14f5a480fe4e5b468b89fab6844098e06a89b",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r1",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:202e8d93a0ddeba3686eee2c04d14f5a480fe4e5b468b89fab6844098e06a89b",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r1",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:202e8d93a0ddeba3686eee2c04d14f5a480fe4e5b468b89fab6844098e06a89b",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:202e8d93a0ddeba3686eee2c04d14f5a480fe4e5b468b89fab6844098e06a89b",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:202e8d93a0ddeba3686eee2c04d14f5a480fe4e5b468b89fab6844098e06a89b",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:202e8d93a0ddeba3686eee2c04d14f5a480fe4e5b468b89fab6844098e06a89b",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:e4a9dfb9ee37d2c21b4d437246c78d2a2486c935b05346d5607c8ab58f120c02",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r2",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:e4a9dfb9ee37d2c21b4d437246c78d2a2486c935b05346d5607c8ab58f120c02",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r2",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:e4a9dfb9ee37d2c21b4d437246c78d2a2486c935b05346d5607c8ab58f120c02",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:e4a9dfb9ee37d2c21b4d437246c78d2a2486c935b05346d5607c8ab58f120c02",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:e4a9dfb9ee37d2c21b4d437246c78d2a2486c935b05346d5607c8ab58f120c02",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:e4a9dfb9ee37d2c21b4d437246c78d2a2486c935b05346d5607c8ab58f120c02",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-baseline-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-b-express-baseline-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4792de821dd953ee68465a16ffa62d149143bb1b79f99ab3e0b0037c0ace6d8c",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r2",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:4792de821dd953ee68465a16ffa62d149143bb1b79f99ab3e0b0037c0ace6d8c",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r2",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4792de821dd953ee68465a16ffa62d149143bb1b79f99ab3e0b0037c0ace6d8c",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:4792de821dd953ee68465a16ffa62d149143bb1b79f99ab3e0b0037c0ace6d8c",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4792de821dd953ee68465a16ffa62d149143bb1b79f99ab3e0b0037c0ace6d8c",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4792de821dd953ee68465a16ffa62d149143bb1b79f99ab3e0b0037c0ace6d8c",
+      "attempt_key": "proof-repair-verified:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-b-express-candidate-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-b-express-candidate-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-b-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dedea8512e73b34aa5dc13ba4f9556107e1548c456fac19b09691d6711a7cdf3",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:dedea8512e73b34aa5dc13ba4f9556107e1548c456fac19b09691d6711a7cdf3",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dedea8512e73b34aa5dc13ba4f9556107e1548c456fac19b09691d6711a7cdf3",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:dedea8512e73b34aa5dc13ba4f9556107e1548c456fac19b09691d6711a7cdf3",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dedea8512e73b34aa5dc13ba4f9556107e1548c456fac19b09691d6711a7cdf3",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dedea8512e73b34aa5dc13ba4f9556107e1548c456fac19b09691d6711a7cdf3",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:ff412926925373fb97e2532f4b8b4332e0fb2fe76b759bc2de3d304d7b3dea42",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:ff412926925373fb97e2532f4b8b4332e0fb2fe76b759bc2de3d304d7b3dea42",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:ff412926925373fb97e2532f4b8b4332e0fb2fe76b759bc2de3d304d7b3dea42",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:ff412926925373fb97e2532f4b8b4332e0fb2fe76b759bc2de3d304d7b3dea42",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:ff412926925373fb97e2532f4b8b4332e0fb2fe76b759bc2de3d304d7b3dea42",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:ff412926925373fb97e2532f4b8b4332e0fb2fe76b759bc2de3d304d7b3dea42",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dfd5944f65380926479580afab07c7d8b4dd2c9c6e1c14c44c68ade06b78d1da",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:dfd5944f65380926479580afab07c7d8b4dd2c9c6e1c14c44c68ade06b78d1da",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dfd5944f65380926479580afab07c7d8b4dd2c9c6e1c14c44c68ade06b78d1da",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:dfd5944f65380926479580afab07c7d8b4dd2c9c6e1c14c44c68ade06b78d1da",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dfd5944f65380926479580afab07c7d8b4dd2c9c6e1c14c44c68ade06b78d1da",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dfd5944f65380926479580afab07c7d8b4dd2c9c6e1c14c44c68ade06b78d1da",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d2e4a7d9efca70436a6455a98cd36f215a1837f3618bb19169cd28957b591c31",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:d2e4a7d9efca70436a6455a98cd36f215a1837f3618bb19169cd28957b591c31",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d2e4a7d9efca70436a6455a98cd36f215a1837f3618bb19169cd28957b591c31",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:d2e4a7d9efca70436a6455a98cd36f215a1837f3618bb19169cd28957b591c31",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d2e4a7d9efca70436a6455a98cd36f215a1837f3618bb19169cd28957b591c31",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d2e4a7d9efca70436a6455a98cd36f215a1837f3618bb19169cd28957b591c31",
+      "attempt_key": "proof-repair-verified:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    }
+  ],
+  "policy": {
+    "approved_at": "2026-12-30T00:00:00Z",
+    "approved_by": "Checkout team",
+    "content_digest": "sha256:7313e476a788cb621dac3dcddaa6470a70e3a37e56e255b0a73e5e0be5ec241a",
+    "id": "policy-commerce-v1",
+    "project_id": "proj-commerce",
+    "rules": [
+      {
+        "applies_to_workflows": [],
+        "approval_status": "approved",
+        "approved_by": "Checkout team",
+        "config": {
+          "expected_fact_key": "selected_delivery",
+          "observed_field_path": "ledger.fulfillment.method",
+          "require_independent_observer": true
+        },
+        "description": "The service recorded in the fulfillment ledger equals the shopper's selected delivery method.",
+        "evaluator_kind": "field_equals",
+        "id": "R1",
+        "mandatory": true,
+        "revision": "1.0.0",
+        "title": "Fulfill selected delivery method"
+      },
+      {
+        "applies_to_workflows": [],
+        "approval_status": "approved",
+        "approved_by": "Checkout team",
+        "config": {
+          "base_minor_fact_key": "basket_minor",
+          "currency_fact_key": "currency",
+          "observed_currency_path": "ledger.charge.currency",
+          "observed_total_path": "ledger.charge.total_minor",
+          "reference_table_path": "price_list_minor",
+          "require_independent_observer": true,
+          "selector_fact_key": "selected_delivery"
+        },
+        "description": "Final charged total in minor units matches the basket plus the fixed reference fee for the selected method.",
+        "evaluator_kind": "reference_sum",
+        "id": "R2",
+        "mandatory": true,
+        "revision": "1.0.0",
+        "title": "Charge basket plus independent delivery fee"
+      },
+      {
+        "applies_to_workflows": [],
+        "approval_status": "approved",
+        "approved_by": "Checkout team",
+        "config": {
+          "expected_counts": {
+            "charge_count": 1,
+            "fulfillment_count": 1,
+            "order_count": 1
+          },
+          "observed_count_paths": {
+            "charge_count": "ledger.counts.charge_count",
+            "fulfillment_count": "ledger.counts.fulfillment_count",
+            "order_count": "ledger.counts.order_count"
+          },
+          "require_independent_observer": true
+        },
+        "description": "One logical checkout submission creates exactly one order, one charge, and one fulfillment, including across retries.",
+        "evaluator_kind": "effect_counts",
+        "id": "R3",
+        "mandatory": true,
+        "revision": "1.0.0",
+        "title": "One order and one charge per submission"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "run_id": "proof-repair-verified",
+  "scenarios": [
+    {
+      "action_sequence": [
+        "checkout.submit"
+      ],
+      "applicable_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "consumer_id": "checkout-a",
+      "expected_facts": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard"
+      },
+      "id": "checkout-a-standard",
+      "inputs": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard",
+        "simulate_retry_count": 0
+      },
+      "is_alternate_selection": false,
+      "is_control": false,
+      "mandatory": true,
+      "name": "Checkout A · standard delivery",
+      "normalized_input_digest": "sha256:27eb2e04e9f9c22d518a8755dda54bd14a0b7756d6050ee9b38c4b95d5200dd8",
+      "project_id": "proj-commerce",
+      "revision": "1.0.0",
+      "source": "required_suite",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "action_sequence": [
+        "checkout.submit"
+      ],
+      "applicable_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "consumer_id": "checkout-b",
+      "expected_facts": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard"
+      },
+      "id": "checkout-b-standard",
+      "inputs": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard",
+        "simulate_retry_count": 0
+      },
+      "is_alternate_selection": false,
+      "is_control": true,
+      "mandatory": true,
+      "name": "Checkout B · standard delivery (control)",
+      "normalized_input_digest": "sha256:27eb2e04e9f9c22d518a8755dda54bd14a0b7756d6050ee9b38c4b95d5200dd8",
+      "project_id": "proj-commerce",
+      "revision": "1.0.0",
+      "source": "required_suite",
+      "workflow_id": "wf-checkout-b"
+    },
+    {
+      "action_sequence": [
+        "checkout.submit"
+      ],
+      "applicable_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "consumer_id": "checkout-a",
+      "expected_facts": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "express"
+      },
+      "id": "checkout-a-express",
+      "inputs": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "express",
+        "simulate_retry_count": 0
+      },
+      "is_alternate_selection": true,
+      "is_control": false,
+      "mandatory": true,
+      "name": "Checkout A · express delivery (alternate selection)",
+      "normalized_input_digest": "sha256:4722eff58b4e7a1c548bc247972144a40709d7e20bc8a29445984b3525d1bf50",
+      "project_id": "proj-commerce",
+      "revision": "1.0.0",
+      "source": "required_suite",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "action_sequence": [
+        "checkout.submit"
+      ],
+      "applicable_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "consumer_id": "checkout-b",
+      "expected_facts": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "express"
+      },
+      "id": "checkout-b-express",
+      "inputs": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "express",
+        "simulate_retry_count": 0
+      },
+      "is_alternate_selection": true,
+      "is_control": true,
+      "mandatory": true,
+      "name": "Checkout B · express delivery (alternate control)",
+      "normalized_input_digest": "sha256:4722eff58b4e7a1c548bc247972144a40709d7e20bc8a29445984b3525d1bf50",
+      "project_id": "proj-commerce",
+      "revision": "1.0.0",
+      "source": "required_suite",
+      "workflow_id": "wf-checkout-b"
+    },
+    {
+      "action_sequence": [
+        "checkout.submit"
+      ],
+      "applicable_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "consumer_id": "checkout-a",
+      "expected_facts": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard"
+      },
+      "id": "checkout-a-standard-retry",
+      "inputs": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard",
+        "simulate_retry_count": 1
+      },
+      "is_alternate_selection": false,
+      "is_control": false,
+      "mandatory": true,
+      "name": "Checkout A · standard delivery with client retry (R3)",
+      "normalized_input_digest": "sha256:3a9d477a2fbab8edba94e180e2f4ff01743c3d1cd9d557fcd0c7308550945328",
+      "project_id": "proj-commerce",
+      "revision": "1.0.0",
+      "source": "required_suite",
+      "workflow_id": "wf-checkout-a"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "steps_by_execution": {
+    "proof-repair-verified-checkout-a-express-baseline-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-express-baseline-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-express-baseline-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-express-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-express-candidate-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-express-candidate-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-express-candidate-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-express-candidate-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-standard-baseline-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-standard-baseline-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-standard-baseline-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-standard-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-standard-candidate-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-standard-candidate-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-standard-candidate-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-standard-candidate-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-standard-retry-baseline-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 2,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-standard-retry-baseline-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 2,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-standard-retry-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-standard-retry-candidate-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 2,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-a-standard-retry-candidate-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a_fixed.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 2,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-a-standard-retry-candidate-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-b-express-baseline-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-b-express-baseline-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-b-express-baseline-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-b-express-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-b-express-candidate-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-b-express-candidate-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-b-express-candidate-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-b-express-candidate-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-b-standard-baseline-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-b-standard-baseline-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-b-standard-baseline-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-b-standard-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-b-standard-candidate-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-b-standard-candidate-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-repair-verified-checkout-b-standard-candidate-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-repair-verified-checkout-b-standard-candidate-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ]
+  },
+  "waivers": []
+}

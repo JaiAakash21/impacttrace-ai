@@ -1,0 +1,16 @@
+{
+  "id": "fixture-cart-v1",
+  "project_id": "proj-commerce",
+  "version": "1.0.0",
+  "frozen_clock": "2026-12-30T00:00:00Z",
+  "random_seed": 42,
+  "currency": "INR",
+  "data": {
+    "basket_minor": 100000,
+    "price_list_minor": {
+      "standard": 5000,
+      "express": 15000
+    },
+    "notes": "Independent reference price list kept separate from provider and consumer implementations."
+  }
+}

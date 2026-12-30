@@ -1,0 +1,48 @@
+{
+  "manifest_version": "1.0.0",
+  "project_slug": "commerce-shipping-proof",
+  "provenance": "controlled_execution",
+  "description": "Controlled executable fixture demonstrating a silent shipping default change across two consumers.",
+  "provider": {
+    "entrypoint": "examples.commerce.provider.server",
+    "health_path": "/health",
+    "reset_path": "/reset",
+    "observe_path": "/ledger/fulfillments",
+    "supported_versions": ["v1", "v2"]
+  },
+  "consumers": {
+    "checkout-a": {
+      "owner": "Checkout team",
+      "entrypoint": "examples.commerce.consumer.server",
+      "variant": "checkout_a",
+      "repaired_variant": "checkout_a_fixed",
+      "source_file": "examples/commerce/consumer/variants/checkout_a.py",
+      "repaired_source_file": "examples/commerce/consumer/variants/checkout_a_fixed.py",
+      "health_path": "/health",
+      "reset_path": "/reset",
+      "action_path": "/checkout/run",
+      "observe_path": "/ledger/state"
+    },
+    "checkout-b": {
+      "owner": "Checkout team",
+      "entrypoint": "examples.commerce.consumer.server",
+      "variant": "checkout_b",
+      "source_file": "examples/commerce/consumer/variants/checkout_b.py",
+      "health_path": "/health",
+      "reset_path": "/reset",
+      "action_path": "/checkout/run",
+      "observe_path": "/ledger/state"
+    }
+  },
+  "actions": [
+    {
+      "id": "checkout.submit",
+      "description": "Submit a shopper delivery selection through the checkout service into the isolated test-mode ledger."
+    }
+  ],
+  "fixtures": "examples/commerce/fixtures/cart_v1.json",
+  "policy": "examples/commerce/fixtures/policy_v1.json",
+  "simulated_dependencies": [
+    "SQLite test-mode order and charge ledgers (no real payment processing)."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "policy-commerce-v1",
+  "project_id": "proj-commerce",
+  "version": "1.0.0",
+  "approved_by": "Checkout team",
+  "approved_at": "2026-12-30T00:00:00Z",
+  "rules": [
+    {
+      "id": "R1",
+      "revision": "1.0.0",
+      "title": "Fulfill selected delivery method",
+      "description": "The service recorded in the fulfillment ledger equals the shopper's selected delivery method.",
+      "approval_status": "approved",
+      "approved_by": "Checkout team",
+      "evaluator_kind": "field_equals",
+      "mandatory": true,
+      "applies_to_workflows": [],
+      "config": {
+        "expected_fact_key": "selected_delivery",
+        "observed_field_path": "ledger.fulfillment.method",
+        "require_independent_observer": true
+      }
+    },
+    {
+      "id": "R2",
+      "revision": "1.0.0",
+      "title": "Charge basket plus independent delivery fee",
+      "description": "Final charged total in minor units matches the basket plus the fixed reference fee for the selected method.",
+      "approval_status": "approved",
+      "approved_by": "Checkout team",
+      "evaluator_kind": "reference_sum",
+      "mandatory": true,
+      "applies_to_workflows": [],
+      "config": {
+        "base_minor_fact_key": "basket_minor",
+        "currency_fact_key": "currency",
+        "selector_fact_key": "selected_delivery",
+        "reference_table_path": "price_list_minor",
+        "observed_total_path": "ledger.charge.total_minor",
+        "observed_currency_path": "ledger.charge.currency",
+        "require_independent_observer": true
+      }
+    },
+    {
+      "id": "R3",
+      "revision": "1.0.0",
+      "title": "One order and one charge per submission",
+      "description": "One logical checkout submission creates exactly one order, one charge, and one fulfillment, including across retries.",
+      "approval_status": "approved",
+      "approved_by": "Checkout team",
+      "evaluator_kind": "effect_counts",
+      "mandatory": true,
+      "applies_to_workflows": [],
+      "config": {
+        "expected_counts": {
+          "order_count": 1,
+          "charge_count": 1,
+          "fulfillment_count": 1
+        },
+        "observed_count_paths": {
+          "order_count": "ledger.counts.order_count",
+          "charge_count": "ledger.counts.charge_count",
+          "fulfillment_count": "ledger.counts.fulfillment_count"
+        },
+        "require_independent_observer": true
+      }
+    }
+  ]
+}

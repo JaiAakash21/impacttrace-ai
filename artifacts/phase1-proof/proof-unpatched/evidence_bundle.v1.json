@@ -1,0 +1,3886 @@
+{
+  "artifacts": [
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-standard-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:73fda6cdc98474c363f1dcbac28f894d7754f965b7ada502a05512924316dbb1",
+      "size_bytes": 206
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-standard-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:14d2423e22c3d6e9ee3408c6eb42606d7316af03387e8955221caff75824b778",
+      "size_bytes": 207
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-standard-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:1d98665138e9b7ea9c4ac7b23208a05a0369f80c92eb7f54b0b557bfd4baf883",
+      "size_bytes": 206
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-standard-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:37e2cd1ee16b39ba2a6f019d1604e869f7968c0b18ed97303d7f83adea0ffdbd",
+      "size_bytes": 207
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-b-standard-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:4b65134bce73c3cb50bc4f465983e7dbea4dfbc08fef73467f558b811ba944b5",
+      "size_bytes": 206
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-b-standard-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:4b5655beaddf7763422b1817919110967394ef2d639214b08b15208a2148915e",
+      "size_bytes": 207
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-b-standard-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:39a4cd09f856a79fc296ae71d5609c2677afed5012ef1b5dad802f49f645f8b5",
+      "size_bytes": 206
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-b-standard-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:0cc3610c8538b9fda564d2a83df84a471d410ce235456d54ad91d3e1bc0d2248",
+      "size_bytes": 207
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-express-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:cd63cd70f2fe3a19927006b3ec27620d707411bd0eda62323b01e399ff32ecd1",
+      "size_bytes": 205
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-express-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:251a9dda893d747076d61a6d4a7f13421ac3db4a614509ef26639384cfe012ca",
+      "size_bytes": 206
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-express-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:21a42b7a8dd270fc7c6d898cbc2afeec0ce7fac15c28bf9fd7c26f579b58b0bb",
+      "size_bytes": 205
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-express-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:9a03573cdff14319571368038052cbd08335d69b03a5aa3cb78bc3279c4f9316",
+      "size_bytes": 206
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-b-express-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:468793729503ed7eb66927c34f1d5b445291562c3fc65a1da3bffd76a9738093",
+      "size_bytes": 205
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-b-express-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:560abb2cc41bf2eadeca3a7a83a083e744b851db50d2f36c2e619104556b4342",
+      "size_bytes": 206
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-b-express-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:d17ffdc8c112f9a0df5937a8d28cdfad08b8a3025418ab46c1fedb018716b2cc",
+      "size_bytes": 205
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-b-express-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:b2f1ad46a8185e24edff0825d63b7f78db7c2611fc477bdcf57471b78169cbfc",
+      "size_bytes": 206
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-standard-retry-baseline-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:c06f6d1fcdb32308f326ed24df9807738a51fb7b1d69707a9f6d3d35516d4f75",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-standard-retry-candidate-r1.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:71d9ba2a5b9c8824950dd71d25ac27c445362c223863b97f3f66b88ffd9ce298",
+      "size_bytes": 213
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-standard-retry-baseline-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:9acd4562264d2ea1bb71ea21f68b1f697e360aa01c80ae18bb1f0214a4f9f6b7",
+      "size_bytes": 212
+    },
+    {
+      "key": "artifacts/phase1-proof/proof-unpatched/artifacts/proof-unpatched-checkout-a-standard-retry-candidate-r2.meta.json",
+      "media_type": "application/json",
+      "redacted": true,
+      "sha256": "sha256:94441e1d79903804f702bf20395b4075a43c845b89bbf31f46578cc33a2511aa",
+      "size_bytes": 213
+    }
+  ],
+  "attempts": [
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r1",
+      "finished_at": "2026-12-30T10:59:50.117242Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-956ae18cb7bf",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 1,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-standard",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T10:59:48.504604Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r1",
+      "finished_at": "2026-12-30T10:59:51.917449Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-1cc1b36f953b",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 1,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-standard",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T10:59:50.122080Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+      "finished_at": "2026-12-30T10:59:53.712781Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-423ad8f16acb",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 2,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-standard",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T10:59:51.918452Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r2",
+      "finished_at": "2026-12-30T10:59:55.511354Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-ae5ef0104323",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 2,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-standard",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T10:59:53.713786Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r1",
+      "finished_at": "2026-12-30T10:59:57.269398Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-c8d97398ee06",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 1,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-b-standard",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T10:59:55.512355Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r1",
+      "finished_at": "2026-12-30T10:59:58.894493Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-0600184cf8f2",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 1,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-b-standard",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T10:59:57.271453Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r2",
+      "finished_at": "2026-12-30T11:00:00.405638Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-4efe56d863b4",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 2,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-b-standard",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T10:59:58.895492Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r2",
+      "finished_at": "2026-12-30T11:00:01.883828Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-090ef697ea29",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 2,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-b-standard",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:00.406912Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r1",
+      "finished_at": "2026-12-30T11:00:03.450921Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-caaac499821f",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 1,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-express",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:01.885829Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r1",
+      "finished_at": "2026-12-30T11:00:05.062178Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-1d21a9f265c9",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 1,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-express",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:03.451875Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r2",
+      "finished_at": "2026-12-30T11:00:06.432571Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-3c32b6c823d1",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 2,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-express",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:05.062178Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r2",
+      "finished_at": "2026-12-30T11:00:07.852507Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-652ce7da4a83",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 2,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-express",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:06.433571Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r1",
+      "finished_at": "2026-12-30T11:00:09.584508Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-7cfa57d54d78",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 1,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-b-express",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:07.853507Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r1",
+      "finished_at": "2026-12-30T11:00:11.029645Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-bc03a16e3a4a",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 1,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-b-express",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:09.584508Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r2",
+      "finished_at": "2026-12-30T11:00:12.445886Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-58c263d12c7a",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 2,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-b-express",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:11.030617Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-b",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_b",
+        "source_path": "examples/commerce/consumer/variants/checkout_b.py",
+        "value": "sha256:b23eb8cb0ec0c9c1ac58944aeaeb655199071e7c4fa75b382c27926aca059b5f"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r2",
+      "finished_at": "2026-12-30T11:00:13.810420Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-c2cf0c24574a",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 2,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-b-express",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:12.446886Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "finished_at": "2026-12-30T11:00:15.270381Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-daf927fc9b5c",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 1,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-standard-retry",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:13.811489Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "finished_at": "2026-12-30T11:00:16.953837Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-952c42b87f9b",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 1,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-standard-retry",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:15.271387Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "finished_at": "2026-12-30T11:00:18.407896Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-50e32a9514f3",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v1",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:cfa67079c4652e861db2f8efa85b29d8ac36ceb32ca720224041c3971e0dcd3d"
+      },
+      "repeat": 2,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-standard-retry",
+      "seed": 42,
+      "side": "baseline",
+      "started_at": "2026-12-30T11:00:16.954840Z",
+      "status": "completed"
+    },
+    {
+      "consumer_id": "checkout-a",
+      "consumer_revision": {
+        "kind": "content_digest",
+        "label": "checkout_a",
+        "source_path": "examples/commerce/consumer/variants/checkout_a.py",
+        "value": "sha256:c0d192d25c02fc5729fab80ba5870ba4dfa701018038cf32b834ebc68ebbef5a"
+      },
+      "error_message": null,
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "finished_at": "2026-12-30T11:00:19.993803Z",
+      "fixture_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+      "frozen_clock": "2026-12-30T00:00:00Z",
+      "infra_retry_index": 0,
+      "isolation_id": "iso-0eea4eb710d6",
+      "provider_revision": {
+        "kind": "content_digest",
+        "label": "shipping-provider-v2",
+        "source_path": "examples/commerce/provider/server.py",
+        "value": "sha256:3575e27f64b28ccc8a54c66da76699d7b9731431950088bebcb2c7453e140fb9"
+      },
+      "repeat": 2,
+      "run_id": "proof-unpatched",
+      "scenario_id": "checkout-a-standard-retry",
+      "seed": 42,
+      "side": "candidate",
+      "started_at": "2026-12-30T11:00:18.408898Z",
+      "status": "completed"
+    }
+  ],
+  "fixture": {
+    "content_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c",
+    "currency": "INR",
+    "data": {
+      "basket_minor": 100000,
+      "notes": "Independent reference price list kept separate from provider and consumer implementations.",
+      "price_list_minor": {
+        "express": 15000,
+        "standard": 5000
+      }
+    },
+    "frozen_clock": "2026-12-30T00:00:00Z",
+    "id": "fixture-cart-v1",
+    "project_id": "proj-commerce",
+    "random_seed": 42,
+    "version": "1.0.0"
+  },
+  "observations": [
+    {
+      "artifact_digest": "sha256:2bac2b2f1d611e13ba8f7a4fac2a1eb0bb30f2de62457f495b504d76e8cb667d",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:2bac2b2f1d611e13ba8f7a4fac2a1eb0bb30f2de62457f495b504d76e8cb667d",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2bac2b2f1d611e13ba8f7a4fac2a1eb0bb30f2de62457f495b504d76e8cb667d",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:2bac2b2f1d611e13ba8f7a4fac2a1eb0bb30f2de62457f495b504d76e8cb667d",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2bac2b2f1d611e13ba8f7a4fac2a1eb0bb30f2de62457f495b504d76e8cb667d",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2bac2b2f1d611e13ba8f7a4fac2a1eb0bb30f2de62457f495b504d76e8cb667d",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d10beecd48d34e837aac98dae71e7000bd867cd2deb54a8a4818150638cd93b4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r1",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:d10beecd48d34e837aac98dae71e7000bd867cd2deb54a8a4818150638cd93b4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r1",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d10beecd48d34e837aac98dae71e7000bd867cd2deb54a8a4818150638cd93b4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:d10beecd48d34e837aac98dae71e7000bd867cd2deb54a8a4818150638cd93b4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d10beecd48d34e837aac98dae71e7000bd867cd2deb54a8a4818150638cd93b4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:d10beecd48d34e837aac98dae71e7000bd867cd2deb54a8a4818150638cd93b4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:b2f34fe0a0e973a57c8a638958cc4faa0e24c0239feb1abc7c34d6245cf42d29",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:b2f34fe0a0e973a57c8a638958cc4faa0e24c0239feb1abc7c34d6245cf42d29",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:b2f34fe0a0e973a57c8a638958cc4faa0e24c0239feb1abc7c34d6245cf42d29",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:b2f34fe0a0e973a57c8a638958cc4faa0e24c0239feb1abc7c34d6245cf42d29",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:b2f34fe0a0e973a57c8a638958cc4faa0e24c0239feb1abc7c34d6245cf42d29",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:b2f34fe0a0e973a57c8a638958cc4faa0e24c0239feb1abc7c34d6245cf42d29",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-standard-baseline-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:9592adebf6fa833f3d1ffa76433ae2a7096610665c9ed9aa7301ae2b5c122aa4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r2",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:9592adebf6fa833f3d1ffa76433ae2a7096610665c9ed9aa7301ae2b5c122aa4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r2",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:9592adebf6fa833f3d1ffa76433ae2a7096610665c9ed9aa7301ae2b5c122aa4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:9592adebf6fa833f3d1ffa76433ae2a7096610665c9ed9aa7301ae2b5c122aa4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:9592adebf6fa833f3d1ffa76433ae2a7096610665c9ed9aa7301ae2b5c122aa4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:9592adebf6fa833f3d1ffa76433ae2a7096610665c9ed9aa7301ae2b5c122aa4",
+      "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-candidate-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-standard-candidate-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4d7405bb906701108fdb7a90bfc18821aca9e1c7edd9c4ffde5dbf8b71f41b57",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:4d7405bb906701108fdb7a90bfc18821aca9e1c7edd9c4ffde5dbf8b71f41b57",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4d7405bb906701108fdb7a90bfc18821aca9e1c7edd9c4ffde5dbf8b71f41b57",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:4d7405bb906701108fdb7a90bfc18821aca9e1c7edd9c4ffde5dbf8b71f41b57",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4d7405bb906701108fdb7a90bfc18821aca9e1c7edd9c4ffde5dbf8b71f41b57",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4d7405bb906701108fdb7a90bfc18821aca9e1c7edd9c4ffde5dbf8b71f41b57",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c5a064771cd3de3c141045444966a2da991506a6386629c13e6404e1d2c734d3",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:c5a064771cd3de3c141045444966a2da991506a6386629c13e6404e1d2c734d3",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c5a064771cd3de3c141045444966a2da991506a6386629c13e6404e1d2c734d3",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:c5a064771cd3de3c141045444966a2da991506a6386629c13e6404e1d2c734d3",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c5a064771cd3de3c141045444966a2da991506a6386629c13e6404e1d2c734d3",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c5a064771cd3de3c141045444966a2da991506a6386629c13e6404e1d2c734d3",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:525b7cc666ad986c61531d8e56fc137524c8f0dc2008960687f23fee2eccb9d4",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:525b7cc666ad986c61531d8e56fc137524c8f0dc2008960687f23fee2eccb9d4",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:525b7cc666ad986c61531d8e56fc137524c8f0dc2008960687f23fee2eccb9d4",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:525b7cc666ad986c61531d8e56fc137524c8f0dc2008960687f23fee2eccb9d4",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:525b7cc666ad986c61531d8e56fc137524c8f0dc2008960687f23fee2eccb9d4",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:525b7cc666ad986c61531d8e56fc137524c8f0dc2008960687f23fee2eccb9d4",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-baseline-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-b-standard-baseline-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c1c62382d383ea1ce096bfefc76f5b14422c0af5761f0a63817a75edb5caf72b",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:c1c62382d383ea1ce096bfefc76f5b14422c0af5761f0a63817a75edb5caf72b",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c1c62382d383ea1ce096bfefc76f5b14422c0af5761f0a63817a75edb5caf72b",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:c1c62382d383ea1ce096bfefc76f5b14422c0af5761f0a63817a75edb5caf72b",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c1c62382d383ea1ce096bfefc76f5b14422c0af5761f0a63817a75edb5caf72b",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c1c62382d383ea1ce096bfefc76f5b14422c0af5761f0a63817a75edb5caf72b",
+      "attempt_key": "proof-unpatched:checkout-b-standard:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-standard-candidate-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-b-standard-candidate-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-standard-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dfae334e4da4886dfbd6dd8a1f98ab22165c8fab7c5e04ee45493d4ef23210d0",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-express-baseline-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:dfae334e4da4886dfbd6dd8a1f98ab22165c8fab7c5e04ee45493d4ef23210d0",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-express-baseline-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dfae334e4da4886dfbd6dd8a1f98ab22165c8fab7c5e04ee45493d4ef23210d0",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-express-baseline-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:dfae334e4da4886dfbd6dd8a1f98ab22165c8fab7c5e04ee45493d4ef23210d0",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-express-baseline-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dfae334e4da4886dfbd6dd8a1f98ab22165c8fab7c5e04ee45493d4ef23210d0",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-express-baseline-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dfae334e4da4886dfbd6dd8a1f98ab22165c8fab7c5e04ee45493d4ef23210d0",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-express-baseline-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:76950a3d7d6d6d286142034faba97b92afddc4182bb352109d3382f24e0d7fe5",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-express-candidate-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r1",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:76950a3d7d6d6d286142034faba97b92afddc4182bb352109d3382f24e0d7fe5",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-express-candidate-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r1",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:76950a3d7d6d6d286142034faba97b92afddc4182bb352109d3382f24e0d7fe5",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-express-candidate-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:76950a3d7d6d6d286142034faba97b92afddc4182bb352109d3382f24e0d7fe5",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-express-candidate-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:76950a3d7d6d6d286142034faba97b92afddc4182bb352109d3382f24e0d7fe5",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-express-candidate-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:76950a3d7d6d6d286142034faba97b92afddc4182bb352109d3382f24e0d7fe5",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-express-candidate-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dab5c2a1dbd664d985c3c68795015458c3b3e18ffebc52be2f2765833f654ba4",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-express-baseline-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:dab5c2a1dbd664d985c3c68795015458c3b3e18ffebc52be2f2765833f654ba4",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-express-baseline-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dab5c2a1dbd664d985c3c68795015458c3b3e18ffebc52be2f2765833f654ba4",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-express-baseline-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:dab5c2a1dbd664d985c3c68795015458c3b3e18ffebc52be2f2765833f654ba4",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-express-baseline-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dab5c2a1dbd664d985c3c68795015458c3b3e18ffebc52be2f2765833f654ba4",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-express-baseline-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:dab5c2a1dbd664d985c3c68795015458c3b3e18ffebc52be2f2765833f654ba4",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-express-baseline-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-express-baseline-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2f0540deda445fcd82b9480cb9a887fb09ddcbd11bd3a30b5ce7bb134eeffdd7",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-express-candidate-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r2",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:2f0540deda445fcd82b9480cb9a887fb09ddcbd11bd3a30b5ce7bb134eeffdd7",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-express-candidate-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r2",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2f0540deda445fcd82b9480cb9a887fb09ddcbd11bd3a30b5ce7bb134eeffdd7",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-express-candidate-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:2f0540deda445fcd82b9480cb9a887fb09ddcbd11bd3a30b5ce7bb134eeffdd7",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-express-candidate-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2f0540deda445fcd82b9480cb9a887fb09ddcbd11bd3a30b5ce7bb134eeffdd7",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-express-candidate-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2f0540deda445fcd82b9480cb9a887fb09ddcbd11bd3a30b5ce7bb134eeffdd7",
+      "attempt_key": "proof-unpatched:checkout-a-express:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-express-candidate-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-express-candidate-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4719eb6224ea1a0194627905ab9ebe22b4e1d5a28c9d0c63a191819655fef7cd",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-b-express-baseline-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r1",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:4719eb6224ea1a0194627905ab9ebe22b4e1d5a28c9d0c63a191819655fef7cd",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-b-express-baseline-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r1",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4719eb6224ea1a0194627905ab9ebe22b4e1d5a28c9d0c63a191819655fef7cd",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-b-express-baseline-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:4719eb6224ea1a0194627905ab9ebe22b4e1d5a28c9d0c63a191819655fef7cd",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-b-express-baseline-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4719eb6224ea1a0194627905ab9ebe22b4e1d5a28c9d0c63a191819655fef7cd",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-b-express-baseline-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:4719eb6224ea1a0194627905ab9ebe22b4e1d5a28c9d0c63a191819655fef7cd",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:1",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-b-express-baseline-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:24675f71626f094db3b204f66724f42ecbb67bed767a817903f8dfafd3688867",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-b-express-candidate-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r1",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:24675f71626f094db3b204f66724f42ecbb67bed767a817903f8dfafd3688867",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-b-express-candidate-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r1",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:24675f71626f094db3b204f66724f42ecbb67bed767a817903f8dfafd3688867",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-b-express-candidate-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:24675f71626f094db3b204f66724f42ecbb67bed767a817903f8dfafd3688867",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-b-express-candidate-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:24675f71626f094db3b204f66724f42ecbb67bed767a817903f8dfafd3688867",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-b-express-candidate-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:24675f71626f094db3b204f66724f42ecbb67bed767a817903f8dfafd3688867",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:1",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-b-express-candidate-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:34767b1e4e04dfd3e5417d0a6c5a5ccb5a4b633632e9b800c22a7f6be0644d84",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-b-express-baseline-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r2",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:34767b1e4e04dfd3e5417d0a6c5a5ccb5a4b633632e9b800c22a7f6be0644d84",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-b-express-baseline-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r2",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:34767b1e4e04dfd3e5417d0a6c5a5ccb5a4b633632e9b800c22a7f6be0644d84",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-b-express-baseline-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:34767b1e4e04dfd3e5417d0a6c5a5ccb5a4b633632e9b800c22a7f6be0644d84",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-b-express-baseline-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:34767b1e4e04dfd3e5417d0a6c5a5ccb5a4b633632e9b800c22a7f6be0644d84",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-b-express-baseline-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:34767b1e4e04dfd3e5417d0a6c5a5ccb5a4b633632e9b800c22a7f6be0644d84",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:baseline:2",
+      "execution_id": "proof-unpatched-checkout-b-express-baseline-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-b-express-baseline-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c95c4676c1d1503925b4172836f1a6eb74f18a778449711fa5be82c32035e44b",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-b-express-candidate-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r2",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:c95c4676c1d1503925b4172836f1a6eb74f18a778449711fa5be82c32035e44b",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-b-express-candidate-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r2",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c95c4676c1d1503925b4172836f1a6eb74f18a778449711fa5be82c32035e44b",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-b-express-candidate-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:c95c4676c1d1503925b4172836f1a6eb74f18a778449711fa5be82c32035e44b",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-b-express-candidate-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c95c4676c1d1503925b4172836f1a6eb74f18a778449711fa5be82c32035e44b",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-b-express-candidate-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:c95c4676c1d1503925b4172836f1a6eb74f18a778449711fa5be82c32035e44b",
+      "attempt_key": "proof-unpatched:checkout-b-express:checkout-b:candidate:2",
+      "execution_id": "proof-unpatched-checkout-b-express-candidate-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-b-express-candidate-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-b-express-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2d6b339057e9170749e40d74df62218d0ca641cf0d3fb3e9b0ee5b349dc087a0",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:2d6b339057e9170749e40d74df62218d0ca641cf0d3fb3e9b0ee5b349dc087a0",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2d6b339057e9170749e40d74df62218d0ca641cf0d3fb3e9b0ee5b349dc087a0",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:2d6b339057e9170749e40d74df62218d0ca641cf0d3fb3e9b0ee5b349dc087a0",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2d6b339057e9170749e40d74df62218d0ca641cf0d3fb3e9b0ee5b349dc087a0",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:2d6b339057e9170749e40d74df62218d0ca641cf0d3fb3e9b0ee5b349dc087a0",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:a53bb5d1878b433ad136cd2d8f745248cc8fcd34f8d884b2bdb9da1ddfa5c4fb",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r1:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:a53bb5d1878b433ad136cd2d8f745248cc8fcd34f8d884b2bdb9da1ddfa5c4fb",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r1:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:a53bb5d1878b433ad136cd2d8f745248cc8fcd34f8d884b2bdb9da1ddfa5c4fb",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r1:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:a53bb5d1878b433ad136cd2d8f745248cc8fcd34f8d884b2bdb9da1ddfa5c4fb",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r1:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:a53bb5d1878b433ad136cd2d8f745248cc8fcd34f8d884b2bdb9da1ddfa5c4fb",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r1:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:a53bb5d1878b433ad136cd2d8f745248cc8fcd34f8d884b2bdb9da1ddfa5c4fb",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:1",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r1:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r1",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:305b1ff47e503e7473dd7069ce82465ccab1780400a45104ba9336ce68dc0219",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "value": "standard",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:305b1ff47e503e7473dd7069ce82465ccab1780400a45104ba9336ce68dc0219",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "value": 105000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:305b1ff47e503e7473dd7069ce82465ccab1780400a45104ba9336ce68dc0219",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:305b1ff47e503e7473dd7069ce82465ccab1780400a45104ba9336ce68dc0219",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:305b1ff47e503e7473dd7069ce82465ccab1780400a45104ba9336ce68dc0219",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:305b1ff47e503e7473dd7069ce82465ccab1780400a45104ba9336ce68dc0219",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:baseline:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-baseline-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-baseline-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:674a73cbb2614b8433ebb475dc7154ca0cc116ccca5b1fb0a0d7ac7b9539c79f",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.fulfillment.method",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r2:obs:0",
+      "observer": "independent_ledger",
+      "step_index": 2,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "value": "express",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:674a73cbb2614b8433ebb475dc7154ca0cc116ccca5b1fb0a0d7ac7b9539c79f",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.charge.total_minor",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r2:obs:1",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "value": 115000,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:674a73cbb2614b8433ebb475dc7154ca0cc116ccca5b1fb0a0d7ac7b9539c79f",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.charge.currency",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r2:obs:2",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "value": "INR",
+      "value_type": "str"
+    },
+    {
+      "artifact_digest": "sha256:674a73cbb2614b8433ebb475dc7154ca0cc116ccca5b1fb0a0d7ac7b9539c79f",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.counts.order_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r2:obs:3",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:674a73cbb2614b8433ebb475dc7154ca0cc116ccca5b1fb0a0d7ac7b9539c79f",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.counts.charge_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r2:obs:4",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    },
+    {
+      "artifact_digest": "sha256:674a73cbb2614b8433ebb475dc7154ca0cc116ccca5b1fb0a0d7ac7b9539c79f",
+      "attempt_key": "proof-unpatched:checkout-a-standard-retry:checkout-a:candidate:2",
+      "execution_id": "proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "field_path": "ledger.counts.fulfillment_count",
+      "id": "proof-unpatched-checkout-a-standard-retry-candidate-r2:obs:5",
+      "observer": "independent_ledger",
+      "step_index": 3,
+      "trace_id": "trace-proof-unpatched-checkout-a-standard-retry-candidate-r2",
+      "value": 1,
+      "value_type": "int"
+    }
+  ],
+  "policy": {
+    "approved_at": "2026-12-30T00:00:00Z",
+    "approved_by": "Checkout team",
+    "content_digest": "sha256:7313e476a788cb621dac3dcddaa6470a70e3a37e56e255b0a73e5e0be5ec241a",
+    "id": "policy-commerce-v1",
+    "project_id": "proj-commerce",
+    "rules": [
+      {
+        "applies_to_workflows": [],
+        "approval_status": "approved",
+        "approved_by": "Checkout team",
+        "config": {
+          "expected_fact_key": "selected_delivery",
+          "observed_field_path": "ledger.fulfillment.method",
+          "require_independent_observer": true
+        },
+        "description": "The service recorded in the fulfillment ledger equals the shopper's selected delivery method.",
+        "evaluator_kind": "field_equals",
+        "id": "R1",
+        "mandatory": true,
+        "revision": "1.0.0",
+        "title": "Fulfill selected delivery method"
+      },
+      {
+        "applies_to_workflows": [],
+        "approval_status": "approved",
+        "approved_by": "Checkout team",
+        "config": {
+          "base_minor_fact_key": "basket_minor",
+          "currency_fact_key": "currency",
+          "observed_currency_path": "ledger.charge.currency",
+          "observed_total_path": "ledger.charge.total_minor",
+          "reference_table_path": "price_list_minor",
+          "require_independent_observer": true,
+          "selector_fact_key": "selected_delivery"
+        },
+        "description": "Final charged total in minor units matches the basket plus the fixed reference fee for the selected method.",
+        "evaluator_kind": "reference_sum",
+        "id": "R2",
+        "mandatory": true,
+        "revision": "1.0.0",
+        "title": "Charge basket plus independent delivery fee"
+      },
+      {
+        "applies_to_workflows": [],
+        "approval_status": "approved",
+        "approved_by": "Checkout team",
+        "config": {
+          "expected_counts": {
+            "charge_count": 1,
+            "fulfillment_count": 1,
+            "order_count": 1
+          },
+          "observed_count_paths": {
+            "charge_count": "ledger.counts.charge_count",
+            "fulfillment_count": "ledger.counts.fulfillment_count",
+            "order_count": "ledger.counts.order_count"
+          },
+          "require_independent_observer": true
+        },
+        "description": "One logical checkout submission creates exactly one order, one charge, and one fulfillment, including across retries.",
+        "evaluator_kind": "effect_counts",
+        "id": "R3",
+        "mandatory": true,
+        "revision": "1.0.0",
+        "title": "One order and one charge per submission"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "run_id": "proof-unpatched",
+  "scenarios": [
+    {
+      "action_sequence": [
+        "checkout.submit"
+      ],
+      "applicable_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "consumer_id": "checkout-a",
+      "expected_facts": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard"
+      },
+      "id": "checkout-a-standard",
+      "inputs": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard",
+        "simulate_retry_count": 0
+      },
+      "is_alternate_selection": false,
+      "is_control": false,
+      "mandatory": true,
+      "name": "Checkout A · standard delivery",
+      "normalized_input_digest": "sha256:27eb2e04e9f9c22d518a8755dda54bd14a0b7756d6050ee9b38c4b95d5200dd8",
+      "project_id": "proj-commerce",
+      "revision": "1.0.0",
+      "source": "required_suite",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "action_sequence": [
+        "checkout.submit"
+      ],
+      "applicable_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "consumer_id": "checkout-b",
+      "expected_facts": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard"
+      },
+      "id": "checkout-b-standard",
+      "inputs": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard",
+        "simulate_retry_count": 0
+      },
+      "is_alternate_selection": false,
+      "is_control": true,
+      "mandatory": true,
+      "name": "Checkout B · standard delivery (control)",
+      "normalized_input_digest": "sha256:27eb2e04e9f9c22d518a8755dda54bd14a0b7756d6050ee9b38c4b95d5200dd8",
+      "project_id": "proj-commerce",
+      "revision": "1.0.0",
+      "source": "required_suite",
+      "workflow_id": "wf-checkout-b"
+    },
+    {
+      "action_sequence": [
+        "checkout.submit"
+      ],
+      "applicable_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "consumer_id": "checkout-a",
+      "expected_facts": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "express"
+      },
+      "id": "checkout-a-express",
+      "inputs": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "express",
+        "simulate_retry_count": 0
+      },
+      "is_alternate_selection": true,
+      "is_control": false,
+      "mandatory": true,
+      "name": "Checkout A · express delivery (alternate selection)",
+      "normalized_input_digest": "sha256:4722eff58b4e7a1c548bc247972144a40709d7e20bc8a29445984b3525d1bf50",
+      "project_id": "proj-commerce",
+      "revision": "1.0.0",
+      "source": "required_suite",
+      "workflow_id": "wf-checkout-a"
+    },
+    {
+      "action_sequence": [
+        "checkout.submit"
+      ],
+      "applicable_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "consumer_id": "checkout-b",
+      "expected_facts": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "express"
+      },
+      "id": "checkout-b-express",
+      "inputs": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "express",
+        "simulate_retry_count": 0
+      },
+      "is_alternate_selection": true,
+      "is_control": true,
+      "mandatory": true,
+      "name": "Checkout B · express delivery (alternate control)",
+      "normalized_input_digest": "sha256:4722eff58b4e7a1c548bc247972144a40709d7e20bc8a29445984b3525d1bf50",
+      "project_id": "proj-commerce",
+      "revision": "1.0.0",
+      "source": "required_suite",
+      "workflow_id": "wf-checkout-b"
+    },
+    {
+      "action_sequence": [
+        "checkout.submit"
+      ],
+      "applicable_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "consumer_id": "checkout-a",
+      "expected_facts": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard"
+      },
+      "id": "checkout-a-standard-retry",
+      "inputs": {
+        "basket_minor": 100000,
+        "currency": "INR",
+        "selected_delivery": "standard",
+        "simulate_retry_count": 1
+      },
+      "is_alternate_selection": false,
+      "is_control": false,
+      "mandatory": true,
+      "name": "Checkout A · standard delivery with client retry (R3)",
+      "normalized_input_digest": "sha256:3a9d477a2fbab8edba94e180e2f4ff01743c3d1cd9d557fcd0c7308550945328",
+      "project_id": "proj-commerce",
+      "revision": "1.0.0",
+      "source": "required_suite",
+      "workflow_id": "wf-checkout-a"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "steps_by_execution": {
+    "proof-unpatched-checkout-a-express-baseline-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-express-baseline-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-express-baseline-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-express-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-express-candidate-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-express-candidate-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-express-candidate-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-express-candidate-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-standard-baseline-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-standard-baseline-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-standard-baseline-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-standard-candidate-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-standard-candidate-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-standard-candidate-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-standard-candidate-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-standard-retry-baseline-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 2,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-standard-retry-baseline-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-standard-retry-baseline-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 2,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-standard-retry-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-standard-retry-candidate-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 2,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-standard-retry-candidate-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-a-standard-retry-candidate-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 2,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-standard-retry-candidate-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-b-express-baseline-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-b-express-baseline-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-b-express-baseline-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-b-express-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-b-express-candidate-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-b-express-candidate-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-b-express-candidate-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "express"
+        },
+        "response": {
+          "selected": "express"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "express"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 15000,
+          "method": "express",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-b-express-candidate-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "express",
+          "total_minor": 115000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-b-standard-baseline-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-b-standard-baseline-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-b-standard-baseline-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-b-standard-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-b-standard-candidate-r1": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-b-standard-candidate-r1",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "proof-unpatched-checkout-b-standard-candidate-r2": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency, \"method\": selected_delivery}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "includes_method": true,
+          "request_keys": [
+            "basket_minor",
+            "currency",
+            "method"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_b.py:12",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR",
+          "method": "standard"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-b-standard-candidate-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ]
+  },
+  "waivers": []
+}

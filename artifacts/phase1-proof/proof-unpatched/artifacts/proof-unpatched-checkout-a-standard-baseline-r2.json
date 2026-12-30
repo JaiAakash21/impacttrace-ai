@@ -1,0 +1,134 @@
+{
+  "attempt_key": "proof-unpatched:checkout-a-standard:checkout-a:baseline:2",
+  "checkout_response": {
+    "attempts_submitted": 1,
+    "checkout_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+    "currency": "INR",
+    "fulfilled_method": "standard",
+    "steps": [
+      {
+        "code_line": "selected_delivery = str(payload[\"selected_delivery\"])",
+        "index": 0,
+        "operation": "POST /checkout/selection",
+        "request": {
+          "delivery": "standard"
+        },
+        "response": {
+          "selected": "standard"
+        },
+        "source_location": "examples/commerce/consumer/server.py:165",
+        "status_code": 200,
+        "title": "Shopper selects delivery method"
+      },
+      {
+        "code_line": "return {\"basket_minor\": basket_minor, \"currency\": currency}",
+        "index": 1,
+        "operation": "BUILD /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "includes_method": false,
+          "request_keys": [
+            "basket_minor",
+            "currency"
+          ]
+        },
+        "source_location": "examples/commerce/consumer/variants/checkout_a.py:13",
+        "status_code": null,
+        "title": "Checkout requests a shipping quote"
+      },
+      {
+        "code_line": "resolved_method = str(requested_method) if requested_method else default_method",
+        "index": 2,
+        "operation": "POST /shipping/quote",
+        "request": {
+          "basket_minor": 100000,
+          "currency": "INR"
+        },
+        "response": {
+          "currency": "INR",
+          "fee_minor": 5000,
+          "method": "standard",
+          "timestamp": "2026-12-30T00:00:00Z"
+        },
+        "source_location": "examples/commerce/provider/server.py:126",
+        "status_code": 200,
+        "title": "Shipping provider returns a quote"
+      },
+      {
+        "code_line": "total_minor = basket_minor + fee_minor",
+        "index": 3,
+        "operation": "POST /shipping/fulfill",
+        "request": {
+          "attempts_submitted": 1,
+          "basket_minor": 100000,
+          "checkout_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+          "include_shipping": true
+        },
+        "response": {
+          "currency": "INR",
+          "fulfilled_method": "standard",
+          "total_minor": 105000
+        },
+        "source_location": "examples/commerce/consumer/server.py:213",
+        "status_code": 200,
+        "title": "Checkout records order and test charge"
+      }
+    ],
+    "total_minor": 105000
+  },
+  "consumer_variant": "checkout_a",
+  "execution_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+  "independent_consumer_ledger": {
+    "charge_count": 1,
+    "charges": [
+      {
+        "amount_minor": 105000,
+        "checkout_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+        "created_at": "2026-12-30T00:00:00Z",
+        "currency": "INR",
+        "mode": "test_mode_ledger"
+      }
+    ],
+    "checkout_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+    "currency": "INR",
+    "fulfilled_method": "standard",
+    "order_count": 1,
+    "orders": [
+      {
+        "basket_minor": 100000,
+        "checkout_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+        "created_at": "2026-12-30T00:00:00Z",
+        "currency": "INR",
+        "fee_minor": 5000,
+        "fulfilled_method": "standard",
+        "selected_delivery": "standard",
+        "total_minor": 105000
+      }
+    ],
+    "total_minor": 105000
+  },
+  "independent_provider_ledger": {
+    "checkout_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+    "currency": "INR",
+    "fee_minor": 5000,
+    "fulfillment_count": 1,
+    "method": "standard",
+    "records": [
+      {
+        "checkout_id": "proof-unpatched-checkout-a-standard-baseline-r2",
+        "created_at": "2026-12-30T00:00:00Z",
+        "currency": "INR",
+        "fee_minor": 5000,
+        "method": "standard",
+        "total_minor": 105000
+      }
+    ],
+    "total_minor": 105000
+  },
+  "isolation_id": "iso-423ad8f16acb",
+  "provider_version": "v1",
+  "side": "baseline"
+}
