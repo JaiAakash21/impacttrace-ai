@@ -1,0 +1,62 @@
+# Reusable connected-repository workflow template for ImpactTrace AI (Phase 3).
+# Trust boundary: NO GitHub App private keys, NO model API keys, NO production secrets
+# enter this untrusted PR execution job. Short-lived OIDC authenticates result handoff.
+name: ImpactTrace AI — Semantic Verification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      impacttrace_run_id:
+        description: Optional ImpactTrace run ID to associate with this manual execution
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: impacttrace-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  differential-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out base and candidate safely (no persisted credentials)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify .impacttrace/config.yaml exists
+        run: |
+          if [ ! -f ".impacttrace/config.yaml" ]; then
+            echo "Missing .impacttrace/config.yaml; reporting prerequisite gap." >&2
+            exit 1
+          fi
+
+      - name: Run isolated differential replay (placeholder for repository adapter command)
+        env:
+          IMPACTTRACE_RUN_ID: ${{ github.event.inputs.impacttrace_run_id || '' }}
+          IMPACTTRACE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          IMPACTTRACE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          echo "Execute repository-registered build, health, reset, replay, and independent observer commands here."
+          echo "Base=${IMPACTTRACE_BASE_SHA} Head=${IMPACTTRACE_HEAD_SHA}"
+          mkdir -p artifacts/runner-output
+
+      - name: Upload sanitized execution artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: impacttrace-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/runner-output/
+          retention-days: 14
