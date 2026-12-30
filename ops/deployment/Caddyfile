@@ -1,0 +1,21 @@
+# Production HTTPS reverse proxy configuration (replace domain with your host)
+# Usage: caddy run --config ops/deployment/Caddyfile
+
+impacttrace.example.com {
+    handle /api/* {
+        uri strip_prefix /api
+        reverse_proxy api:8000
+    }
+    handle /v1/* {
+        reverse_proxy api:8000
+    }
+    handle /health {
+        reverse_proxy api:8000
+    }
+    handle /ready {
+        reverse_proxy api:8000
+    }
+    handle {
+        reverse_proxy console:80
+    }
+}

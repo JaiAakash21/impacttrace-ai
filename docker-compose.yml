@@ -1,0 +1,72 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: impacttrace
+      POSTGRES_USER: impacttrace
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-impacttrace-local-dev}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U impacttrace -d impacttrace"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: ops/docker/Dockerfile.api
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg2://impacttrace:${POSTGRES_PASSWORD:-impacttrace-local-dev}@postgres:5432/impacttrace
+      ARTIFACT_STORAGE_BACKEND: local
+      LOCAL_ARTIFACT_DIR: /app/artifacts/local-storage
+      CORS_ORIGINS: http://localhost:5174,http://127.0.0.1:5174
+    volumes:
+      - artifacts:/app/artifacts/local-storage
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: .
+      dockerfile: ops/docker/Dockerfile.worker
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg2://impacttrace:${POSTGRES_PASSWORD:-impacttrace-local-dev}@postgres:5432/impacttrace
+      ARTIFACT_STORAGE_BACKEND: local
+      LOCAL_ARTIFACT_DIR: /app/artifacts/local-storage
+    volumes:
+      - artifacts:/app/artifacts/local-storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  console:
+    build:
+      context: .
+      dockerfile: ops/docker/Dockerfile.console
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "5174:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  artifacts:

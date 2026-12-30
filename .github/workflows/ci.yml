@@ -1,0 +1,61 @@
+name: ImpactTrace AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install backend and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" fastapi uvicorn sqlalchemy alembic psycopg2-binary pyyaml "pyjwt[crypto]" boto3 google-genai sse-starlette
+      - name: Ruff lint
+        run: ruff check packages apps examples benchmarks db tests
+      - name: Verify Alembic migrations
+        env:
+          DATABASE_URL: sqlite:///./artifacts/ci-migration-check.db
+        run: |
+          alembic upgrade head
+          alembic downgrade base
+          alembic upgrade head
+      - name: Run full pytest suite
+        run: python -m pytest -v
+      - name: Run public 16-case benchmark
+        run: python -m benchmarks.evaluator.runner --output artifacts/benchmark
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-reports
+          path: artifacts/benchmark/
+          retention-days: 14
+
+  console:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/console
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: apps/console/package-lock.json
+      - run: npm ci
+      - run: npm run build
