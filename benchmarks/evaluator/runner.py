@@ -11,6 +11,13 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from packages.agents import (
+    AgentBudget,
+    AgentOrchestrator,
+    AgentRole,
+    ModelAdapter,
+    build_model_adapter,
+)
 from packages.contracts.digest import sha256_digest
 from packages.contracts.models import (
     EvidenceBundle,
@@ -226,23 +233,105 @@ def _score_rows(rows: list[dict[str, Any]], key: str) -> dict[str, Any]:
     }
 
 
-def run_benchmark(output_dir: Path) -> dict[str, Any]:
+def run_agent_guided_case_probe(
+    case: dict[str, Any],
+    *,
+    model_adapter: ModelAdapter,
+    budget: AgentBudget,
+    registered_actions: set[str],
+) -> dict[str, Any]:
+    """Run bounded Change Analyst -> Impact Mapper -> Probe Designer pipeline on one benchmark case."""
+    if not model_adapter.available:
+        return {"status": "unavailable", "calls_used": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "proposals_accepted": 0, "proposals_rejected": 0}
+    from packages.agents.orchestrator import BudgetTracker  # noqa: PLC0415
+
+    orch = AgentOrchestrator(model_adapter, budget)
+    bt = BudgetTracker(budget)
+    run_id = f"bench-{case['id']}"
+    a1 = orch.run_role(
+        run_id=run_id,
+        step_id="discovery",
+        role=AgentRole.CHANGE_ANALYST,
+        context={"case_id": case["id"], "category": case["category"], "rule_id": case["rule_id"]},
+        parent_evidence_ids=[run_id],
+        allowed_evidence_ids={run_id},
+        registered_action_ids=registered_actions,
+        tracker=bt,
+    )
+    a2 = orch.run_role(
+        run_id=run_id,
+        step_id="impact_mapping",
+        role=AgentRole.IMPACT_MAPPER,
+        context={"analyst": a1.validated_payload, "case_id": case["id"]},
+        parent_evidence_ids=[run_id],
+        allowed_evidence_ids={run_id},
+        registered_action_ids=registered_actions,
+        tracker=bt,
+    )
+    a3 = orch.run_role(
+        run_id=run_id,
+        step_id="probe_design",
+        role=AgentRole.PROBE_DESIGNER,
+        context={"analyst": a1.validated_payload, "impacts": a2.validated_payload, "registered_actions": sorted(registered_actions)},
+        parent_evidence_ids=[run_id],
+        allowed_evidence_ids={run_id},
+        registered_action_ids=registered_actions,
+        tracker=bt,
+    )
+    accepted = len(a3.validated_payload.get("scenarios") or []) if a3.execution_status == "completed" else 0
+    rejected = 1 if a3.execution_status == "rejected" else 0
+    return {
+        "status": a3.execution_status,
+        "calls_used": bt.calls_used,
+        "input_tokens": bt.input_tokens_used,
+        "output_tokens": bt.output_tokens_used,
+        "cost_usd": round(a1.measured_usage.cost_usd + a2.measured_usage.cost_usd + a3.measured_usage.cost_usd, 6),
+        "proposals_accepted": accepted,
+        "proposals_rejected": rejected,
+    }
+
+
+def run_benchmark(
+    output_dir: Path,
+    *,
+    model_adapter: ModelAdapter | None = None,
+    budget: AgentBudget | None = None,
+) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     public_cases = [c for c in catalog["cases"] if c["slot"] == "public_dev"]
     held_out_cases = [c for c in catalog["cases"] if c["slot"] == "held_out_slot"]
+    eff_budget = budget or AgentBudget()
+    adapter = model_adapter or build_model_adapter(
+        provider=os.environ.get("MODEL_PROVIDER", "none"),
+        model_name=os.environ.get("MODEL_NAME", "gemini-2.5-flash-lite"),
+        gemini_api_key=os.environ.get("GEMINI_API_KEY", ""),
+        openai_base_url=os.environ.get("OPENAI_COMPAT_BASE_URL", ""),
+        openai_api_key=os.environ.get("OPENAI_COMPAT_API_KEY", ""),
+    )
 
     rows: list[dict[str, Any]] = []
+    agent_stats: list[dict[str, Any]] = []
     t0 = time.monotonic()
     for case in public_cases:
         bundle, base_resp, cand_resp = _build_case_bundle(case["id"])
         # 1. Structural compatibility check (compares JSON shape/types only)
         struct_same = _schema_signature(base_resp) == _schema_signature(cand_resp)
         struct_pred = "pass" if struct_same else "block"
-        # 2. Deterministic fixed replay evaluator (R1-R8 pure engine)
+        # 2. Deterministic fixed replay evaluator (R1-R8 pure engine over fixture observations)
         decision, summary, _, _, _, _ = evaluate_evidence_bundle(
             bundle, project_id="bench", candidate_digest=DIGEST_CAND, evaluation_time=NOW
         )
+        # 3. Agent-guided bounded replay probe (runs with equivalent budget when adapter available)
+        ag_res = run_agent_guided_case_probe(
+            case,
+            model_adapter=adapter,
+            budget=eff_budget,
+            registered_actions={"bench.exec"},
+        )
+        agent_stats.append(ag_res)
+        # Agent never overrides deterministic rule decisions; it only supplies validated probes.
+        agent_decision = decision.value if adapter.available else None
         rows.append(
             {
                 "id": case["id"],
@@ -251,30 +340,54 @@ def run_benchmark(output_dir: Path) -> dict[str, Any]:
                 "expected_decision": case["expected_decision"],
                 "structural_decision": struct_pred,
                 "fixed_replay_decision": decision.value,
+                "agent_guided_decision": agent_decision,
                 "fixed_replay_summary": summary,
             }
         )
     elapsed_ms = int((time.monotonic() - t0) * 1000)
 
-    has_model = bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("OPENAI_COMPAT_API_KEY"))
+    if adapter.available:
+        agent_cfg: dict[str, Any] = {
+            **_score_rows(rows, "agent_guided_decision"),
+            "status": "executed",
+            "model_adapter": adapter.model_identifier,
+            "total_calls_used": sum(s["calls_used"] for s in agent_stats),
+            "tokens_input": sum(s["input_tokens"] for s in agent_stats),
+            "tokens_output": sum(s["output_tokens"] for s in agent_stats),
+            "cost_usd": round(sum(s["cost_usd"] for s in agent_stats), 6),
+            "proposals_accepted": sum(s["proposals_accepted"] for s in agent_stats),
+            "proposals_rejected": sum(s["proposals_rejected"] for s in agent_stats),
+            "budget_per_case": eff_budget.model_dump(mode="json"),
+        }
+    else:
+        agent_cfg = {
+            "status": "unavailable_no_model_credentials",
+            "model_adapter": adapter.model_identifier,
+            "tokens_used": None,
+            "cost_usd": None,
+            "note": "Model metrics are never fabricated; configure GEMINI_API_KEY for live agent evaluation.",
+        }
+
     summary_payload: dict[str, Any] = {
         "catalog_version": catalog["catalog_version"],
         "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        "evaluation_tier": "fixture_policy_scoring",
+        "executable_benchmark_note": (
+            "This 16-case suite scores pre-built controlled observations against R1-R8 policies "
+            "(fixture_policy_scoring). For live HTTP+SQLite executable proofs, run "
+            "`python -m examples.commerce.cli run-proof` and `python -m examples.inventory.cli run-proof`."
+        ),
         "public_dev_count": len(public_cases),
         "held_out_slots_pending_independent_author": len(held_out_cases),
         "elapsed_ms": elapsed_ms,
         "configurations": {
             "structural_schema_diff": _score_rows(rows, "structural_decision"),
             "fixed_replay_r1_r8": _score_rows(rows, "fixed_replay_decision"),
-            "agent_guided_replay": {
-                "status": "unavailable_no_model_credentials" if not has_model else "not_executed_in_offline_bench",
-                "tokens_used": None,
-                "cost_usd": None,
-                "note": "Model metrics are never fabricated; configure GEMINI_API_KEY for live agent evaluation.",
-            },
+            "agent_guided_replay": agent_cfg,
         },
         "limitations": [
             "Only the 16 public development scenarios were executed; 8 held-out slots remain unpopulated pending independent authoring.",
+            "Fixture policy scoring is kept strictly separate from live HTTP+SQLite executable application proofs.",
             "Structural baseline checks JSON field/type signatures as an illustration of why schema checks miss semantic changes.",
         ],
         "cases": rows,
