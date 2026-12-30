@@ -1,0 +1,30 @@
+{
+  "catalog_version": "1.0.0",
+  "note": "16 public development scenarios executed directly against the deterministic R1-R8 evaluator. The 8 held-out slots (03, 06, 09, 12, 15, 18, 21, 24) are placeholders ONLY and must be authored by someone independent of prompt writing before blind held-out evaluation.",
+  "cases": [
+    {"id": "01", "slot": "public_dev", "category": "default_change", "rule_id": "R1", "expected_decision": "block", "description": "Standard selected; Checkout A omits method; default flips standard -> express."},
+    {"id": "02", "slot": "public_dev", "category": "baseline_fault", "rule_id": "R1", "expected_decision": "pass_with_advisories", "description": "Express selected; baseline failed (standard), candidate matches by chance (express)."},
+    {"id": "03", "slot": "held_out_slot", "category": "default_change", "rule_id": "R1", "expected_decision": "block", "description": "Held-out slot: independent evaluator supplies variant of omitted default option."},
+    {"id": "04", "slot": "public_dev", "category": "unit_conversion", "rule_id": "R4", "expected_decision": "block", "description": "Shipping fee 50 INR consumed as 50 paise instead of 5000 paise."},
+    {"id": "05", "slot": "public_dev", "category": "unit_conversion", "rule_id": "R4", "expected_decision": "block", "description": "Duration 30 min consumed as 30 sec instead of 1800 sec."},
+    {"id": "06", "slot": "held_out_slot", "category": "unit_conversion", "rule_id": "R4", "expected_decision": "block", "description": "Held-out slot: independent evaluator supplies weight unit variant."},
+    {"id": "07", "slot": "public_dev", "category": "rounding", "rule_id": "R5", "expected_decision": "block", "description": "10.005 truncated to 10.00 (1000 minor) instead of half-up 10.01 (1001 minor)."},
+    {"id": "08", "slot": "public_dev", "category": "rounding", "rule_id": "R5", "expected_decision": "block", "description": "Two 0.005 lines rounded separately (2 minor) instead of once at invoice boundary (1 minor)."},
+    {"id": "09", "slot": "held_out_slot", "category": "rounding", "rule_id": "R5", "expected_decision": "block", "description": "Held-out slot: independent evaluator supplies half-unit tie variant."},
+    {"id": "10", "slot": "public_dev", "category": "pagination", "rule_id": "R6", "expected_decision": "block", "description": "Page 1 returns [A,B], page 2 returns [B,C] (duplicate B)."},
+    {"id": "11", "slot": "public_dev", "category": "pagination", "rule_id": "R6", "expected_decision": "block", "description": "Two orders share timestamp; cursor skips second order."},
+    {"id": "12", "slot": "held_out_slot", "category": "pagination", "rule_id": "R6", "expected_decision": "block", "description": "Held-out slot: independent evaluator supplies ordering violation across page boundary."},
+    {"id": "13", "slot": "public_dev", "category": "state_transition", "rule_id": "R7", "expected_decision": "block", "description": "New HELD state interpreted as ready to dispatch."},
+    {"id": "14", "slot": "public_dev", "category": "state_transition", "rule_id": "R7", "expected_decision": "block", "description": "Cancelled state leaves cancel action enabled."},
+    {"id": "15", "slot": "held_out_slot", "category": "state_transition", "rule_id": "R7", "expected_decision": "block", "description": "Held-out slot: independent evaluator supplies unmapped state enabling irreversible action."},
+    {"id": "16", "slot": "public_dev", "category": "side_effect", "rule_id": "R3", "expected_decision": "block", "description": "Order recorded without creating matching charge (charge_count=0)."},
+    {"id": "17", "slot": "public_dev", "category": "side_effect", "rule_id": "R3", "expected_decision": "block", "description": "Retry of same checkout ID creates duplicate order (order_count=2)."},
+    {"id": "18", "slot": "held_out_slot", "category": "side_effect", "rule_id": "R8", "expected_decision": "block", "description": "Held-out slot: independent evaluator supplies missing downstream effect variant."},
+    {"id": "19", "slot": "public_dev", "category": "intended_change", "rule_id": "R2", "expected_decision": "pass_with_advisories", "description": "Fee increase with valid scoped waiver for this candidate digest and rule revision."},
+    {"id": "20", "slot": "public_dev", "category": "intended_change", "rule_id": "R7", "expected_decision": "pass", "description": "Renamed state explicitly mapped to identical allowed actions."},
+    {"id": "21", "slot": "held_out_slot", "category": "intended_change", "rule_id": "R2", "expected_decision": "pass_with_advisories", "description": "Held-out slot: independent evaluator supplies waived pricing change."},
+    {"id": "22", "slot": "public_dev", "category": "harmless_change", "rule_id": "R1", "expected_decision": "pass", "description": "Added unused optional response field; final outcome unchanged."},
+    {"id": "23", "slot": "public_dev", "category": "harmless_change", "rule_id": "R6", "expected_decision": "pass", "description": "Volatile request_id and timestamp change while ID ordering matches."},
+    {"id": "24", "slot": "held_out_slot", "category": "harmless_change", "rule_id": "R1", "expected_decision": "pass", "description": "Held-out slot: independent evaluator supplies benign representation change."}
+  ]
+}

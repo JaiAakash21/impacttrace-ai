@@ -1,0 +1,17 @@
+id,category,rule_id,expected_decision,structural_decision,fixed_replay_decision,fixed_replay_summary
+01,default_change,R1,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+02,baseline_fault,R1,pass_with_advisories,pass,pass_with_advisories,Pass with advisories: no unwaived regressions; 1 advisory/waived/pre-existing item(s) recorded.
+04,unit_conversion,R4,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+05,unit_conversion,R4,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+07,rounding,R5,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+08,rounding,R5,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+10,pagination,R6,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+11,pagination,R6,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+13,state_transition,R7,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+14,state_transition,R7,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+16,side_effect,R3,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+17,side_effect,R3,block,pass,block,Blocked: 1 confirmed unwaived regression finding(s).
+19,intended_change,R2,pass_with_advisories,pass,pass_with_advisories,Pass with advisories: no unwaived regressions; 1 advisory/waived/pre-existing item(s) recorded.
+20,intended_change,R7,pass,pass,pass,No violation found: 1/1 mandatory scenarios and 1 rule checks passed.
+22,harmless_change,R1,pass,block,pass,No violation found: 1/1 mandatory scenarios and 1 rule checks passed.
+23,harmless_change,R6,pass,pass,pass,No violation found: 1/1 mandatory scenarios and 1 rule checks passed.

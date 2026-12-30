@@ -1,0 +1,189 @@
+{
+  "catalog_version": "1.0.0",
+  "generated_at": "2026-12-30T11:21:07.467085Z",
+  "public_dev_count": 16,
+  "held_out_slots_pending_independent_author": 8,
+  "elapsed_ms": 16,
+  "configurations": {
+    "structural_schema_diff": {
+      "cases_evaluated": 16,
+      "expected_blocks": 11,
+      "actual_blocks": 1,
+      "correct_blocks": 0,
+      "missed_blocks": 11,
+      "false_blocks": 1,
+      "false_approvals": 11,
+      "inconclusive": 0,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "fixed_replay_r1_r8": {
+      "cases_evaluated": 16,
+      "expected_blocks": 11,
+      "actual_blocks": 11,
+      "correct_blocks": 11,
+      "missed_blocks": 0,
+      "false_blocks": 0,
+      "false_approvals": 0,
+      "inconclusive": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "agent_guided_replay": {
+      "status": "unavailable_no_model_credentials",
+      "tokens_used": null,
+      "cost_usd": null,
+      "note": "Model metrics are never fabricated; configure GEMINI_API_KEY for live agent evaluation."
+    }
+  },
+  "limitations": [
+    "Only the 16 public development scenarios were executed; 8 held-out slots remain unpopulated pending independent authoring.",
+    "Structural baseline checks JSON field/type signatures as an illustration of why schema checks miss semantic changes."
+  ],
+  "cases": [
+    {
+      "id": "01",
+      "category": "default_change",
+      "rule_id": "R1",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "02",
+      "category": "baseline_fault",
+      "rule_id": "R1",
+      "expected_decision": "pass_with_advisories",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "pass_with_advisories",
+      "fixed_replay_summary": "Pass with advisories: no unwaived regressions; 1 advisory/waived/pre-existing item(s) recorded."
+    },
+    {
+      "id": "04",
+      "category": "unit_conversion",
+      "rule_id": "R4",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "05",
+      "category": "unit_conversion",
+      "rule_id": "R4",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "07",
+      "category": "rounding",
+      "rule_id": "R5",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "08",
+      "category": "rounding",
+      "rule_id": "R5",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "10",
+      "category": "pagination",
+      "rule_id": "R6",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "11",
+      "category": "pagination",
+      "rule_id": "R6",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "13",
+      "category": "state_transition",
+      "rule_id": "R7",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "14",
+      "category": "state_transition",
+      "rule_id": "R7",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "16",
+      "category": "side_effect",
+      "rule_id": "R3",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "17",
+      "category": "side_effect",
+      "rule_id": "R3",
+      "expected_decision": "block",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "block",
+      "fixed_replay_summary": "Blocked: 1 confirmed unwaived regression finding(s)."
+    },
+    {
+      "id": "19",
+      "category": "intended_change",
+      "rule_id": "R2",
+      "expected_decision": "pass_with_advisories",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "pass_with_advisories",
+      "fixed_replay_summary": "Pass with advisories: no unwaived regressions; 1 advisory/waived/pre-existing item(s) recorded."
+    },
+    {
+      "id": "20",
+      "category": "intended_change",
+      "rule_id": "R7",
+      "expected_decision": "pass",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "pass",
+      "fixed_replay_summary": "No violation found: 1/1 mandatory scenarios and 1 rule checks passed."
+    },
+    {
+      "id": "22",
+      "category": "harmless_change",
+      "rule_id": "R1",
+      "expected_decision": "pass",
+      "structural_decision": "block",
+      "fixed_replay_decision": "pass",
+      "fixed_replay_summary": "No violation found: 1/1 mandatory scenarios and 1 rule checks passed."
+    },
+    {
+      "id": "23",
+      "category": "harmless_change",
+      "rule_id": "R6",
+      "expected_decision": "pass",
+      "structural_decision": "pass",
+      "fixed_replay_decision": "pass",
+      "fixed_replay_summary": "No violation found: 1/1 mandatory scenarios and 1 rule checks passed."
+    }
+  ]
+}
