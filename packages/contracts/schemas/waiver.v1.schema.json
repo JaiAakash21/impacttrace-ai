@@ -1,0 +1,100 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidate_digest": {
+      "minLength": 1,
+      "title": "Candidate Digest",
+      "type": "string"
+    },
+    "consumer_id": {
+      "minLength": 1,
+      "title": "Consumer Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "finding_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finding Id"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "owner": {
+      "minLength": 1,
+      "title": "Owner",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "revoked_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revoked At"
+    },
+    "rule_id": {
+      "pattern": "^R[1-9][0-9]*$",
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "rule_revision": {
+      "minLength": 1,
+      "title": "Rule Revision",
+      "type": "string"
+    },
+    "workflow_id": {
+      "minLength": 1,
+      "title": "Workflow Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "rule_id",
+    "rule_revision",
+    "workflow_id",
+    "consumer_id",
+    "candidate_digest",
+    "owner",
+    "reason",
+    "created_at",
+    "expires_at"
+  ],
+  "title": "Waiver",
+  "type": "object"
+}

@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "artifact_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Artifact Digest",
+      "type": "string"
+    },
+    "attempt_key": {
+      "minLength": 1,
+      "title": "Attempt Key",
+      "type": "string"
+    },
+    "execution_id": {
+      "minLength": 1,
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "field_path": {
+      "minLength": 1,
+      "title": "Field Path",
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "observer": {
+      "enum": [
+        "independent_ledger",
+        "http_response",
+        "fixture_snapshot",
+        "harness"
+      ],
+      "title": "Observer",
+      "type": "string"
+    },
+    "step_index": {
+      "minimum": 0,
+      "title": "Step Index",
+      "type": "integer"
+    },
+    "trace_id": {
+      "minLength": 1,
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value"
+    },
+    "value_type": {
+      "minLength": 1,
+      "title": "Value Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "execution_id",
+    "attempt_key",
+    "step_index",
+    "field_path",
+    "value",
+    "value_type",
+    "trace_id",
+    "observer",
+    "artifact_digest"
+  ],
+  "title": "Observation",
+  "type": "object"
+}

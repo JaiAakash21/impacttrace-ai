@@ -1,0 +1,158 @@
+{
+  "$defs": {
+    "RuleApprovalStatus": {
+      "enum": [
+        "approved",
+        "inferred"
+      ],
+      "title": "RuleApprovalStatus",
+      "type": "string"
+    },
+    "RuleSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "applies_to_workflows": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Applies To Workflows",
+          "type": "array"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/RuleApprovalStatus"
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "config": {
+          "additionalProperties": true,
+          "title": "Config",
+          "type": "object"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evaluator_kind": {
+          "enum": [
+            "field_equals",
+            "reference_sum",
+            "effect_counts",
+            "unit_conversion",
+            "half_up_rounding",
+            "ordered_unique_ids",
+            "state_action_matrix",
+            "downstream_effects_once"
+          ],
+          "title": "Evaluator Kind",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^R[1-9][0-9]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "mandatory": {
+          "default": true,
+          "title": "Mandatory",
+          "type": "boolean"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "title",
+        "description",
+        "approval_status",
+        "evaluator_kind"
+      ],
+      "title": "RuleSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "approved_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved At"
+    },
+    "approved_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved By"
+    },
+    "content_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Content Digest",
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/RuleSpec"
+      },
+      "minItems": 1,
+      "title": "Rules",
+      "type": "array"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "version",
+    "rules",
+    "content_digest"
+  ],
+  "title": "Policy",
+  "type": "object"
+}

@@ -1,0 +1,107 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action_sequence": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Action Sequence",
+      "type": "array"
+    },
+    "applicable_rule_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Applicable Rule Ids",
+      "type": "array"
+    },
+    "consumer_id": {
+      "minLength": 1,
+      "title": "Consumer Id",
+      "type": "string"
+    },
+    "expected_facts": {
+      "additionalProperties": true,
+      "title": "Expected Facts",
+      "type": "object"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "inputs": {
+      "additionalProperties": true,
+      "title": "Inputs",
+      "type": "object"
+    },
+    "is_alternate_selection": {
+      "default": false,
+      "title": "Is Alternate Selection",
+      "type": "boolean"
+    },
+    "is_control": {
+      "default": false,
+      "title": "Is Control",
+      "type": "boolean"
+    },
+    "mandatory": {
+      "default": true,
+      "title": "Mandatory",
+      "type": "boolean"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "normalized_input_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Normalized Input Digest",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "title": "Revision",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "required_suite",
+        "agent_proposed",
+        "regression_saved",
+        "repair_verification"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "workflow_id": {
+      "minLength": 1,
+      "title": "Workflow Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "workflow_id",
+    "consumer_id",
+    "name",
+    "action_sequence",
+    "inputs",
+    "expected_facts",
+    "applicable_rule_ids",
+    "normalized_input_digest",
+    "source",
+    "revision"
+  ],
+  "title": "Scenario",
+  "type": "object"
+}

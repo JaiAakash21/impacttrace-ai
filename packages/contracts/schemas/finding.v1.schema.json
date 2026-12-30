@@ -1,0 +1,222 @@
+{
+  "$defs": {
+    "FindingClassification": {
+      "enum": [
+        "regression",
+        "pre_existing",
+        "baseline_fault",
+        "needs_review",
+        "inconclusive",
+        "intended_change",
+        "pass",
+        "system_error"
+      ],
+      "title": "FindingClassification",
+      "type": "string"
+    },
+    "FirstDivergence": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_response": {
+          "additionalProperties": true,
+          "title": "Baseline Response",
+          "type": "object"
+        },
+        "candidate_response": {
+          "additionalProperties": true,
+          "title": "Candidate Response",
+          "type": "object"
+        },
+        "code_line": {
+          "minLength": 1,
+          "title": "Code Line",
+          "type": "string"
+        },
+        "source_location": {
+          "minLength": 1,
+          "title": "Source Location",
+          "type": "string"
+        },
+        "step_index": {
+          "minimum": 0,
+          "title": "Step Index",
+          "type": "integer"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_index",
+        "title",
+        "baseline_response",
+        "candidate_response",
+        "source_location",
+        "code_line"
+      ],
+      "title": "FirstDivergence",
+      "type": "object"
+    },
+    "RuleStatus": {
+      "enum": [
+        "pass",
+        "fail",
+        "inconclusive",
+        "not_tested",
+        "not_applicable"
+      ],
+      "title": "RuleStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "applied_waiver_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Applied Waiver Id"
+    },
+    "baseline_observed_value": {
+      "default": null,
+      "title": "Baseline Observed Value"
+    },
+    "candidate_observed_value": {
+      "default": null,
+      "title": "Candidate Observed Value"
+    },
+    "classification": {
+      "$ref": "#/$defs/FindingClassification"
+    },
+    "consumer_id": {
+      "minLength": 1,
+      "title": "Consumer Id",
+      "type": "string"
+    },
+    "disposition": {
+      "enum": [
+        "open",
+        "waived",
+        "pre_existing_reported",
+        "needs_review",
+        "resolved_verified",
+        "hold_inconclusive",
+        "none"
+      ],
+      "title": "Disposition",
+      "type": "string"
+    },
+    "evidence_observation_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Observation Ids",
+      "type": "array"
+    },
+    "expected_value": {
+      "default": null,
+      "title": "Expected Value"
+    },
+    "explanation": {
+      "title": "Explanation",
+      "type": "string"
+    },
+    "first_divergence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FirstDivergence"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "paired_attempt_keys": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Paired Attempt Keys",
+      "type": "array"
+    },
+    "paired_execution_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Paired Execution Ids",
+      "type": "array"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "raw_violation": {
+      "$ref": "#/$defs/RuleStatus"
+    },
+    "repair_run_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Repair Run Ids",
+      "type": "array"
+    },
+    "rule_id": {
+      "pattern": "^R[1-9][0-9]*$",
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "rule_revision": {
+      "minLength": 1,
+      "title": "Rule Revision",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "workflow_id": {
+      "minLength": 1,
+      "title": "Workflow Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "run_id",
+    "project_id",
+    "scenario_id",
+    "workflow_id",
+    "consumer_id",
+    "rule_id",
+    "rule_revision",
+    "paired_attempt_keys",
+    "paired_execution_ids",
+    "raw_violation",
+    "classification",
+    "disposition",
+    "evidence_observation_ids",
+    "explanation"
+  ],
+  "title": "Finding",
+  "type": "object"
+}
