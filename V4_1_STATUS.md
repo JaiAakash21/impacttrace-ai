@@ -1,29 +1,33 @@
 # ImpactTrace AI V4.1 — Verification & Gap Status Matrix
 
 - **Updated:** 2026-12-30
-- **Baseline:** 12 local commits ending at `ff48dd5` on `main`
+- **Branch:** `main` (local only — NOT pushed to GitHub pending authorization)
+- **Full backend check:** `ruff check packages apps examples benchmarks db tests` → **All checks passed!**
+- **Full backend suite:** `python -m pytest -v` → **35 passed, 1 skipped (`test_opt_in_live_gemini_change_analyst`: `GEMINI_API_KEY` not configured)**
+- **Frontend build:** `npm run build` (`tsc --noEmit && vite build`) → **Passed (`index-D_zWsFSm.js`, 481.74 kB)**
+- **Playwright QA:** `24/24` checks across `1440`, `1024`, `768`, `390` px → **0 overflows, 0 a11y/copy issues, 0 unexpected console/page errors**
+- **Docker Compose static validation:** `docker compose config --quiet` → **Passed** (Docker Desktop daemon stopped locally; PostgreSQL runtime unverified)
 
-## Confirmed Baseline Gaps (From Checkout Inspection)
-1. **CRITICAL — Connected runs fell into commerce executor** (`apps/worker/orchestrator.py`): `else: execute_commerce_run(...)` executed local commerce code for unknown or connected adapters.
-2. **CRITICAL — Runner ingestion trusted submitted `report.decision`** (`apps/api/main.py`): `/v1/runner/artifacts` did not enforce server-owned revisions/installation/workflow/attempt/JTI replay checks or recompute verdicts server-side from observations.
-3. **GitHub lifecycle incomplete:** Missing GitHub OAuth flow (`/v1/auth/github/login`, `/callback`), installation linking, GitHub API repo discovery/file read preflight, durable Check Run publisher worker, and real two-job isolated `.github/workflows/impacttrace-verify.yml`.
-4. **AI not chained into execution:** Agents didn't pass real diff/mapping/probe/skeptic outputs downstream, Probe Designer proposals didn't alter executed scenario sets, and Repair Agent wasn't invoked on verified failures.
-5. **Frontend screens gaps:**
-   - Start: pasted-only preflight, synchronous demo start, no OAuth/repo picker.
-   - Runs: missing consumer, PR, and date-range filters + explicit pagination controls.
-   - Finding: no multi-finding selector/deep-link, hardcoded `checkout-a-fixed-${Date.now()}` digest & variant.
-   - Fix check: hardcoded `"Checkout B"` and `"express"` shipping labels.
-   - Live run: missing Repair Agent role, no auth-safe SSE resume / snapshot recovery.
-   - Rules: hardcoded `project_id: 'commerce'`, no draft edit or revision diff.
-6. **Runtime verification:** Docker Desktop daemon is not running locally (`npipe:////./pipe/dockerDesktopLinuxEngine` unavailable), so PostgreSQL Docker Compose runtime verification remains externally blocked while SQLite concurrent-worker/lease/outbox tests execute locally.
+## Requirement Status Matrix
 
-## Requirement Status
-| Requirement | Status | Test / Artifact |
+| V4.1 Requirement | Classification | Verification / Evidence |
 | --- | --- | --- |
-| 1. Explicit adapter dispatch + no demo fallback | PASS (LOCAL) | `tests/test_v41_connected_security.py` (3/3 passed) |
-| 1. Server-owned OIDC ingestion + recomputed verdict | PASS (LOCAL) | `tests/test_v41_connected_security.py` (3/3 passed) |
-| 2. GitHub OAuth, install linking, repo preflight, publisher, workflow | PASS (LOCAL) | `tests/test_v41_github_lifecycle.py` (3/3 passed) |
-| 3. Chained 5-agent execution + probe alters run + repair diff | PASS (LOCAL) | `tests/test_v41_agents_execution.py` (3/3 passed; live Gemini skipped w/o key) |
-| 4. All 6 screens V4.1 UX + Playwright 1440/1024/768/390 | PASS (LOCAL) | `docs/screenshots/v41/qa-report.json` (24/24 checks, 0 overflow, 0 errors) |
-| 5. Concurrent workers, lease renewal, outbox, Docker Compose | PENDING | `tests/test_v41_resilience.py` |
-| External: Live GitHub PR check & live Gemini run | EXTERNALLY BLOCKED (no credentials/authorization) | — |
+| 1. Explicit adapter dispatch; connected runs await evidence; unknown adapters hold | IMPLEMENTED AND EXECUTED (LOCAL) | `tests/test_v41_connected_security.py::test_worker_never_routes_connected_or_unknown_adapters_to_controlled_demos` (both controlled executors monkeypatched to fail if called) |
+| 1. Server-owned identity/revisions, OIDC + JTI replay check, `merge_sha` separation, server-recomputed verdict, idempotent retry, conflicting dupe rejection | IMPLEMENTED AND EXECUTED (LOCAL) | `tests/test_v41_connected_security.py` (3/3 passed; forged `"submitted_decision": "pass"` overridden to `block`) |
+| 2. GitHub OAuth login/callback/state CSRF, connected mode disables dev-login & anonymous demo, installation linking, repo discovery, GitHub-API preflight, repo registration | IMPLEMENTED AND EXECUTED (MOCKED GITHUB REST) | `tests/test_v41_github_lifecycle.py` (3/3 passed via `httpx.MockTransport`) |
+| 2. Bidirectional webhook↔Actions handshake (either order), PR closed, workflow failure, fork advisory cap, durable Check Run publisher w/ retry & PATCH recovery | IMPLEMENTED AND EXECUTED (MOCKED GITHUB REST) | `tests/test_v41_github_lifecycle.py` (`action_required` fork cap, 502 retry, `provider_check_id` PATCH recovery, revoked install suppression) |
+| 2. Two-job isolated `.github/workflows/impacttrace-verify.yml` (`replay` secretless; `handoff` holds `id-token: write`) | IMPLEMENTED BUT EXTERNALLY UNVERIFIED | `.github/workflows/impacttrace-verify.yml`, `docs/api/runner-handoff.md` |
+| 3. Chained 5-agent loop; validated Probe Designer proposal alters executed scenario set; rejected unregistered probe cannot run; Repair Agent diff; outage keeps mandatory replay | IMPLEMENTED AND EXECUTED (DETERMINISTIC TEST ADAPTER) | `tests/test_v41_agents_execution.py` (`agent-probe-basket-2k` executed 4 HTTP+SQLite attempts; `evil-shell-probe` rejected with 0 attempts) |
+| 3. Agent-guided benchmark path separated from fixture policy scoring; 8 held-out slots unpopulated | IMPLEMENTED AND EXECUTED (LOCAL) | `benchmarks/evaluator/runner.py` (`evaluation_tier: fixture_policy_scoring`) |
+| 4. All 6 screens upgraded (OAuth/repo onboarding, async demo, isolated sessions, server filters/pagination, finding selector, real fix digest input, dynamic Fix check, Repair Agent + auth fetch-SSE resume, project-scoped Rules + draft edit + revision diff) | IMPLEMENTED AND EXECUTED (LOCAL) | `docs/screenshots/v41/qa-report.json` + 13 PNG captures inspected (`5,000 g` vs `5 g`, aligned filters, Repair Agent unavailable state, 0 `"Safe"` strings) |
+| 5. Concurrent workers, lease heartbeat renewal preventing steal, worker death reclaim + stale fencing, mid-run cancellation, approved policy binds next run | IMPLEMENTED AND EXECUTED (SQLITE) | `tests/test_v41_resilience.py` (3/3 passed in 7.17s) |
+| 5. Controlled commerce & inventory HTTP+SQLite proofs + linked repair verification | IMPLEMENTED AND EXECUTED (CONTROLLED) | `test_commerce_e2e.py`, `test_inventory_and_bench.py`, local demo DB seeded (`run_c644...`, `run_6400...`, `run_a18d...`) |
+| Live GitHub App PR check run on authorized sandbox repository | EXTERNALLY BLOCKED | Requires GitHub App credentials, webhook tunnel/HTTPS endpoint, repo authorization, and push approval |
+| Live Gemini API inference (`GEMINI_API_KEY`) | EXTERNALLY BLOCKED | `test_opt_in_live_gemini_change_analyst` skipped honestly (no credentials) |
+| Live Docker Compose / PostgreSQL runtime startup & recovery | EXTERNALLY BLOCKED | Docker Desktop daemon not running on this Windows host (`npipe:////./pipe/dockerDesktopLinuxEngine` unavailable) |
+| 8 held-out blind benchmark scenarios & WooCommerce Blocks historical runtime | PENDING INDEPENDENT AUTHOR / RUNTIME | Unpopulated honestly; not claimed as executed |
+
+## Exact Next Integration Test (Once Authorized)
+1. Start Docker Desktop and run `docker compose up --build` to verify PostgreSQL migrations (`alembic upgrade head`), API, worker, and console end-to-end against Postgres.
+2. Provide `GEMINI_API_KEY` locally and run `python -m pytest tests/test_v41_agents_execution.py -k test_opt_in_live_gemini_change_analyst -v`.
+3. Create a private sandbox GitHub repository, install the GitHub App (minimum permissions per `docs/setup/github-app-setup.md`), configure `IMPACTTRACE_API_URL` and `IMPACTTRACE_HARNESS_SHA` (and SHA-pin action versions in `.github/workflows/impacttrace-verify.yml`), open a PR introducing a semantic default change, capture the real PR URL, Actions run attempts, head SHA, and Check Run URL, then push a reviewed repair commit and confirm a separate linked run passes while preserving the original failing evidence.

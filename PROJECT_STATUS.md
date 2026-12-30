@@ -1,10 +1,17 @@
 # ImpactTrace AI — Project Status
 
 - **Last updated:** 2026-12-30
-- **Current phase:** All V4.0 development phases (0–8) implemented locally & verified against running stack
+- **Current phase:** V4.1 hardening complete locally; externally gated integrations clearly documented in `V4_1_STATUS.md`
 - **Active workspace:** `C:\Users\keshv\.gemini\antigravity\scratch\impacttrace-ai`
 
 ## Completed & Executed Locally
+- **V4.1 Hardening (Commits `986bbf7`, `1068b60`, `324fa89`, `cb4c00e` + §5):**
+  - Explicit worker adapter dispatch (connected runs await evidence; unknown adapters hold; zero fallback to demos).
+  - Server-owned OIDC + `jti` replay protection, separate `head_sha` vs `merge_sha`, idempotent retries, conflicting duplicate rejection, and server-side verdict recomputation (`apps/api/services/ingestion.py`).
+  - GitHub OAuth flow with single-use `OAuthState`, connected-mode lockdown disabling dev-login/demo, installation linking, live repo discovery/preflight, bidirectional webhook↔Actions handshake, fork advisory cap, two-job isolated `.github/workflows/impacttrace-verify.yml`, and durable Check Run publisher (`apps/worker/publisher.py`).
+  - Chained 5-agent loop where validated Probe Designer proposals alter executed HTTP+SQLite scenarios, rejected probes cannot execute, Repair Agent generates reviewable diffs (fixture fallback strictly confined to controlled commerce), and separated fixture-policy scoring in `benchmarks/evaluator/runner.py`.
+  - All 6 frontend screens upgraded (OAuth/repo picker/live preflight, isolated session async demo, server filters & pagination, multi-finding selector, immutable fix digest requirement, dynamic Fix check, Repair Agent + auth fetch-SSE resume, project-scoped Rules with draft editing & revision diff) and verified at `1440`, `1024`, `768`, `390` px (`24/24` checks, `0` overflows, `0` a11y/copy issues, `0` unexpected errors).
+  - Local full verification: `ruff check packages apps examples benchmarks db tests` (**All checks passed!**), `python -m pytest -v` (**35 passed, 1 skipped**), `npm run build` (**Passed**), `docker compose config --quiet` (**Passed**), Alembic clean DB migration to `3f7d8e2465b2 (head)`.
 - **Phase 0 & 1:** Finding review (approved), v1 Pydantic contracts + 8 JSON schemas, pure R1–R8 policy engine, isolated HTTP/SQLite commerce proof + linked repair verification (15/15 pytest).
 - **Phase 2:** `packages/observability`, `packages/evidence`, 36-table SQLAlchemy 2.0 schema + Alembic migration (`upgrade`/`downgrade`/`upgrade` verified), FastAPI `/v1` API + SSE + RBAC + workspace isolation + idempotency + waivers + policy approvals, durable worker with 60s leases & fencing tokens.
 - **Phase 3:** `packages/github` (App client, Check Run publisher, HMAC webhooks, RS256 OIDC verifier, `.impacttrace/config.yaml` preflight), stale PR head superseding, reusable Actions template.
