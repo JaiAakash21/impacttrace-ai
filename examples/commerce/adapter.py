@@ -417,6 +417,7 @@ def execute_commerce_run(
     parent_report: RunReport | None = None,
     original_scenario_ids: list[str] | None = None,
     isolation_root: Path | None = None,
+    extra_scenarios: list[Scenario] | None = None,
 ) -> tuple[RunReport, EvidenceBundle]:
     """Execute the controlled commerce suite with real HTTP apps and isolated SQLite ledgers."""
     started_at = datetime.now(UTC)
@@ -483,6 +484,12 @@ def execute_commerce_run(
         ),
     ]
     scenarios = build_mandatory_scenarios(fixture, policy)
+    if extra_scenarios:
+        existing_ids = {s.id for s in scenarios}
+        for ex_sc in extra_scenarios:
+            if ex_sc.id not in existing_ids:
+                scenarios.append(ex_sc)
+                existing_ids.add(ex_sc.id)
     adapter = CommerceReplayAdapter(consumer_fault_mode=consumer_fault_mode)
 
     run_dir = output_dir / run_id

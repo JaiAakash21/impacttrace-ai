@@ -14,6 +14,7 @@ from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse, StreamingResponse
+from pydantic import ValidationError
 from sqlalchemy import case, desc, or_, select, text
 from sqlalchemy.orm import Session
 
@@ -36,6 +37,11 @@ from apps.api.schemas import (
     DevLoginRequest,
     RepoPreflightRequest,
     VerifyRunRequest,
+)
+from apps.api.services.ingestion import (
+    IngestionError,
+    ObservationBundleSubmission,
+    ingest_runner_observation_bundle,
 )
 from apps.worker.orchestrator import drain_all_jobs
 from apps.worker.queue import append_run_event, enqueue_stage_job
@@ -79,17 +85,14 @@ from packages.contracts.models import (
 )
 from packages.contracts.models import (
     RuleSpec,
-    RunReport,
 )
 from packages.evidence import ArtifactStore, build_artifact_store
 from packages.github import (
     GitHubAppClient,
-    OidcVerificationError,
     WebhookVerificationError,
     parse_repo_config_yaml,
     parse_webhook_event,
     run_preflight_checks,
-    verify_github_oidc_token,
     verify_webhook_signature,
 )
 from packages.observability import configure_logging, get_logger, metrics, request_id_var
@@ -240,6 +243,8 @@ def create_app(
     settings: ApiSettings | None = None,
     artifact_store: ArtifactStore | None = None,
     model_adapter: ModelAdapter | None = None,
+    github_client: GitHubAppClient | None = None,
+    oidc_public_key_pem: str | bytes | None = None,
     auto_create_schema: bool = True,
     auto_seed_demo: bool = True,
 ) -> FastAPI:
@@ -264,7 +269,7 @@ def create_app(
         openai_base_url=cfg.openai_base_url,
         openai_api_key=cfg.openai_api_key,
     )
-    gh_client = GitHubAppClient(app_id=cfg.github_app_id, private_key_pem=cfg.github_private_key)
+    gh_client = github_client or GitHubAppClient(app_id=cfg.github_app_id, private_key_pem=cfg.github_private_key)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
@@ -1670,58 +1675,37 @@ def create_app(
         request: Request,
         authorization: str | None = Header(default=None),
     ) -> Any:
-        """Trusted OIDC-authenticated runner evidence ingestion endpoint."""
+        """Trusted OIDC-authenticated runner evidence ingestion endpoint.
+
+        Strictly validates identity and pinned revisions against server-owned records
+        and always recomputes the release decision from the submitted observations.
+        """
         if not authorization or not authorization.lower().startswith("bearer "):
             return _err_response(401, "MISSING_OIDC_TOKEN", "Bearer GitHub Actions OIDC token required.")
         token = authorization.split(" ", 1)[1].strip()
-        payload = await request.json()
-        expected_repo = str(payload.get("repository", ""))
-        expected_sha = str(payload.get("head_sha", ""))
-        run_id = str(payload.get("run_id", ""))
-        if not expected_repo or not expected_sha or not run_id:
-            return _err_response(422, "INVALID_HANDOFF", "repository, head_sha, and run_id are required.")
-
+        raw_payload = await request.json()
         try:
-            claims = verify_github_oidc_token(
-                token,
-                expected_issuer=cfg.github_oidc_issuer,
-                expected_audience=cfg.github_oidc_audience,
-                expected_repository=expected_repo,
-                expected_sha=expected_sha,
+            submission = ObservationBundleSubmission.model_validate(raw_payload)
+        except ValidationError as exc:
+            return _err_response(
+                422,
+                "INVALID_OBSERVATION_BUNDLE",
+                "Runner observation bundle failed strict schema validation.",
+                field_details={"errors": exc.errors()},
             )
-        except OidcVerificationError as exc:
-            return _err_response(403, "OIDC_VERIFICATION_FAILED", str(exc))
-
         with session_factory() as s:
-            run = s.get(InvestigationRun, run_id)
-            if run is None or run.superseded_by_run_id:
-                return _err_response(409, "STALE_OR_MISSING_RUN", "Target run missing or already superseded.")
-            if run.candidate_revision != claims.sha:
-                return _err_response(409, "SHA_MISMATCH", "OIDC commit SHA does not match run candidate revision.")
-            report_data = payload.get("report")
-            if isinstance(report_data, dict):
-                validated = RunReport.model_validate(report_data)
-                stored = store.put_json(f"{run.workspace_id}/{run.id}/runner_report.v1.json", validated.model_dump(mode="json"))
-                run.report_json = validated.model_dump(mode="json")
-                run.report_digest = validated.report_digest
-                run.decision = validated.decision.value
-                run.decision_label = validated.decision_label
-                run.phase = "complete"
-                s.add(
-                    EvidenceArtifact(
-                        workspace_id=run.workspace_id,
-                        run_id=run.id,
-                        storage_backend=stored.backend,
-                        storage_key=stored.key,
-                        media_type=stored.media_type,
-                        sha256=stored.sha256,
-                        size_bytes=stored.size_bytes,
-                        redacted=True,
-                        retention_until=stored.retention_until,
-                    )
+            try:
+                return ingest_runner_observation_bundle(
+                    s,
+                    token=token,
+                    submission=submission,
+                    settings=cfg,
+                    artifact_store=store,
+                    oidc_public_key_pem=oidc_public_key_pem,
                 )
-                s.commit()
-            return {"status": "accepted", "run_id": run.id, "verified_sha": claims.sha, "actions_run_id": claims.run_id}
+            except IngestionError as exc:
+                s.rollback()
+                return _err_response(exc.status_code, exc.code, exc.message)
 
     return app
 

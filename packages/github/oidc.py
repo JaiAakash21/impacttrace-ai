@@ -24,6 +24,8 @@ class OidcClaims:
     sha: str
     run_id: str
     run_attempt: str
+    jti: str | None
+    expires_at: int
     raw_claims: dict[str, Any]
 
 
@@ -33,9 +35,12 @@ def verify_github_oidc_token(
     expected_issuer: str,
     expected_audience: str,
     expected_repository: str,
+    expected_repository_id: str | None = None,
     expected_workflow_ref_prefix: str | None = None,
     expected_sha: str | None = None,
     expected_run_id: str | None = None,
+    expected_run_attempt: str | None = None,
+    require_jti: bool = False,
     public_key_pem: str | bytes | None = None,
     jwks_url: str | None = None,
 ) -> OidcClaims:
@@ -48,17 +53,19 @@ def verify_github_oidc_token(
             key: Any = public_key_pem
         else:
             url = jwks_url or f"{expected_issuer.rstrip('/')}/.well-known/jwks"
-            # Verify JWKS endpoint is reachable and fetch signing key for token kid.
             jwk_client = PyJWKClient(url)
             key = jwk_client.get_signing_key_from_jwt(token).key
 
+        required = ["exp", "iat", "iss", "aud", "repository", "sha", "run_id"]
+        if require_jti:
+            required.append("jti")
         claims = jwt.decode(
             token,
             key=key,
             algorithms=["RS256"],
             audience=expected_audience,
             issuer=expected_issuer,
-            options={"require": ["exp", "iat", "iss", "aud", "repository", "sha", "run_id"]},
+            options={"require": required},
         )
     except (jwt.PyJWTError, httpx.HTTPError, OSError, ValueError) as exc:
         raise OidcVerificationError(f"OIDC token verification failed: {exc}") from exc
@@ -66,6 +73,12 @@ def verify_github_oidc_token(
     repo = str(claims.get("repository", ""))
     if repo.lower() != expected_repository.lower():
         raise OidcVerificationError(f"Repository mismatch: expected '{expected_repository}', got '{repo}'.")
+
+    repo_id = str(claims["repository_id"]) if "repository_id" in claims else None
+    if expected_repository_id and repo_id != expected_repository_id:
+        raise OidcVerificationError(
+            f"Repository ID mismatch: expected '{expected_repository_id}', got '{repo_id}'."
+        )
 
     workflow_ref = str(claims.get("job_workflow_ref") or claims.get("workflow_ref") or "")
     if expected_workflow_ref_prefix and not workflow_ref.startswith(expected_workflow_ref_prefix):
@@ -81,14 +94,26 @@ def verify_github_oidc_token(
     if expected_run_id and run_id != expected_run_id:
         raise OidcVerificationError(f"Actions run_id mismatch: expected '{expected_run_id}', got '{run_id}'.")
 
+    run_attempt = str(claims.get("run_attempt", "1"))
+    if expected_run_attempt and run_attempt != expected_run_attempt:
+        raise OidcVerificationError(
+            f"Actions run_attempt mismatch: expected '{expected_run_attempt}', got '{run_attempt}'."
+        )
+
+    jti = str(claims["jti"]) if claims.get("jti") else None
+    if require_jti and not jti:
+        raise OidcVerificationError("OIDC token missing required jti claim.")
+
     return OidcClaims(
         issuer=str(claims["iss"]),
         audience=str(claims["aud"]),
         repository=repo,
-        repository_id=str(claims["repository_id"]) if "repository_id" in claims else None,
+        repository_id=repo_id,
         workflow_ref=workflow_ref,
         sha=sha,
         run_id=run_id,
-        run_attempt=str(claims.get("run_attempt", "1")),
+        run_attempt=run_attempt,
+        jti=jti,
+        expires_at=int(claims["exp"]),
         raw_claims=claims,
     )

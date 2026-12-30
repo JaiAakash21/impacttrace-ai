@@ -83,8 +83,24 @@ class UserSession(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
 
 
-# ---------------------------------------------------------------------------
-# GitHub installations, repositories, projects, providers, consumers
+class UsedOidcJti(Base):
+    __tablename__ = "used_oidc_jtis"
+
+    jti: Mapped[str] = mapped_column(String(255), primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("investigation_runs.id", ondelete="CASCADE"), nullable=False, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    used_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+
+
+class OAuthState(Base):
+    __tablename__ = "oauth_states"
+
+    state: Mapped[str] = mapped_column(String(128), primary_key=True)
+    redirect_path: Mapped[str] = mapped_column(String(255), default="/", nullable=False)
+    workspace_slug: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    consumed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
 # ---------------------------------------------------------------------------
 
 class GitHubInstallation(Base):
@@ -331,7 +347,22 @@ class InvestigationRun(Base):
     parent_run_id: Mapped[str | None] = mapped_column(ForeignKey("investigation_runs.id", ondelete="SET NULL"), nullable=True)
     parent_finding_ids: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
     repository_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    github_repository_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    github_installation_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     pull_request_number: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    merge_sha: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    approved_workflow_ref: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    approved_harness_sha: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    actions_run_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    actions_run_attempt: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    is_fork: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    enforcement_mode: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    adapter_kind: Mapped[str] = mapped_column(String(64), default="commerce_controlled", nullable=False)
+    diff_context_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    extra_probe_scenarios_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    budget_calls_used: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    budget_probe_rounds_used: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    budget_extra_pairs_used: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     provenance: Mapped[str] = mapped_column(String(64), nullable=False)  # static_mock | controlled_execution | historical_reproduction | connected_pull_request
     phase: Mapped[str] = mapped_column(String(32), nullable=False, default="queued", index=True)
     decision: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
@@ -668,8 +699,11 @@ class PublicationOutbox(Base):
     destination: Mapped[str] = mapped_column(String(64), nullable=False)  # github_check
     report_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     payload_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
-    status: Mapped[str] = mapped_column(String(32), default="pending", nullable=False)  # pending | published | superseded | failed
+    status: Mapped[str] = mapped_column(String(32), default="pending", nullable=False)  # pending | publishing | published | superseded | failed
     provider_check_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    github_check_url: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    next_retry_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     attempt_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
