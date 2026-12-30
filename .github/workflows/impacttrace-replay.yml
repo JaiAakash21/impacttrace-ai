@@ -48,7 +48,7 @@ jobs:
         .\")[1]\nclaims=json.loads(base64.urlsafe_b64decode(part+\"=\"*(-len(part)%4)))\n\
         sha=claims.get(\"job_workflow_sha\")\nif not sha or len(sha)!=40: raise SystemExit(\"\
         Pinned reusable workflow identity is required\")\nwith open(os.environ[\"\
-        GITHUB_OUTPUT\"],\"a\") as out: out.write(\"harness_sha=\"+sha+\"\n\")\nPY"
+        GITHUB_OUTPUT\"],\"a\") as out: print(\"harness_sha=\"+sha, file=out)\nPY"
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       with:
         ref: ${{ steps.identity.outputs.harness_sha }}
