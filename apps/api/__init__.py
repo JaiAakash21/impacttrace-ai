@@ -1,0 +1,1 @@
+"""ImpactTrace AI FastAPI backend."""
