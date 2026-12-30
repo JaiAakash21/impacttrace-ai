@@ -1,229 +1,46 @@
-# Connected-repository verification workflow for ImpactTrace AI (V4.1).
-#
-# Trust boundary (two strictly isolated jobs):
-#   1. `replay`  — Runs repository code with `contents: read` ONLY.
-#                  NO GitHub App private keys, NO model API keys, NO coordinator tokens,
-#                  NO production secrets, and NO `id-token: write`.
-#   2. `handoff` — Separate trusted job holding `id-token: write` ONLY.
-#                  Reads the sanitized observation artifact emitted by `replay`,
-#                  mints a short-lived GitHub Actions OIDC JWT (aud=impacttrace-ai),
-#                  and submits it to POST /v1/runner/artifacts, where the control plane
-#                  verifies claims/JTI/revisions and recomputes the verdict server-side.
-#
-# Note for maintainers: replace @v4/@v5 tags with immutable 40-char commit SHAs and set
-# repository variable IMPACTTRACE_API_URL + IMPACTTRACE_HARNESS_SHA before enabling enforcement.
-name: ImpactTrace AI — Semantic Verification
-
-on:
+# Reviewed reusable workflow and harness pin. No App or model keys enter Actions.
+name: "ImpactTrace AI \u2014 Semantic Verification"
+'on':
   pull_request:
-    types: [opened, synchronize, reopened]
+    types:
+    - opened
+    - synchronize
+    - reopened
   workflow_dispatch:
     inputs:
-      impacttrace_run_id:
-        description: Optional ImpactTrace run ID created by the coordinator
-        required: false
+      base_sha:
+        description: Reviewed immutable baseline provider SHA
+        required: true
+        type: string
+      head_sha:
+        description: Immutable candidate provider SHA
+        required: true
         type: string
       consumer_revision:
-        description: Optional immutable consumer digest/SHA shared by baseline and candidate
+        description: Server-approved consumer SHA for both sides
+        required: true
+        default: 72ec020d4a7c271978c682ae5948f902ef8f63a1
+        type: string
+      impacttrace_run_id:
+        description: Coordinator run ID for manual or repair verification
         required: false
         type: string
-
 permissions:
   contents: read
-
+  id-token: write
 concurrency:
   group: impacttrace-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
-
 jobs:
-  replay:
-    name: Isolated Differential Replay (No Secrets / No OIDC)
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    outputs:
-      run_id: ${{ steps.meta.outputs.run_id }}
-      base_sha: ${{ steps.meta.outputs.base_sha }}
-      head_sha: ${{ steps.meta.outputs.head_sha }}
-      merge_sha: ${{ steps.meta.outputs.merge_sha }}
-      is_fork: ${{ steps.meta.outputs.is_fork }}
-    steps:
-      - name: Capture immutable PR revision metadata (head SHA distinct from merge SHA)
-        id: meta
-        env:
-          INPUT_RUN_ID: ${{ github.event.inputs.impacttrace_run_id || '' }}
-          PR_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
-          GITHUB_REF_SHA: ${{ github.sha }}
-          HEAD_FORK: ${{ github.event.pull_request.head.repo.fork || 'false' }}
-        run: |
-          BASE_SHA="${PR_BASE_SHA:-$GITHUB_REF_SHA}"
-          HEAD_SHA="${PR_HEAD_SHA:-$GITHUB_REF_SHA}"
-          echo "run_id=${INPUT_RUN_ID}" >> "$GITHUB_OUTPUT"
-          echo "base_sha=${BASE_SHA}" >> "$GITHUB_OUTPUT"
-          echo "head_sha=${HEAD_SHA}" >> "$GITHUB_OUTPUT"
-          echo "merge_sha=${GITHUB_REF_SHA}" >> "$GITHUB_OUTPUT"
-          echo "is_fork=${HEAD_FORK}" >> "$GITHUB_OUTPUT"
-
-      - name: Check out base commit (approved config & policy boundary)
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ steps.meta.outputs.base_sha }}
-          path: _base
-          fetch-depth: 1
-          persist-credentials: false
-
-      - name: Check out candidate head commit separately
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ steps.meta.outputs.head_sha }}
-          path: _head
-          fetch-depth: 1
-          persist-credentials: false
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Validate approved repository config exists on base revision
-        run: |
-          if [ ! -f "_base/.impacttrace/config.yaml" ]; then
-            echo "Missing approved _base/.impacttrace/config.yaml. Register a manifest on the default branch first." >&2
-            exit 1
-          fi
-
-      - name: Execute two clean differential pairs via approved adapter contract
-        env:
-          IMPACTTRACE_RUN_ID: ${{ steps.meta.outputs.run_id }}
-          IMPACTTRACE_BASE_SHA: ${{ steps.meta.outputs.base_sha }}
-          IMPACTTRACE_HEAD_SHA: ${{ steps.meta.outputs.head_sha }}
-          IMPACTTRACE_CONSUMER_REVISION: ${{ github.event.inputs.consumer_revision || steps.meta.outputs.base_sha }}
-          IMPACTTRACE_HARNESS_SHA: ${{ vars.IMPACTTRACE_HARNESS_SHA || '' }}
-          IMPACTTRACE_REPEATS: "2"
-        run: |
-          set -euo pipefail
-          mkdir -p artifacts/runner-output
-          if [ -z "${IMPACTTRACE_HARNESS_SHA}" ]; then
-            echo "ERROR: Repository variable IMPACTTRACE_HARNESS_SHA must pin the approved observer/harness revision." >&2
-            exit 1
-          fi
-          if [ ! -f "_base/.impacttrace/adapter.py" ]; then
-            echo "ERROR: Missing approved _base/.impacttrace/adapter.py implementing the runner contract (see docs/api/runner-handoff.md)." >&2
-            exit 1
-          fi
-          # Run the approved base-branch observer adapter (NEVER candidate-modified scripts!)
-          # against isolated _base (baseline) and _head (candidate) trees with identical consumer revision.
-          python _base/.impacttrace/adapter.py \
-            --base-dir "_base" \
-            --head-dir "_head" \
-            --base-sha "${IMPACTTRACE_BASE_SHA}" \
-            --head-sha "${IMPACTTRACE_HEAD_SHA}" \
-            --consumer-revision "${IMPACTTRACE_CONSUMER_REVISION}" \
-            --repeats "${IMPACTTRACE_REPEATS}" \
-            --run-id "${IMPACTTRACE_RUN_ID:-pending-${GITHUB_RUN_ID}}" \
-            --output "artifacts/runner-output/evidence_bundle.v1.json"
-
-      - name: Reject empty or malformed observation output
-        run: |
-          python - <<'PY'
-          import json, pathlib, sys
-          p = pathlib.Path("artifacts/runner-output/evidence_bundle.v1.json")
-          if not p.is_file() or p.stat().st_size == 0:
-              sys.exit("ERROR: Adapter produced missing or empty evidence_bundle.v1.json")
-          data = json.loads(p.read_text(encoding="utf-8"))
-          for key in ("scenarios", "attempts", "observations"):
-              if not data.get(key):
-                  sys.exit(f"ERROR: Evidence bundle missing non-empty '{key}'")
-          if len(data["attempts"]) < 2:
-              sys.exit("ERROR: At least one baseline+candidate pair is required")
-          print(f"Validated bundle: {len(data['scenarios'])} scenarios, {len(data['attempts'])} attempts, {len(data['observations'])} observations")
-          PY
-
-      - name: Upload sanitized evidence artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: impacttrace-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: artifacts/runner-output/evidence_bundle.v1.json
-          retention-days: 14
-          if-no-files-found: error
-
-  handoff:
-    name: Trusted OIDC Evidence Handoff
-    needs: replay
-    if: ${{ success() && vars.IMPACTTRACE_API_URL != '' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - name: Download validated observation bundle
-        uses: actions/download-artifact@v4
-        with:
-          name: impacttrace-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: artifacts/runner-output
-
-      - name: Submit evidence bundle with short-lived OIDC JWT
-        env:
-          API_URL: ${{ vars.IMPACTTRACE_API_URL }}
-          OIDC_AUDIENCE: ${{ vars.IMPACTTRACE_OIDC_AUDIENCE || 'impacttrace-ai' }}
-          RUN_ID: ${{ needs.replay.outputs.run_id }}
-          REPO: ${{ github.repository }}
-          REPO_ID: ${{ github.repository_id }}
-          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
-          BASE_SHA: ${{ needs.replay.outputs.base_sha }}
-          HEAD_SHA: ${{ needs.replay.outputs.head_sha }}
-          MERGE_SHA: ${{ needs.replay.outputs.merge_sha }}
-          IS_FORK: ${{ needs.replay.outputs.is_fork }}
-          WORKFLOW_REF: ${{ github.workflow_ref }}
-          HARNESS_SHA: ${{ vars.IMPACTTRACE_HARNESS_SHA || '' }}
-          ACTIONS_RUN_ID: ${{ github.run_id }}
-          ACTIONS_RUN_ATTEMPT: ${{ github.run_attempt }}
-        run: |
-          python - <<'PY'
-          import json, os, pathlib, sys, urllib.request
-
-          if os.environ.get("IS_FORK") == "true":
-              print("Fork pull request detected: advisory artifact retained; skipping privileged coordinator enforcement handoff.")
-              sys.exit(0)
-
-          req_url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
-          req_tok = os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
-          aud = os.environ["OIDC_AUDIENCE"]
-          oidc_req = urllib.request.Request(
-              f"{req_url}&audience={aud}",
-              headers={"Authorization": f"bearer {req_tok}"},
-          )
-          with urllib.request.urlopen(oidc_req, timeout=15) as r:
-              jwt_token = json.loads(r.read().decode("utf-8"))["value"]
-
-          bundle = json.loads(pathlib.Path("artifacts/runner-output/evidence_bundle.v1.json").read_text(encoding="utf-8"))
-          payload = {
-              "run_id": os.environ["RUN_ID"] or f"actions-{os.environ['ACTIONS_RUN_ID']}-{os.environ['ACTIONS_RUN_ATTEMPT']}",
-              "repository": os.environ["REPO"],
-              "repository_id": os.environ["REPO_ID"],
-              "pull_request_number": int(os.environ["PR_NUMBER"]) if os.environ["PR_NUMBER"] else None,
-              "base_sha": os.environ["BASE_SHA"],
-              "head_sha": os.environ["HEAD_SHA"],
-              "merge_sha": os.environ["MERGE_SHA"],
-              "actions_run_id": os.environ["ACTIONS_RUN_ID"],
-              "actions_run_attempt": os.environ["ACTIONS_RUN_ATTEMPT"],
-              "workflow_ref": os.environ["WORKFLOW_REF"],
-              "harness_sha": os.environ["HARNESS_SHA"] or None,
-              "evidence_bundle": bundle,
-          }
-          body = json.dumps(payload).encode("utf-8")
-          submit_req = urllib.request.Request(
-              f"{os.environ['API_URL'].rstrip('/')}/v1/runner/artifacts",
-              data=body,
-              method="POST",
-              headers={
-                  "Authorization": f"Bearer {jwt_token}",
-                  "Content-Type": "application/json",
-              },
-          )
-          with urllib.request.urlopen(submit_req, timeout=30) as resp:
-              print(resp.status, resp.read().decode("utf-8"))
-          PY
+  verify:
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.head.repo.fork
+      }}
+    uses: JaiAakash21/impacttrace-ai/.github/workflows/impacttrace-replay.yml@376108f05963f3357f4b2d6ea780bcecdb1007e9
+    with:
+      base_sha: ${{ github.event.pull_request.base.sha || inputs.base_sha }}
+      head_sha: ${{ github.event.pull_request.head.sha || inputs.head_sha }}
+      consumer_revision: ${{ inputs.consumer_revision || '72ec020d4a7c271978c682ae5948f902ef8f63a1'
+        }}
+      pull_request_number: ${{ github.event.pull_request.number && format('{0}', github.event.pull_request.number)
+        || '' }}
+      run_id: ${{ inputs.impacttrace_run_id || '' }}
