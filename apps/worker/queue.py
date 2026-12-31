@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from sqlalchemy import func, or_, select, update
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, attributes
 
 from db.models import InvestigationRun, Job, RunEvent
 
@@ -29,8 +29,16 @@ def append_run_event(
     summary: str,
     payload: dict[str, Any] | None = None,
 ) -> RunEvent:
-    next_seq = int(run.last_event_seq) + 1
-    run.last_event_seq = next_seq
+    next_seq = session.scalar(
+        update(InvestigationRun)
+        .where(InvestigationRun.id == run.id)
+        .values(last_event_seq=InvestigationRun.last_event_seq + 1)
+        .returning(InvestigationRun.last_event_seq)
+        .execution_options(synchronize_session=False)
+    )
+    if next_seq is None:
+        raise ValueError("Cannot append an event to a missing run")
+    attributes.set_committed_value(run, "last_event_seq", next_seq)
     evt = RunEvent(
         workspace_id=run.workspace_id,
         run_id=run.id,
@@ -113,10 +121,18 @@ def claim_next_job(
         lease_exp = now + timedelta(seconds=lease_seconds)
         res = session.execute(
             update(Job)
+            .execution_options(synchronize_session="fetch")
             .where(
                 Job.id == cand.id,
                 Job.status == old_status,
                 Job.fencing_token == old_token,
+                # A failed CAS rolls back and expires ORM candidates. A later
+                # candidate may refresh to a peer's newly leased row, so its
+                # eligibility must be checked again in the atomic UPDATE.
+                or_(
+                    (Job.status == "queued") & (Job.next_eligible_at <= now),
+                    (Job.status == "leased") & (Job.lease_expires_at <= now),
+                ),
             )
             .values(
                 status="leased",

@@ -8,9 +8,12 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from sqlalchemy.sql.dml import Update
+
 from apps.worker.orchestrator import process_one_job
 from apps.worker.queue import (
     StaleLeaseError,
+    append_run_event,
     assert_lease_held,
     claim_next_job,
     enqueue_stage_job,
@@ -19,7 +22,7 @@ from apps.worker.queue import (
     reschedule_or_fail_job,
 )
 from db import create_db_engine, create_session_factory
-from db.models import InvestigationRun, Job, Policy, PolicyRevision, Project
+from db.models import InvestigationRun, Job, Policy, PolicyRevision, Project, RunEvent
 from db.repositories.seed import DEMO_WORKSPACE_ID, seed_demo_workspace
 from db.session import Base
 from packages.agents import DisabledModelAdapter
@@ -119,6 +122,61 @@ def test_lease_heartbeat_renewal_prevents_steal_and_reclaim_fences_stale_worker(
         assert s.get(InvestigationRun, run_id) is not None
 
 
+def test_stale_run_instances_allocate_distinct_event_sequences(tmp_path: Path) -> None:
+    engine = create_db_engine(f"sqlite:///{(tmp_path / 'events.db').as_posix()}")
+    Base.metadata.create_all(bind=engine)
+    sf = create_session_factory(engine)
+    with sf() as session:
+        seed_demo_workspace(session)
+        project = session.query(Project).filter_by(workspace_id=DEMO_WORKSPACE_ID, slug="commerce").one()
+        project_id, repository = project.id, project.repository_name
+    run_id = _make_run(sf, project_id, repository)
+    with sf() as first, sf() as second:
+        first_run = first.get(InvestigationRun, run_id)
+        stale_run = second.get(InvestigationRun, run_id)
+        append_run_event(first, first_run, event_type="first", stage="discovery", summary="First writer")
+        first.commit()
+        append_run_event(second, stale_run, event_type="second", stage="discovery", summary="Stale writer")
+        second.commit()
+    with sf() as session:
+        events = session.query(RunEvent).filter_by(run_id=run_id).order_by(RunEvent.sequence).all()
+        assert [event.sequence for event in events] == [1, 2]
+        assert session.get(InvestigationRun, run_id).last_event_seq == 2
+
+
+def test_refreshed_candidate_cannot_steal_a_peers_unexpired_lease(tmp_path: Path, monkeypatch) -> None:
+    engine = create_db_engine(f"sqlite:///{(tmp_path / 'claim-race.db').as_posix()}")
+    Base.metadata.create_all(bind=engine)
+    sf = create_session_factory(engine)
+    with sf() as session:
+        seed_demo_workspace(session)
+        project = session.query(Project).filter_by(workspace_id=DEMO_WORKSPACE_ID, slug="commerce").one()
+        project_id, repository = project.id, project.repository_name
+    _make_run(sf, project_id, repository)
+    _make_run(sf, project_id, repository)
+    with sf() as claimant:
+        execute = claimant.execute
+        injected = False
+
+        def race(statement, *args, **kwargs):
+            nonlocal injected
+            if isinstance(statement, Update) and not injected:
+                injected = True
+                # Both candidates were selected before a peer won their leases.
+                # The first failed CAS expires the remaining ORM candidate.
+                with sf() as peer:
+                    assert claim_next_job(peer, worker_id="peer", max_concurrency_per_repo=2)
+                    assert claim_next_job(peer, worker_id="peer", max_concurrency_per_repo=2)
+            return execute(statement, *args, **kwargs)
+
+        monkeypatch.setattr(claimant, "execute", race)
+        assert claim_next_job(claimant, worker_id="late", max_concurrency_per_repo=2) is None
+    with sf() as session:
+        jobs = session.query(Job).all()
+        assert len(jobs) == 2
+        assert all(job.lease_owner == "peer" and job.fencing_token == 1 for job in jobs)
+
+
 def test_concurrent_workers_and_mid_run_cancellation(tmp_path: Path) -> None:
     engine = create_db_engine(f"sqlite:///{(tmp_path / 'conc.db').as_posix()}")
     Base.metadata.create_all(bind=engine)
@@ -170,7 +228,8 @@ def test_concurrent_workers_and_mid_run_cancellation(tmp_path: Path) -> None:
         s.commit()
 
     def _worker_loop(wid: str) -> None:
-        for _ in range(30):
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
             worked = process_one_job(
                 sf,
                 worker_id=wid,
@@ -179,14 +238,21 @@ def test_concurrent_workers_and_mid_run_cancellation(tmp_path: Path) -> None:
                 max_concurrency_per_repo=1,
             )
             if not worked:
-                break
+                with sf() as session:
+                    pending = session.query(Job).filter(Job.status.in_(["queued", "leased"])).count()
+                if pending == 0:
+                    return
+                # A peer can own work or a transient retry can be scheduled.
+                # Match the real daemon's polling instead of treating idle as completion.
+                time.sleep(0.02)
 
     t1 = threading.Thread(target=_worker_loop, args=("w1",))
     t2 = threading.Thread(target=_worker_loop, args=("w2",))
     t1.start()
     t2.start()
-    t1.join(timeout=15)
-    t2.join(timeout=15)
+    t1.join(timeout=35)
+    t2.join(timeout=35)
+    assert not t1.is_alive() and not t2.is_alive(), "Workers did not finish within the test deadline"
 
     with sf() as s:
         r0 = s.get(InvestigationRun, run_ids[0])

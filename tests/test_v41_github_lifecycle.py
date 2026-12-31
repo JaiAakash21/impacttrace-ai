@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 
 from apps.api.config import ApiSettings
 from apps.api.main import create_app
+from apps.worker.orchestrator import process_one_job
 from apps.worker.publisher import publish_pending_outbox
 from db.models import (
     GitHubInstallation,
@@ -103,6 +104,18 @@ class _FakeGitHub:
             )
         if path == f"/repos/{REPO_NAME}":
             return httpx.Response(200, json={"id": REPO_ID, "full_name": REPO_NAME, "default_branch": "main"})
+        if path.startswith(f"/repos/{REPO_NAME}/actions/runs/"):
+            run_id = int(path.rsplit("/", 1)[1])
+            return httpx.Response(200, json={
+                "id": run_id, "run_attempt": 1,
+                "head_sha": ("2" if run_id == 3332 else "1") * 40,
+                "path": ".github/workflows/impacttrace-verify.yml" if run_id == 3332 else ".github/workflows/caller.yml",
+                "referenced_workflows": [] if run_id == 9999 else [{
+                    "path": f"{REPO_NAME}/.github/workflows/impacttrace-verify.yml@" + "a" * 40,
+                    "sha": ("b" if run_id == 9998 else "a") * 40,
+                }],
+                "conclusion": "success" if run_id == 3332 else "failure",
+            })
         if path == f"/repos/{REPO_NAME}/contents/.impacttrace/config.yaml":
             enc = base64.b64encode(MANIFEST_YAML.encode("utf-8")).decode("ascii")
             return httpx.Response(200, json={"encoding": "base64", "content": enc, "sha": "blob_cfg_123"})
@@ -390,6 +403,8 @@ def test_webhook_handshake_both_orders_pr_closed_and_durable_publisher(tmp_path:
             ws_id, proj_id, inst_pk = ws.id, proj.id, inst.id
 
         def _post_wh(event: str, delivery: str, body: dict[str, Any]) -> Any:
+            if event == "workflow_run":
+                body["workflow_run"].setdefault("path", ".github/workflows/impacttrace-verify.yml")
             raw = json.dumps(body).encode("utf-8")
             return client.post(
                 "/v1/webhooks/github",
@@ -401,7 +416,7 @@ def test_webhook_handshake_both_orders_pr_closed_and_durable_publisher(tmp_path:
                 },
             )
 
-        # Order A: PR webhook arrives first -> captures real PR diff files!
+        # PR acknowledgement has no GitHub API round trip. The worker enriches it.
         head_a = "1" * 40
         r_pr = _post_wh("pull_request", "del-a1", {
             "action": "opened",
@@ -415,12 +430,36 @@ def test_webhook_handshake_both_orders_pr_closed_and_durable_publisher(tmp_path:
         })
         assert r_pr.status_code == 202
         run_a = r_pr.json()["run_id"]
+        assert process_one_job(
+            app.state.session_factory, worker_id="enricher", artifact_store=app.state.artifact_store,
+            model_adapter=DisabledModelAdapter(), github_client=gh_client,
+        )
         with app.state.session_factory() as s:
             row = s.get(InvestigationRun, run_a)
             assert row is not None
             assert row.diff_context_json["changed_files"][0]["filename"] == "billing/defaults.py"
 
-        # workflow_run failure marks run inconclusive + queues check run outbox item!
+        # An unrelated CI failure must not bind or complete this investigation.
+        unrelated = _post_wh("workflow_run", "unrelated-ci", {
+            "action": "completed",
+            "installation": {"id": INST_ID},
+            "repository": {"id": REPO_ID, "full_name": REPO_NAME},
+            "workflow_run": {"id": 9999, "run_attempt": 1, "head_sha": head_a, "conclusion": "failure"},
+        })
+        assert unrelated.json()["status"] == "ignored_unrelated_workflow"
+        wrong_pin = _post_wh("workflow_run", "wrong-workflow-pin", {
+            "action": "completed",
+            "installation": {"id": INST_ID},
+            "repository": {"id": REPO_ID, "full_name": REPO_NAME},
+            "workflow_run": {"id": 9998, "run_attempt": 1, "head_sha": head_a, "conclusion": "failure"},
+        })
+        assert wrong_pin.json()["status"] == "ignored_unrelated_workflow"
+        with app.state.session_factory() as session:
+            investigation = session.get(InvestigationRun, run_a)
+            assert investigation.actions_run_id is None
+            assert investigation.phase != "complete"
+
+        # Approved workflow failure marks run inconclusive + queues check outbox.
         r_wf_fail = _post_wh("workflow_run", "del-a2", {
             "action": "completed",
             "installation": {"id": INST_ID},

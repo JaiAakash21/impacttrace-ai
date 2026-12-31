@@ -37,3 +37,11 @@
 5. `apps/api/main.py`: `get_finding` returned only `paired_execution_ids[:2]` (baseline repeats only), leaving `New` step response `{}` — fixed to return all paired executions.
 6. `apps/console`: Fix check matrix table overflow at 1440px, Runs list action button wrapping, Live run mobile ID wrap, and `formatMoneyValue` formatting of count dicts — all fixed and re-verified.
 7. Python 3.11 host compatibility: Upgraded `fastapi` to `0.170.5` for Starlette `1.11.2`; note `opentelemetry-api` pinned at `1.42.1` to match installed `opentelemetry-sdk 1.42.1` (use dedicated venv/Docker in production).
+
+## Current integration session
+
+GitHub App registration is prepared in the browser under JaiAakash21. Creation and selected-repository installation await the requested access confirmation. No App credentials have been captured in this checkout.
+
+Docker and PostgreSQL validation are complete locally, including migration 4d6a92b713ef, queued regression run_3c3aae681484449bae4d01a4c0696e49 and linked passing repair run_44db525e73d0472f96f3257abf8a8bb4. Earlier entries marking Docker stopped are historical. See docs/current-validation.md for evidence.
+
+The user supplied a live Gemini result claiming 5/5 roles, 6,644 tokens and 28 attempts. Matching saved reports and credentials were not found in this checkout. Treat those figures as reported until their artifacts are available. The ten-second target concerns reviewer comprehension of completed evidence, not execution duration.

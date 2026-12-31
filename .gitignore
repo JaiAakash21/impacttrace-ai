@@ -28,3 +28,12 @@ apps/console/dist/
 *.sqlite-shm
 artifacts/local-storage/
 artifacts/tmp/
+
+# Isolated validation configuration and local browser sessions
+artifacts/compose-validation.yml
+artifacts/*-session.json
+
+# Temporary HTTPS tunnel endpoint and diagnostics
+artifacts/github-tunnel*
+artifacts/localtunnel*
+artifacts/tunnel-background*

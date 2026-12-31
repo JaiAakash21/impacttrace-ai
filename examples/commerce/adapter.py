@@ -110,8 +110,14 @@ def provider_source_revision(version: str) -> RevisionRef:
 class CommerceReplayAdapter(ReplayAdapter):
     """Runs isolated shipping provider and checkout consumer processes per attempt."""
 
-    def __init__(self, *, consumer_fault_mode: str = "") -> None:
+    def __init__(self, *, consumer_fault_mode: str = "",
+                 provider_roots: dict[Side, Path] | None = None,
+                 consumer_root: Path | None = None,
+                 provider_version: str | None = None) -> None:
         self._consumer_fault_mode = consumer_fault_mode
+        self._provider_roots = provider_roots or {}
+        self._consumer_root = consumer_root or REPO_ROOT
+        self._provider_version = provider_version
 
     def registered_actions(self) -> list[RegisteredAction]:
         return [
@@ -133,7 +139,7 @@ class CommerceReplayAdapter(ReplayAdapter):
         ]
 
     def execute_attempt(self, request: ScenarioRunRequest) -> AdapterExecutionResult:
-        provider_version = "v1" if request.side == Side.BASELINE else "v2"
+        provider_version = self._provider_version or ("v1" if request.side == Side.BASELINE else "v2")
         consumer_variant = request.consumer_revision.label
         if consumer_variant not in ("checkout_a", "checkout_b", "checkout_a_fixed"):
             raise ValueError(f"Unknown consumer variant label: {consumer_variant!r}")
@@ -161,7 +167,7 @@ class CommerceReplayAdapter(ReplayAdapter):
                 "FROZEN_CLOCK": clock_iso,
             },
             health_url=f"{provider_url}/health",
-            cwd=str(REPO_ROOT),
+            cwd=str(self._provider_roots.get(request.side, REPO_ROOT)),
         )
         consumer_env = {
             "CONSUMER_HOST": "127.0.0.1",
@@ -178,7 +184,7 @@ class CommerceReplayAdapter(ReplayAdapter):
             ["-m", "examples.commerce.consumer.server"],
             env=consumer_env,
             health_url=f"{consumer_url}/health",
-            cwd=str(REPO_ROOT),
+            cwd=str(self._consumer_root),
         )
 
         with provider_svc, consumer_svc, httpx.Client(timeout=10.0) as client:
@@ -418,11 +424,16 @@ def execute_commerce_run(
     original_scenario_ids: list[str] | None = None,
     isolation_root: Path | None = None,
     extra_scenarios: list[Scenario] | None = None,
+    policy_override: Policy | None = None,
+    fixture_override: FixtureSnapshot | None = None,
+    adapter_override: CommerceReplayAdapter | None = None,
+    provider_revisions: tuple[RevisionRef, RevisionRef] | None = None,
+    consumer_revision_overrides: dict[str, RevisionRef] | None = None,
 ) -> tuple[RunReport, EvidenceBundle]:
     """Execute the controlled commerce suite with real HTTP apps and isolated SQLite ledgers."""
     started_at = datetime.now(UTC)
-    fixture = load_fixture_snapshot()
-    policy = load_policy()
+    fixture = fixture_override or load_fixture_snapshot()
+    policy = policy_override or load_policy()
     now_clock = fixture.frozen_clock
 
     workspace = Workspace(
@@ -440,8 +451,13 @@ def execute_commerce_run(
     )
     base_rev = provider_source_revision("v1")
     cand_rev = provider_source_revision("v2")
+    if provider_revisions:
+        base_rev, cand_rev = provider_revisions
     rev_a = consumer_source_revision(checkout_a_variant)
     rev_b = consumer_source_revision("checkout_b")
+    if consumer_revision_overrides:
+        rev_a = consumer_revision_overrides["checkout-a"]
+        rev_b = consumer_revision_overrides["checkout-b"]
     consumers = [
         Consumer(
             id="checkout-a",
@@ -490,7 +506,7 @@ def execute_commerce_run(
             if ex_sc.id not in existing_ids:
                 scenarios.append(ex_sc)
                 existing_ids.add(ex_sc.id)
-    adapter = CommerceReplayAdapter(consumer_fault_mode=consumer_fault_mode)
+    adapter = adapter_override or CommerceReplayAdapter(consumer_fault_mode=consumer_fault_mode)
 
     run_dir = output_dir / run_id
     artifact_dir = run_dir / "artifacts"

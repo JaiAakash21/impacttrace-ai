@@ -11,7 +11,7 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,16 +22,17 @@ jobs:
       - name: Install backend and dev dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]" fastapi uvicorn sqlalchemy alembic psycopg2-binary pyyaml "pyjwt[crypto]" boto3 google-genai sse-starlette
+          python -m pip install -e ".[dev]"
       - name: Ruff lint
-        run: ruff check packages apps examples benchmarks db tests
+        run: python -m ruff check packages apps examples benchmarks db tests
       - name: Verify Alembic migrations
         env:
           DATABASE_URL: sqlite:///./artifacts/ci-migration-check.db
         run: |
-          alembic upgrade head
-          alembic downgrade base
-          alembic upgrade head
+          mkdir -p artifacts
+          python -m alembic upgrade head
+          python -m alembic downgrade base
+          python -m alembic upgrade head
       - name: Run full pytest suite
         run: python -m pytest -v
       - name: Run public 16-case benchmark
@@ -59,3 +60,31 @@ jobs:
           cache-dependency-path: apps/console/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  postgres-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build and start isolated PostgreSQL stack
+        run: docker compose -p impacttrace-ci up --build -d --wait --wait-timeout 180
+      - name: Verify queued regression and linked repair
+        run: python ops/verify_runtime.py --output artifacts/runtime-validation
+      - name: Capture service logs
+        if: always()
+        run: docker compose -p impacttrace-ci logs --no-color > artifacts/runtime-services.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postgres-runtime-evidence
+          path: |
+            artifacts/runtime-validation/
+            artifacts/runtime-services.log
+      - name: Stop validation stack
+        if: always()
+        run: docker compose -p impacttrace-ci down

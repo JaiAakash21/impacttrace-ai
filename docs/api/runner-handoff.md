@@ -4,12 +4,19 @@ Connected repositories execute untrusted pull request code strictly inside their
 GitHub Actions environment. The ImpactTrace control plane **never** executes untrusted
 repository code directly and **never** accepts a runner-submitted release verdict.
 
-## Two-Job Trust Boundary
+## Three-Job Trust Boundary
+
+The caller pins the reusable workflow to an approved immutable commit.
+
+0. **`prepare` job (`permissions: contents: read, id-token: write`)**:
+   - Resolves its own reusable workflow SHA from GitHub OIDC and checks out that harness.
+   - Calls `POST /v1/runner/context` before executing repository code.
+   - Downloads the canonical run ID, frozen policy and fixture, and fixed consumer pins.
 
 1. **`replay` job (`permissions: contents: read`)**:
    - No secrets, no coordinator tokens, no model API keys, no `id-token: write`.
-   - Checks out `_base/` (approved config, policy, and observer adapter from the base revision)
-     and `_head/` (candidate PR head commit, distinct from `github.sha` merge ref).
+   - Checks out `_base/`, `_head/`, `_consumer/` and the independently pinned `_harness/`.
+   - The observer adapter is loaded from `_harness/`; configuration is approved on the base revision.
    - Executes two clean pairs (`repeat = 1, 2`) against the **same pinned consumer revision**.
    - Writes sanitized `EvidenceBundle` JSON (`evidence_bundle.v1.json`) and rejects empty output.
    - Uploads `impacttrace-evidence-<run_id>-<run_attempt>`.
@@ -61,14 +68,16 @@ ignored and recorded in the audit log. The API **always** recomputes the decisio
 Repositories provide `.impacttrace/adapter.py` on the approved base branch accepting:
 
 ```bash
-python _base/.impacttrace/adapter.py \
+python _harness/.impacttrace/adapter.py \
   --base-dir _base \
   --head-dir _head \
+  --consumer-dir _consumer \
   --base-sha <sha> \
   --head-sha <sha> \
   --consumer-revision <pinned-digest-or-sha> \
   --repeats 2 \
   --run-id <run_id> \
+  --context impacttrace-context.json \
   --output artifacts/runner-output/evidence_bundle.v1.json
 ```
 
@@ -90,3 +99,14 @@ reference implementations emitting `EvidenceBundle` v1.0.0 with independent ledg
 | 409 | `POLICY_DIGEST_MISMATCH` / `FIXTURE_DIGEST_MISMATCH` | Submitted digest mismatches pinned server record |
 | 409 | `CONFLICTING_DUPLICATE` | Run already ingested different evidence or attempt |
 | 422 | `EMPTY_EVIDENCE` / `INVALID_OBSERVATION_BUNDLE` | Empty bundle or strict schema failure |
+
+
+## Prepared reusable workflow update
+
+Use impacttrace-replay.yml at a reviewed immutable commit. Its three jobs are prepare, replay and handoff. Prepare calls POST /v1/runner/context with an Actions OIDC token, exact repository and PR revisions and the Actions attempt. The response supplies the canonical run ID, frozen policy and fixture and fixed consumer revisions. No pending/actions fallback IDs are used.
+
+The workflow SHA is taken from the signed job_workflow_sha claim, and the API validates it against the approved workflow pin. Checkout of the harness in trusted jobs uses that SHA rather than caller-controlled code. Actions are pinned to resolved commits.
+
+The commerce adapter additionally requires --consumer-dir and --context. It validates all three Git checkout SHAs, uses the same provider flag on both sides so source changes drive differences, and runs both sides against the same consumer checkout. The supplied adapter is specific to this reference application.
+
+A caller workflow must reference the reusable workflow by its reviewed commit SHA. Register that reusable workflow path and SHA in repository onboarding. Review the policy and fixture before enabling execution. Reporting mode remains appropriate while validating isolation and live handoff.

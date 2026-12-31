@@ -130,6 +130,21 @@ export function LiveRunPage() {
         </div>
       </div>
 
+      {run.provenance === 'connected_pull_request' && run.run_kind === 'verification' && run.phase === 'awaiting_evidence' && (
+        <section className="it-card mt-5" aria-labelledby="github-repair-run">
+          <h2 id="github-repair-run">Start the reviewed verification in GitHub</h2>
+          <p className="it-sub mt-2">Open the Semantic Verification workflow and choose the branch at the candidate provider commit below. Use these inputs to attach its evidence to this repair.</p>
+          <p className="it-sub mt-2">The installed App has read access to Actions. A repository maintainer starts this workflow.</p>
+          <pre className="font-mono text-xs whitespace-pre-wrap break-all mt-3">{JSON.stringify({
+            base_sha: run.base_revision,
+            head_sha: run.candidate_revision,
+            consumer_revision: Object.values(run.consumer_revisions)[0] || '',
+            impacttrace_run_id: run.id,
+          }, null, 2)}</pre>
+          <a className="action primary mt-3" href={`https://github.com/${run.repository}/actions`} target="_blank" rel="noreferrer">Open GitHub Actions</a>
+        </section>
+      )}
+
       <section className="it-stats-row mt-5">
         <div className="it-stat"><span className="it-stat-label">Mandatory coverage</span><strong>{cov.mandatory_scenarios_total ? `${cov.mandatory_scenarios_completed ?? 0} / ${cov.mandatory_scenarios_total}` : 'Pending'}</strong></div>
         <div className="it-stat"><span className="it-stat-label">Replay duration</span><strong>{run.elapsed_ms ? `${(run.elapsed_ms / 1000).toFixed(2)}s` : '—'}</strong></div>

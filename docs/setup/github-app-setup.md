@@ -31,9 +31,9 @@ Set these in `.env` (never commit secrets):
 4. Note: user OAuth login is strictly separate from App installation access; an authenticated user must explicitly link an authorized installation to their workspace (`POST /v1/integrations/github/installations`).
 
 ## 3. Repository Onboarding (`.impacttrace/config.yaml`)
-Copy `.github/workflows/impacttrace-verify.yml` (two isolated jobs: secretless `replay` and OIDC-only `handoff`) into your repository and add `.impacttrace/config.yaml` plus `.impacttrace/adapter.py` on the approved base branch. See [runner-handoff.md](../api/runner-handoff.md) for the exact adapter contract.
+The caller `.github/workflows/impacttrace-verify.yml` must reference the reviewed reusable `.github/workflows/impacttrace-replay.yml` by an immutable commit SHA. The reusable workflow separates `prepare`, secretless `replay` and OIDC-only `handoff`. Add `.impacttrace/config.yaml` to the approved base branch, pin every consumer, and supply an approved harness adapter. See [runner-handoff.md](../api/runner-handoff.md) for the adapter contract.
 
-Set repository variables `IMPACTTRACE_API_URL` and `IMPACTTRACE_HARNESS_SHA` before enabling check handoff. Validate prerequisites in the console under **Start → Connect GitHub repository → Run preflight check**, or via `POST /v1/integrations/github/preflight`.
+Set the repository variable `IMPACTTRACE_API_URL`. Register the reusable workflow path and exact SHA in the console. Its signed `job_workflow_sha` determines the harness checkout. Validate prerequisites under **Start → Connect GitHub repository → Run preflight check**, or via `POST /v1/integrations/github/preflight`.
 
 ## 4. Check Behavior
 - Start in **reporting mode** (`mode: reporting`).

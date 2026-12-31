@@ -42,6 +42,7 @@ export function RunFindingPage() {
   const [viewByStep, setViewByStep] = useState<Record<number, string>>({})
   const [modal, setModal] = useState<'review' | 'waiver' | null>(null)
   const [fixDigestInput, setFixDigestInput] = useState('')
+  const [fixTarget, setFixTarget] = useState<'consumer' | 'provider'>('consumer')
   const [controlledVariant, setControlledVariant] = useState<'checkout_a_fixed' | 'fixed'>('checkout_a_fixed')
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
@@ -78,6 +79,7 @@ export function RunFindingPage() {
       return api.verifyRun(runId, {
         finding_id: selectedFinding?.id,
         fix_digest: digest,
+        fix_target: isConnected ? fixTarget : undefined,
         checkout_a_variant: isConnected ? undefined : (isInventory ? 'fixed' : controlledVariant),
       }, authToken)
     },
@@ -394,10 +396,10 @@ export function RunFindingPage() {
           <button
             type="button"
             className="action primary"
-            disabled={!proposal}
+            disabled={!proposal && !(isConnected && selectedFinding?.classification === 'regression')}
             onClick={() => { setError(''); setModal('review') }}
           >
-            <span>Review proposed fix</span><ArrowRight size={18} />
+            <span>{proposal ? 'Review proposed fix' : 'Verify reviewed fix'}</span><ArrowRight size={18} />
           </button>
           <button
             type="button"
@@ -420,9 +422,9 @@ export function RunFindingPage() {
         <div className="frame notice" role="status">{notice || (!modal && error)}</div>
       </footer>
 
-      {modal === 'review' && proposal && (
-        <Modal title="Review proposed fix" close={() => { setModal(null); setError('') }}>
-          <div className="proposal-label">
+      {modal === 'review' && (
+        <Modal title={proposal ? 'Review proposed fix' : 'Verify reviewed fix'} close={() => { setModal(null); setError('') }}>
+          {proposal ? <><div className="proposal-label">
             <Sparkles size={16} />{proposal.model_identifier} · Not verified
           </div>
           <p>{proposal.explanation}</p>
@@ -431,9 +433,10 @@ export function RunFindingPage() {
             <pre className="removed">- {proposal.before_snippet}</pre>
             <pre className="added">+ {proposal.after_snippet}</pre>
           </div>
+          </> : <p>Enter the commit containing your reviewed repair. Verification reruns the original case, controls and required suite.</p>}
           <div className="mt-4">
             <label className="it-field">
-              <span>{isConnected ? 'Reviewed fix commit SHA or artifact digest (required)' : 'Immutable fix digest / label (required)'}</span>
+              <span>{isConnected ? 'Reviewed fix commit SHA (required)' : 'Immutable fix digest / label (required)'}</span>
               <input
                 value={fixDigestInput}
                 onChange={(e) => setFixDigestInput(e.target.value)}
@@ -442,6 +445,15 @@ export function RunFindingPage() {
                 required
               />
             </label>
+            {isConnected && (
+              <label className="it-field mt-2">
+                <span>Repair target</span>
+                <select value={fixTarget} onChange={(e) => setFixTarget(e.target.value as 'consumer' | 'provider')}>
+                  <option value="consumer">Consumer fix — keep both provider revisions</option>
+                  <option value="provider">Provider fix — keep the consumer revision</option>
+                </select>
+              </label>
+            )}
             {!isConnected && !isInventory && (
               <label className="it-field mt-2">
                 <span>Controlled consumer variant</span>

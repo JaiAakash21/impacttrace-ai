@@ -35,6 +35,7 @@ class ConsumerConfig(_Strict):
     repository: str = Field(min_length=1)
     workflow_id: str = Field(min_length=1)
     is_control: bool = False
+    pinned_revision: str | None = Field(default=None, pattern=r"^[0-9a-f]{40}$")
     actions: ServiceActionConfig
 
 

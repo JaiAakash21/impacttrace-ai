@@ -403,7 +403,7 @@ export const api = {
       method: 'POST',
       headers: demoSessionId ? { 'X-Demo-Session': demoSessionId } : undefined,
     }),
-  verifyRun: (runId: string, body: { finding_id?: string; fix_digest: string; checkout_a_variant?: 'checkout_a_fixed' | 'checkout_b' | 'checkout_a' | 'fixed' }, token?: string | null) =>
+  verifyRun: (runId: string, body: { finding_id?: string; fix_digest: string; fix_target?: 'consumer' | 'provider'; checkout_a_variant?: 'checkout_a_fixed' | 'checkout_b' | 'checkout_a' | 'fixed' }, token?: string | null) =>
     request<{ id: string; parent: string; state: string; status_url: string }>(`/v1/runs/${encodeURIComponent(runId)}/verify`, {
       method: 'POST',
       body: JSON.stringify(body),

@@ -478,7 +478,7 @@ class ExecutionAttempt(Base):
         UniqueConstraint("run_id", "scenario_key", "consumer_slug", "side", "repeat", "infra_retry_index", name="uq_attempt_lineage"),
     )
 
-    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    id: Mapped[str] = mapped_column(String(512), primary_key=True)
     workspace_id: Mapped[str] = mapped_column(ForeignKey("workspaces.id", ondelete="CASCADE"), nullable=False, index=True)
     run_id: Mapped[str] = mapped_column(ForeignKey("investigation_runs.id", ondelete="CASCADE"), nullable=False, index=True)
     scenario_key: Mapped[str] = mapped_column(String(128), nullable=False)

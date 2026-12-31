@@ -1,0 +1,52 @@
+version: 1.0.0
+project_id: impacttrace-ai
+mode: reporting
+providers:
+- id: shipping
+  owner: JaiAakash21
+  actions:
+    start: python -m examples.commerce.provider.server
+    health_url: http://127.0.0.1:8080/health
+consumers:
+- id: checkout-a
+  owner: JaiAakash21
+  repository: JaiAakash21/impacttrace-ai
+  workflow_id: wf-checkout-a
+  is_control: false
+  actions:
+    start: python -m examples.commerce.consumer.server
+    health_url: http://127.0.0.1:8090/health
+  pinned_revision: 72ec020d4a7c271978c682ae5948f902ef8f63a1
+- id: checkout-b
+  owner: JaiAakash21
+  repository: JaiAakash21/impacttrace-ai
+  workflow_id: wf-checkout-b
+  is_control: true
+  actions:
+    start: python -m examples.commerce.consumer.server
+    health_url: http://127.0.0.1:8090/health
+  pinned_revision: 72ec020d4a7c271978c682ae5948f902ef8f63a1
+business_rules:
+- R1
+- R2
+- R3
+required_scenarios:
+- id: checkout-a-standard
+  consumer_id: checkout-a
+  action_id: checkout.submit
+  inputs:
+    selected_delivery: standard
+    basket_minor: 100000
+    currency: INR
+- id: checkout-b-standard
+  consumer_id: checkout-b
+  action_id: checkout.submit
+  inputs:
+    selected_delivery: standard
+    basket_minor: 100000
+    currency: INR
+authorized_owners:
+- JaiAakash21
+trusted_workflow:
+  path: .github/workflows/impacttrace-replay.yml
+  ref: refs/heads/main

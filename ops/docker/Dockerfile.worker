@@ -12,11 +12,9 @@ COPY examples ./examples
 COPY db ./db
 COPY apps/worker ./apps/worker
 COPY alembic.ini ./
+COPY benchmarks ./benchmarks
 
-RUN pip install --upgrade pip && \
-    pip install "pydantic>=2.7,<3.0" "httpx>=0.27,<1.0" \
-    "sqlalchemy>=2.0" "alembic>=1.14" "psycopg2-binary>=2.9" "pyyaml>=6.0" \
-    "pyjwt[crypto]>=2.9" "boto3>=1.35" "google-genai>=1.0"
+RUN python -m pip install .
 
 RUN useradd --create-home --shell /bin/bash impacttrace && \
     mkdir -p /app/artifacts/local-storage && \

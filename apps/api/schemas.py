@@ -42,6 +42,7 @@ class CreateRunResponse(_Strict):
 class VerifyRunRequest(_Strict):
     finding_id: str | None = None
     fix_digest: str = Field(min_length=1)
+    fix_target: Literal["consumer", "provider"] = "consumer"
     checkout_a_variant: Literal["checkout_a_fixed", "checkout_b", "checkout_a", "fixed"] = "checkout_a_fixed"
 
 
@@ -104,7 +105,7 @@ class RegisterRepositoryRequest(_Strict):
     domain: str = Field(default="connected", max_length=64)
     mode: Literal["reporting", "enforcement"] = "reporting"
     trusted_workflow_path: str = ".github/workflows/impacttrace-verify.yml"
-    trusted_workflow_sha: str | None = None
+    trusted_workflow_sha: str | None = Field(default=None, pattern=r"^[0-9a-f]{40}$")
 
 
 class RepoPreflightRequest(_Strict):

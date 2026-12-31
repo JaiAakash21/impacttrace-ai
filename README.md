@@ -26,9 +26,11 @@ Traditional API compatibility checks catch structural breaks—removed endpoints
 - A retry creates two orders or omits a charge.
 - A rounding or state-transition rule drifts for a subset of consumers.
 
-**ImpactTrace AI answers one engineering question in ~10 seconds:**
+**ImpactTrace AI helps reviewers answer one engineering question:**
 
 > *"Can this pull request merge without breaking an existing business workflow?"*
+
+The interface targets understanding a completed finding within ten seconds. Investigation duration depends on builds, replay and model latency. The supplied Antigravity report records one live Gemini investigation at approximately 3 minutes 16 seconds. That measurement is a reported single run, not a latency guarantee.
 
 It combines **AI-guided discovery** with **real isolated execution** of pinned baseline and candidate builds, **independent ledger observation**, and a **pure deterministic policy engine (R1–R8)**. **An LLM never holds merge authority.**
 
@@ -230,8 +232,8 @@ Full detail is maintained in [V4_1_STATUS.md](V4_1_STATUS.md).
 | 6-screen React Console + auth SSE + multi-viewport QA | **Implemented & Executed** | `npm run build` + `docs/screenshots/v41/qa-report.json` (24/24) |
 | Lease heartbeat renewal, fencing, concurrency, cancellation | **Implemented & Executed (SQLite)** | `test_v41_resilience.py` (3/3) |
 | Two-job `.github/workflows/impacttrace-verify.yml` on live repo | **Externally Blocked** | Requires GitHub App creds, tunnel, SHA-pinned actions & sandbox repo |
-| Live Gemini API inference (`GEMINI_API_KEY`) | **Externally Blocked** | Opt-in smoke test skipped cleanly without credentials |
-| Docker Compose + PostgreSQL runtime startup | **Externally Blocked** | Statically validated; Docker Desktop daemon stopped locally |
+| Live Gemini API inference (`GEMINI_API_KEY`) | **User-reported live validation** | Supplied Antigravity report states five roles passed. This checkout has no matching saved live receipt or configured model key, so independent reproduction remains pending. |
+| Docker Compose + PostgreSQL runtime startup | **Implemented & Executed Locally** | Four services running; migrations upgraded, downgraded and re-upgraded on PostgreSQL; queued regression blocked and linked repair passed. See [validation](docs/current-validation.md). |
 | 8 held-out blind benchmark cases & WooCommerce historical run | **Pending External Author / Runtime** | Unpopulated honestly; see [woocommerce_feasibility.md](benchmarks/evaluator/woocommerce_feasibility.md) |
 
 ---
