@@ -46,3 +46,11 @@ def test_prepare_network_failures_stop_after_bounded_retries(monkeypatch):
     with pytest.raises(RuntimeError, match="bounded retries"):
         actions_handoff.prepare_context({}, "test-token")
     assert post.call_count == 90
+
+
+def test_prepare_retries_a_socket_read_timeout(monkeypatch):
+    post = Mock(side_effect=[TimeoutError("read timed out"), {"run_id": "canonical-run"}])
+    monkeypatch.setattr(actions_handoff, "post", post)
+    monkeypatch.setattr(actions_handoff.time, "sleep", Mock())
+    assert actions_handoff.prepare_context({}, "test-token") == {"run_id": "canonical-run"}
+    assert post.call_count == 2

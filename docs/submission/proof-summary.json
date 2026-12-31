@@ -1,0 +1,20 @@
+{
+  "regression": {
+    "run_id": "run_a9319284a12d46f68885e275cf958efd",
+    "decision": "block",
+    "report_digest": "sha256:242de44467672b8978b1cbc56ed22d3f7382b1ade54e5eb382091f4412b4670f",
+    "check_url": "https://github.com/JaiAakash21/impacttrace-ai/runs/163798603527"
+  },
+  "repair": {
+    "run_id": "run_281bf8209ded41319822c3dc4bd01a74",
+    "decision": "pass",
+    "cleared": true,
+    "report_digest": "sha256:36e8e71346a122811064fc50f5ef0809469f87b627ef67a4234263748273c689",
+    "check_url": "https://github.com/JaiAakash21/impacttrace-ai/runs/163805915947"
+  },
+  "parent_digest_recomputed_matches": true,
+  "baseline_sha": "7e358a457300c6ad6860f284aedb5b3636149e8f",
+  "candidate_sha": "0dc6d32162de781e1e9231447df7c999d6dddc27",
+  "fixed_consumer_sha": "a59a75ce498bab9059b8f3e37b27080342d5ba6c",
+  "model_validation": "No Gemini key configured in this environment"
+}

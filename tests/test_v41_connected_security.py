@@ -536,6 +536,9 @@ def test_connected_consumer_repair_preserves_provider_and_parent_evidence(tmp_pa
         token, _ = create_session_token(session, user_id=owner.id, workspace_id=ctx["ws_id"])
         session.commit()
     fix_sha = "d" * 40
+    older = client.post(f"/v1/runs/{ctx['run_id']}/verify", headers={"Authorization": f"Bearer {token}"},
+                        json={"fix_digest": "e" * 40})
+    assert older.status_code == 202
     created = client.post(f"/v1/runs/{ctx['run_id']}/verify", headers={"Authorization": f"Bearer {token}"},
                           json={"fix_digest": fix_sha})
     assert created.status_code == 202, created.text
@@ -553,7 +556,7 @@ def test_connected_consumer_repair_preserves_provider_and_parent_evidence(tmp_pa
                            json=_submission({**ctx, "run_id": repair_id}, missing_control, actions_run_id="777002"))
     assert rejected.status_code == 409 and rejected.json()["code"] == "REPAIR_SUITE_DRIFT"
     ingested = client.post("/v1/runner/artifacts", headers={"Authorization": f"Bearer {_mint_oidc(private_key, run_id='777002')}"},
-                           json=_submission({**ctx, "run_id": repair_id}, fixed, actions_run_id="777002"))
+                           json=_submission({**ctx, "run_id": repair_id}, fixed, actions_run_id="777002", pull_request_number=None))
     assert ingested.status_code == 202, ingested.text
     assert ingested.json()["decision"] == "pass"
     with app.state.session_factory() as session:
@@ -562,8 +565,14 @@ def test_connected_consumer_repair_preserves_provider_and_parent_evidence(tmp_pa
         assert repair.report_json["verification_link"]["consumer_revisions_after"] == {"checkout-svc": fix_sha}
         link = session.query(VerificationRun).filter_by(verification_run_id=repair_id).one()
         assert link.cleared is True
+        publication = session.query(PublicationOutbox).filter_by(run_id=repair_id).one()
+        assert publication.payload_json["name"] == "ImpactTrace AI — Repair Verification"
         parent = session.get(InvestigationRun, ctx["run_id"])
         assert parent.report_digest == parent_digest and parent.decision == "block"
+    parent_detail = client.get(f"/v1/runs/{ctx['run_id']}", headers={"Authorization": f"Bearer {token}"}).json()
+    assert parent_detail["verification_links"][0]["verification_run_id"] == repair_id
+    assert parent_detail["verification_links"][0]["cleared"] is True
+    assert parent_detail["verification_links"][1]["verification_run_id"] == older.json()["id"]
 
 
 def test_runner_ingestion_rejects_mismatches_stale_cancelled_empty_and_inactive(tmp_path: Path) -> None:

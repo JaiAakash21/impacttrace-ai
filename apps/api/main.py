@@ -51,6 +51,7 @@ from apps.api.services.ingestion import (
     ingest_runner_observation_bundle,
 )
 from apps.api.services.runner_context import RunnerContextRequest, resolve_runner_context
+from apps.api.static_console import mount_console
 from apps.worker.orchestrator import drain_all_jobs
 from apps.worker.publisher import publish_pending_outbox
 from apps.worker.queue import append_run_event, enqueue_stage_job
@@ -913,8 +914,11 @@ def create_app(
             vlinks = s.scalars(
                 select(VerificationRun).where(
                     or_(VerificationRun.parent_run_id == run.id, VerificationRun.verification_run_id == run.id)
-                )
+                ).order_by(VerificationRun.created_at.desc(), VerificationRun.id.desc())
             ).all()
+            verification_phases = dict(s.execute(select(InvestigationRun.id, InvestigationRun.phase).where(
+                InvestigationRun.id.in_([v.verification_run_id for v in vlinks]),
+            )).all()) if vlinks else {}
             data = _serialize_run_summary(run)
             data["findings"] = [
                 {
@@ -971,6 +975,7 @@ def create_app(
                     "verification_run_id": v.verification_run_id,
                     "fix_digest": v.fix_digest,
                     "cleared": v.cleared,
+                    "phase": verification_phases.get(v.verification_run_id),
                     "result": v.result_json,
                 }
                 for v in vlinks
@@ -2582,6 +2587,8 @@ def create_app(
                 s.rollback()
                 return _err_response(exc.status_code, exc.code, exc.message)
 
+    if cfg.console_dist:
+        mount_console(app, cfg.console_dist)
     return app
 
 

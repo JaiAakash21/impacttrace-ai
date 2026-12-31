@@ -1,3 +1,5 @@
+> See [current submission architecture](docs/submission/architecture.md) for the three-stage connected runner, linked repairs and deployment topology. This document includes earlier design diagrams.
+
 # ImpactTrace AI — Architecture
 
 ## 1. End-to-End System Flow

@@ -9,6 +9,7 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class ApiSettings:
+    console_dist: Path | None = field(default_factory=lambda: Path(os.environ["CONSOLE_DIST"]) if os.environ.get("CONSOLE_DIST") else None)
     database_url: str = field(default_factory=lambda: os.environ.get("DATABASE_URL", "sqlite:///./artifacts/impacttrace.db"))
     execution_mode: str = field(default_factory=lambda: os.environ.get("EXECUTION_MODE", "controlled_local"))
     cors_origins: tuple[str, ...] = field(

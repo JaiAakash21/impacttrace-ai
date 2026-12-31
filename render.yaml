@@ -1,0 +1,53 @@
+# Review the Render plan and its costs before approving deployment.
+# A single public origin serves the console and API. API/worker share one disk.
+services:
+  - type: web
+    name: impacttrace-ai
+    runtime: docker
+    region: singapore
+    plan: starter
+    numInstances: 1
+    autoDeploy: false
+    dockerfilePath: ./ops/docker/Dockerfile.submission
+    dockerContext: .
+    healthCheckPath: /ready
+    disk:
+      name: impacttrace-evidence
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: impacttrace-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GITHUB_APP_ID
+        sync: false
+      - key: GITHUB_APP_SLUG
+        value: impacttrace-ai-jaiaakash21
+      - key: GITHUB_PRIVATE_KEY
+        sync: false
+      - key: GITHUB_WEBHOOK_SECRET
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MODEL_NAME
+        value: gemini-2.5-flash-lite
+      - key: ARTIFACT_STORAGE_BACKEND
+        value: local
+      - key: LOCAL_ARTIFACT_DIR
+        value: /var/data/evidence
+databases:
+  - name: impacttrace-db
+    region: singapore
+    plan: basic_256mb
+    postgresMajorVersion: '16'
+    databaseName: impacttrace
+    user: impacttrace
+    diskSizeGB: 1
+    ipAllowList: []

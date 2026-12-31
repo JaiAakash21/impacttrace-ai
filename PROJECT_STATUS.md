@@ -1,3 +1,5 @@
+> Historical implementation record. Current results and release gates are in [docs/current-validation.md](docs/current-validation.md) and [docs/submission/README.md](docs/submission/README.md).
+
 # ImpactTrace AI — Project Status
 
 - **Last updated:** 2026-12-30

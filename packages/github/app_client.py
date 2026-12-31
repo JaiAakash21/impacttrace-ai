@@ -48,6 +48,12 @@ def build_check_run_payload(
         f"{report.coverage.mandatory_rules_evaluated} rule checks evaluated, {report.coverage.mandatory_rules_missing} missing.",
         "",
     ]
+    if report.verification_link:
+        lines.extend([
+            f"**Repair scope:** `{report.verification_link.fix_digest}`; parent `{report.verification_link.parent_run_id}`.",
+            "This result covers the reviewed repair context. Promote the consumer fix before relying on it for a provider release.",
+            "",
+        ])
     if report.findings:
         lines.append("### Findings")
         for f in report.findings[:10]:
@@ -64,7 +70,7 @@ def build_check_run_payload(
         lines.append(f"[Inspect proposed repair & verification]({repair_url})")
 
     return {
-        "name": CHECK_RUN_NAME,
+        "name": "ImpactTrace AI — Repair Verification" if report.verification_link else CHECK_RUN_NAME,
         "head_sha": head_sha,
         "external_id": external_id or report.run_id,
         "status": status,

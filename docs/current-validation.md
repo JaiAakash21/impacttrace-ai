@@ -20,18 +20,18 @@ The working checkout is the existing Antigravity repository. Changes are publish
 
 ## Validation evidence
 
-GitHub CI on the preceding revision passed the console build, controlled commerce proof and PostgreSQL runtime proof. Its backend concurrency failure led to the lease fix above. Fresh CI is required for the final revision.
+GitHub CI on the preceding revision passed the console build, controlled commerce proof and PostgreSQL runtime proof. Its backend concurrency failure led to the lease fix above. Submission revision c096664 passed all backend, frontend, PostgreSQL runtime and controlled commerce CI jobs. It recorded 50 tests passed and one opt-in Gemini test skipped. Later publication/UI corrections have focused regression coverage and require the final CI check.
 
-The earlier Linux backend suite passed 39 tests with one opt-in model test skipped. New handoff, workflow and lease cases have been added since that result. See the latest CI results for the current total.
+Current CI evidence is linked in docs/submission/README.md. The public benchmark remains fixture policy scoring, separate from independent AI discovery performance.
 
 The isolated local frontend is `http://127.0.0.1:15174` and API is `http://127.0.0.1:18000`. Four Compose services run with connected mode, demo disabled and development login disabled. The temporary HTTPS endpoint is configured in both the GitHub App webhook and the Actions repository variable. It must be updated when the tunnel changes.
 
 ## Remaining release gates
 
-1. Review and approve the exact reusable workflow and consumer pins in `docs/github-live-review.md`, then make the bootstrap manifest available on the approved base branch. The bootstrap PR cannot supply its own approved baseline.
-2. Run an authorized provider regression PR through Actions evidence ingestion and GitHub Check publication, then separately verify a reviewed consumer repair.
+1. The owner approved and merged bootstrap PR #1. Trusted workflow ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7 and consumer pin 72ec020d4a7c271978c682ae5948f902ef8f63a1 were registered. PR #3 subsequently merged and the owner approved and registered runner 8b9afb677818b21a663f04cb4352873e5a52bbdc.
+2. Live PR #2 produced a Blocked semantic Check with four confirmed findings. Linked consumer verification run_281bf8209ded41319822c3dc4bd01a74 passed all five mandatory scenarios and 15 rule checks. Its separate Repair Verification Check preserves the original blocked semantic Check. Parent digest recomputation matched the stored failing report. See docs/submission/README.md for links.
 3. Configure `GEMINI_API_KEY` locally to reproduce live model-assisted discovery. No Gemini credential was available in this checkout. The user's separate live report remains user-reported.
-4. Establish durable public hosting and persistent artifact storage before treating the temporary local tunnel as a deployment.
+4. The submission image built and passed isolated PostgreSQL startup, SPA/API route and UID1000 checks. Render is connected, but its Blueprint plan failed with need_payment_info. Billing setup and a reviewed deployment approval are still required.
 5. Run independent blind benchmarks and historical reproductions. Public policy fixtures measure evaluator behavior, not independent discovery performance.
 6. Validate stronger isolation before enabling a required merge gate. The reference observer shares the runner OS with executed code, so protection against a deliberately malicious candidate has not been established. Keep reporting mode.
 
@@ -46,3 +46,5 @@ python ops/verify_runtime.py --url http://127.0.0.1:18000 --output artifacts/pos
 ```
 
 Do not enable local demo privileges on the publicly exposed connected instance to run this proof.
+
+A silent local proof video and exported connected reports are available in artifacts/submission/. The new Finding and Fix check screens were exercised at 1440 and 390 pixels with no horizontal overflow or page errors. A completed verification is selected in newest-first order.

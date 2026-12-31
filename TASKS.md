@@ -1,3 +1,5 @@
+> Historical implementation record. Current results and release gates are in [docs/current-validation.md](docs/current-validation.md) and [docs/submission/README.md](docs/submission/README.md).
+
 # ImpactTrace AI — Master Implementation Checklist (V4.0)
 
 - [x] **Phase 0 — Foundation & Finding review** (verified starter, defects fixed, 1440/390 screenshots, approved)
