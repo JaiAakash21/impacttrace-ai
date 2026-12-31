@@ -23,7 +23,7 @@ PROVIDER_FEES_MINOR: dict[str, int] = {
 
 def resolve_default_method(version: str) -> str:
     if version == "v1":
-        return "standard"
+        return "express"
     if version == "v2":
         return "express"
     raise ValueError(f"Unsupported PROVIDER_VERSION: {version!r}")
