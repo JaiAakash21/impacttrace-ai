@@ -1,0 +1,18 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "run_id": "run_f54df6cd1e91493f95287de520da68ac",
+  "phase": "complete",
+  "decision": "block",
+  "roles": {
+    "change_analyst": "completed",
+    "impact_mapper": "completed",
+    "probe_designer": "completed",
+    "skeptic": "completed",
+    "repair_agent": "completed"
+  },
+  "input_tokens": 3671,
+  "output_tokens": 945,
+  "extra_pairs": 0,
+  "attempts": 20,
+  "elapsed_seconds": 85.5
+}

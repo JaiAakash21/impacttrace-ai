@@ -3,6 +3,7 @@
 from db.models.entities import (
     AgentExecution,
     AgentHandoff,
+    ArtifactBody,
     AuditLog,
     BusinessRule,
     Consumer,
@@ -45,6 +46,7 @@ from db.models.entities import (
 __all__ = [
     "AgentExecution",
     "AgentHandoff",
+    "ArtifactBody",
     "AuditLog",
     "BusinessRule",
     "Consumer",

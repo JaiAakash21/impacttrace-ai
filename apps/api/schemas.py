@@ -83,6 +83,17 @@ class ApprovePolicyRequest(_Strict):
     approved_by: str | None = None
 
 
+class RegisterFixtureRequest(_Strict):
+    project_id: str = Field(min_length=1)
+    slug: str = Field(min_length=1, max_length=128)
+    version: str = Field(min_length=1, max_length=64)
+    frozen_clock: datetime
+    random_seed: int = Field(strict=True)
+    currency: str = Field(min_length=3, max_length=3)
+    data: dict[str, Any]
+    expected_digest: str | None = None
+
+
 class DevLoginRequest(_Strict):
     email: str = Field(min_length=3, max_length=255)
     name: str = Field(default="Local Engineer", min_length=1, max_length=255)

@@ -300,6 +300,19 @@ export interface PreflightResult {
   config_digest: string | null
 }
 
+export interface FixtureSummary {
+  id: string
+  project_id: string
+  slug: string
+  version: string
+  frozen_clock: string
+  random_seed: number
+  currency: string
+  data: Record<string, unknown>
+  content_digest: string
+  created_at: string
+}
+
 export interface PolicyDiffResponse {
   policy_id: string
   from_rev: string
@@ -392,6 +405,36 @@ export const api = {
     return request<{ items: RunSummary[]; total_count?: number; next_cursor: string | null }>(`/v1/runs${suffix}`, undefined, token)
   },
   getRun: (runId: string, token?: string | null) => request<RunDetail>(`/v1/runs/${encodeURIComponent(runId)}`, undefined, token),
+  verifyArtifact: async (runId: string, artifactId: string, token?: string | null) => {
+    const headers: Record<string, string> = {}
+    if (token) headers.Authorization = `Bearer ${token}`
+    const resp = await fetch(
+      `${API_BASE_URL}/v1/runs/${encodeURIComponent(runId)}/artifacts/${encodeURIComponent(artifactId)}`,
+      { headers },
+    )
+    if (!resp.ok) {
+      throw new ApiError(resp.status, `HTTP_${resp.status}`, `Artifact verification failed (${resp.status}).`)
+    }
+    const buf = await resp.arrayBuffer()
+    const hashBuf = await crypto.subtle.digest('SHA-256', buf)
+    const computedHex = Array.from(new Uint8Array(hashBuf))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('')
+    const headerSha = resp.headers.get('X-Artifact-SHA256') || ''
+    const backend = resp.headers.get('X-Artifact-Backend') || 'unknown'
+    const redacted = resp.headers.get('X-Artifact-Redacted') === 'true'
+    const normalized = headerSha.startsWith('sha256:') ? headerSha : `sha256:${headerSha}`
+    const computed = `sha256:${computedHex}`
+    return {
+      status: resp.status,
+      sha256Header: normalized,
+      computedSha256: computed,
+      backend,
+      redacted,
+      sizeBytes: buf.byteLength,
+      match: normalized === computed,
+    }
+  },
   getFinding: (findingId: string, token?: string | null) => request<ApiFinding>(`/v1/findings/${encodeURIComponent(findingId)}`, undefined, token),
   startDemo: (
     body: { variant?: 'checkout_a' | 'checkout_a_fixed'; domain?: 'commerce' | 'inventory'; execute_synchronously?: boolean },
@@ -428,6 +471,30 @@ export const api = {
     }, token),
   revokeWaiver: (waiverId: string, token?: string | null) =>
     request<{ waiver_id: string; revoked_at: string }>(`/v1/waivers/${encodeURIComponent(waiverId)}/revoke`, { method: 'POST' }, token),
+  listFixtures: (projectId?: string, token?: string | null) =>
+    request<{ items: FixtureSummary[] }>(
+      `/v1/fixtures${projectId ? `?project_id=${encodeURIComponent(projectId)}` : ''}`,
+      undefined,
+      token,
+    ),
+  registerFixture: (
+    body: {
+      project_id: string
+      slug: string
+      version: string
+      frozen_clock: string
+      random_seed: number
+      currency: string
+      data: Record<string, unknown>
+      expected_digest?: string
+    },
+    token?: string | null,
+  ) =>
+    request<{ id: string; project_id: string; slug: string; version: string; content_digest: string; status: string }>(
+      '/v1/fixtures',
+      { method: 'POST', body: JSON.stringify(body) },
+      token,
+    ),
   listPolicies: (token?: string | null) => request<PoliciesPayload>('/v1/policies', undefined, token),
   createPolicyDraft: (body: {
     project_id: string

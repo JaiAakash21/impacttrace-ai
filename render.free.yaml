@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: impacttrace-ai-free
+    runtime: docker
+    region: singapore
+    plan: free
+    numInstances: 1
+    autoDeploy: false
+    dockerfilePath: ./ops/docker/Dockerfile.submission
+    dockerContext: .
+    healthCheckPath: /ready
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: impacttrace-submission-free
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GITHUB_APP_ID
+        sync: false
+      - key: GITHUB_APP_SLUG
+        value: impacttrace-ai-jaiaakash21
+      - key: GITHUB_PRIVATE_KEY
+        sync: false
+      - key: GITHUB_WEBHOOK_SECRET
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MODEL_NAME
+        value: gemini-3.5-flash-lite
+      - key: ARTIFACT_STORAGE_BACKEND
+        value: postgres
+      - key: LOCAL_ARTIFACT_DIR
+        value: /var/data/evidence

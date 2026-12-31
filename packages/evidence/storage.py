@@ -10,6 +10,10 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from sqlalchemy import Engine, delete, select
+from sqlalchemy.dialects.postgresql import insert
+
+from db.models.entities import ArtifactBody
 from packages.contracts.digest import sha256_bytes
 from packages.evidence.redaction import redact_payload
 
@@ -133,6 +137,41 @@ class LocalArtifactStore(ArtifactStore):
         return False
 
 
+class PostgresArtifactStore(ArtifactStore):
+    """Keep evidence across restarts using the coordinator database."""
+
+    def __init__(self, engine: Engine, max_bytes: int) -> None:
+        self.engine = engine
+        self.max_bytes = max_bytes
+
+    def put_bytes(self, key: str, data: bytes, *, media_type: str = "application/octet-stream",
+                  redacted: bool = True, retention_days: int = 30) -> StoredArtifact:
+        key = _validate_key(key)
+        if len(data) > self.max_bytes:
+            raise ArtifactStoreError(f"Artifact exceeds {self.max_bytes} bytes.")
+        stmt = insert(ArtifactBody).values(key=key, body=data)
+        with self.engine.begin() as conn:
+            conn.execute(stmt.on_conflict_do_update(index_elements=[ArtifactBody.key],
+                                                    set_={"body": stmt.excluded.body}))
+        return StoredArtifact(key, "postgres", sha256_bytes(data), len(data), media_type,
+                              redacted, datetime.now(UTC) + timedelta(days=retention_days))
+
+    def get_bytes(self, key: str, *, expected_sha256: str | None = None) -> bytes:
+        key = _validate_key(key)
+        with self.engine.connect() as conn:
+            body = conn.scalar(select(ArtifactBody.body).where(ArtifactBody.key == key))
+        if body is None:
+            raise FileNotFoundError(key)
+        raw = bytes(body)
+        if expected_sha256 and sha256_bytes(raw) != expected_sha256:
+            raise ArtifactStoreError(f"Integrity check failed for {key}.")
+        return raw
+
+    def delete(self, key: str) -> bool:
+        with self.engine.begin() as conn:
+            return conn.execute(delete(ArtifactBody).where(ArtifactBody.key == _validate_key(key))).rowcount > 0
+
+
 class S3ArtifactStore(ArtifactStore):
     """Private S3-compatible artifact store (DigitalOcean Spaces, AWS S3, MinIO, R2)."""
 
@@ -208,6 +247,7 @@ class S3ArtifactStore(ArtifactStore):
 def build_artifact_store(
     *,
     backend: str,
+    engine: Engine | None = None,
     local_dir: Path,
     max_bytes: int = 25 * 1024 * 1024,
     bucket: str = "",
@@ -216,6 +256,10 @@ def build_artifact_store(
     access_key_id: str = "",
     secret_access_key: str = "",
 ) -> ArtifactStore:
+    if backend == "postgres":
+        if engine is None or engine.dialect.name != "postgresql":
+            raise ArtifactStoreError("PostgreSQL artifact storage requires a PostgreSQL engine.")
+        return PostgresArtifactStore(engine, max_bytes)
     if backend == "local":
         return LocalArtifactStore(local_dir, max_bytes=max_bytes)
     if backend == "s3":

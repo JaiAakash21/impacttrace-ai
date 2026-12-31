@@ -10,6 +10,10 @@ export function RulesPage() {
   const authToken = useUiStore((s) => s.authToken)
   const [selectedProjectSlug, setSelectedProjectSlug] = useState('')
   const [showDraft, setShowDraft] = useState(false)
+  const [showImportPolicy, setShowImportPolicy] = useState(false)
+  const [importPolicyJson, setImportPolicyJson] = useState('')
+  const [showRegisterFixture, setShowRegisterFixture] = useState(false)
+  const [importFixtureJson, setImportFixtureJson] = useState('')
   const [editingRevId, setEditingRevId] = useState<string | null>(null)
   const [editTitle, setEditTitle] = useState('')
   const [editDesc, setEditDesc] = useState('')
@@ -24,9 +28,13 @@ export function RulesPage() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
 
+  const healthQ = useQuery({ queryKey: ['health'], queryFn: api.health, retry: 1 })
+  const connectedAuthRequired = Boolean(healthQ.data?.connected_mode && !authToken)
   const projectsQ = useQuery({
     queryKey: ['projects', authToken],
     queryFn: () => api.listProjects(authToken),
+    enabled: !connectedAuthRequired,
+    retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 1,
   })
   const meQ = useQuery({
     queryKey: ['auth-me', authToken],
@@ -37,10 +45,18 @@ export function RulesPage() {
   const polQ = useQuery({
     queryKey: ['policies', authToken],
     queryFn: () => api.listPolicies(authToken),
+    enabled: !connectedAuthRequired,
+    retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 1,
   })
 
   const projects = projectsQ.data?.items ?? []
   const activeProject = projects.find((p) => p.slug === selectedProjectSlug) ?? projects[0]
+  const fixQ = useQuery({
+    queryKey: ['fixtures', activeProject?.slug, authToken],
+    queryFn: () => api.listFixtures(activeProject?.slug, authToken),
+    enabled: !connectedAuthRequired && Boolean(activeProject?.slug),
+    retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 1,
+  })
   const visiblePolicies = (polQ.data?.items ?? []).filter(
     (pol) => !activeProject || pol.project_id === activeProject.id,
   )
@@ -122,6 +138,60 @@ export function RulesPage() {
     onError: (err) => setError(err instanceof ApiError ? err.message : 'Could not compare revisions.'),
   })
 
+  const importPolicyMut = useMutation({
+    mutationFn: () => {
+      if (!activeProject) throw new Error('Select a project first.')
+      const parsed = JSON.parse(importPolicyJson) as Record<string, unknown>
+      const rules = Array.isArray(parsed.rules) ? parsed.rules as Array<Record<string, unknown>> : null
+      if (!rules || rules.length === 0) throw new Error('Policy JSON must include a non-empty rules array.')
+      return api.createPolicyDraft({
+        project_id: activeProject.slug,
+        slug: typeof parsed.slug === 'string' ? parsed.slug : (typeof parsed.id === 'string' ? parsed.id : `${activeProject.slug}-rules`),
+        name: typeof parsed.name === 'string' ? parsed.name : `${activeProject.name} Policy`,
+        version: typeof parsed.version === 'string' ? parsed.version : '1.0.0',
+        description: typeof parsed.description === 'string' ? parsed.description : '',
+        rules,
+      }, authToken)
+    },
+    onSuccess: (res) => {
+      qc.invalidateQueries({ queryKey: ['policies'] })
+      setNotice(`Imported draft policy v${res.version} (digest: ${res.content_digest}). Review and approve below.`)
+      setShowImportPolicy(false)
+      setImportPolicyJson('')
+      setError('')
+    },
+    onError: (err) => setError(err instanceof Error ? err.message : 'Failed to import policy JSON.'),
+  })
+
+  const registerFixtureMut = useMutation({
+    mutationFn: () => {
+      if (!activeProject) throw new Error('Select a project first.')
+      const parsed = JSON.parse(importFixtureJson) as Record<string, unknown>
+      const slug = typeof parsed.slug === 'string' ? parsed.slug : (typeof parsed.id === 'string' ? parsed.id : '')
+      if (!slug || typeof parsed.version !== 'string' || typeof parsed.frozen_clock !== 'string' || typeof parsed.random_seed !== 'number' || typeof parsed.currency !== 'string' || !parsed.data || typeof parsed.data !== 'object') {
+        throw new Error('Fixture JSON requires slug (or id), version, frozen_clock, random_seed, currency, and data.')
+      }
+      return api.registerFixture({
+        project_id: activeProject.slug,
+        slug,
+        version: parsed.version,
+        frozen_clock: parsed.frozen_clock,
+        random_seed: parsed.random_seed,
+        currency: parsed.currency,
+        data: parsed.data as Record<string, unknown>,
+        expected_digest: typeof parsed.expected_digest === 'string' ? parsed.expected_digest : undefined,
+      }, authToken)
+    },
+    onSuccess: (res) => {
+      qc.invalidateQueries({ queryKey: ['fixtures'] })
+      setNotice(`Fixture ${res.slug} v${res.version} ${res.status} (digest: ${res.content_digest}).`)
+      setShowRegisterFixture(false)
+      setImportFixtureJson('')
+      setError('')
+    },
+    onError: (err) => setError(err instanceof Error ? err.message : 'Failed to register fixture JSON.'),
+  })
+
   const revokeMut = useMutation({
     mutationFn: (waiverId: string) => api.revokeWaiver(waiverId, authToken),
     onSuccess: () => {
@@ -162,7 +232,10 @@ export function RulesPage() {
               </select>
             </label>
           )}
-          <button type="button" className="action primary" disabled={!activeProject} onClick={() => setShowDraft((v) => !v)}>
+          <button type="button" className="action" disabled={!activeProject} onClick={() => { setShowImportPolicy((v) => !v); setShowDraft(false) }}>
+            Import policy JSON
+          </button>
+          <button type="button" className="action primary" disabled={!activeProject} onClick={() => { setShowDraft((v) => !v); setShowImportPolicy(false) }}>
             <Plus size={16} /> Create draft rule
           </button>
         </div>
@@ -170,6 +243,29 @@ export function RulesPage() {
 
       {notice && <div role="status" className="it-banner it-banner-pass mb-4">{notice}</div>}
       {error && <div role="alert" className="it-banner it-banner-fail mb-4">{error}</div>}
+
+      {showImportPolicy && activeProject && (
+        <section className="it-card mb-6" aria-label="Import policy JSON">
+          <h2 className="mb-2">Import draft policy JSON for {activeProject.name}</h2>
+          <p className="it-sub mb-3">Creates an unapproved draft revision preserving exact rule configs and SHA-256 digest. Approve it explicitly afterward.</p>
+          <label className="it-field">
+            <span>Policy JSON payload</span>
+            <textarea
+              rows={10}
+              className="font-mono text-xs"
+              value={importPolicyJson}
+              onChange={(e) => setImportPolicyJson(e.target.value)}
+              placeholder='{"slug":"policy-commerce-v1","name":"Commerce Rules v1","version":"1.0.0","rules":[...]}'
+            />
+          </label>
+          <div className="mt-3 flex gap-2">
+            <button type="button" className="action primary" disabled={importPolicyMut.isPending || !importPolicyJson.trim()} onClick={() => importPolicyMut.mutate()}>
+              {importPolicyMut.isPending ? 'Importing…' : 'Save draft policy'}
+            </button>
+            <button type="button" className="action" onClick={() => setShowImportPolicy(false)}>Cancel</button>
+          </div>
+        </section>
+      )}
 
       {showDraft && activeProject && (
         <form onSubmit={submitDraft} className="it-card mb-6">
@@ -233,8 +329,18 @@ export function RulesPage() {
         </section>
       )}
 
-      {polQ.isLoading && <div className="it-card it-sub">Loading rules…</div>}
-      {polQ.isError && <div className="it-banner it-banner-fail">Could not load policies from the API.</div>}
+      {connectedAuthRequired || (polQ.error instanceof ApiError && polQ.error.status === 401) ? (
+        <div className="it-card flex flex-wrap items-center justify-between gap-3">
+          <span className="it-sub">Sign in with GitHub to inspect and approve business rules and reference fixtures.</span>
+          {healthQ.data?.github_oauth_configured && (
+            <a href={api.githubOAuthLoginUrl('/rules')} className="action primary">Sign in with GitHub</a>
+          )}
+        </div>
+      ) : polQ.isLoading ? (
+        <div className="it-card it-sub">Loading rules…</div>
+      ) : polQ.isError ? (
+        <div className="it-banner it-banner-fail">Could not load policies from the API.</div>
+      ) : null}
 
       {polQ.data && (
         <>
@@ -269,7 +375,7 @@ export function RulesPage() {
                       <ShieldCheck size={16} className="text-pass" />
                       <strong className="font-mono text-sm">v{rev.version}</strong>
                       <StatusBadge value={rev.status} />
-                      <span className="font-mono text-xs text-secondary">{rev.content_digest.slice(0, 19)}…</span>
+                      <span className="font-mono text-xs text-secondary break-all">{rev.content_digest}</span>
                     </div>
                     {rev.status === 'draft' ? (
                       <div className="flex flex-wrap items-center gap-2">
@@ -333,6 +439,49 @@ export function RulesPage() {
               ))}
             </section>
           ))}
+
+          <section className="it-card mt-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2>Frozen reference fixtures</h2>
+              <button type="button" className="action" disabled={!activeProject} onClick={() => setShowRegisterFixture((v) => !v)}>
+                <Plus size={15} /> Register fixture JSON
+              </button>
+            </div>
+            {showRegisterFixture && activeProject && (
+              <div className="mb-4 p-3 border border-line rounded-lg bg-surface space-y-2">
+                <p className="text-xs text-secondary">Paste a frozen fixture JSON payload (optionally with expected_digest to assert an exact SHA-256 match).</p>
+                <textarea
+                  rows={8}
+                  aria-label="Fixture JSON payload"
+                  className="font-mono text-xs w-full border border-line rounded p-2"
+                  value={importFixtureJson}
+                  onChange={(e) => setImportFixtureJson(e.target.value)}
+                  placeholder='{"slug":"fixture-cart-v1","version":"1.0.0","frozen_clock":"2026-12-30T00:00:00Z","random_seed":42,"currency":"INR","data":{}}'
+                />
+                <div className="flex gap-2">
+                  <button type="button" className="action primary" disabled={registerFixtureMut.isPending || !importFixtureJson.trim()} onClick={() => registerFixtureMut.mutate()}>
+                    {registerFixtureMut.isPending ? 'Registering…' : 'Register frozen fixture'}
+                  </button>
+                  <button type="button" className="action" onClick={() => setShowRegisterFixture(false)}>Cancel</button>
+                </div>
+              </div>
+            )}
+            {!fixQ.data || fixQ.data.items.length === 0 ? (
+              <p className="it-sub">No frozen reference fixture registered for the selected project yet.</p>
+            ) : (
+              <ul className="it-rule-list">
+                {fixQ.data.items.map((fx) => (
+                  <li key={fx.id}>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <strong>{fx.slug} · v{fx.version}</strong>
+                      <span className="font-mono text-xs text-secondary">{fx.currency} · seed {fx.random_seed}</span>
+                    </div>
+                    <p className="font-mono text-xs text-secondary mt-1 break-all">{fx.content_digest}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
           <section className="it-grid-2 mt-6">
             <div className="it-card">
