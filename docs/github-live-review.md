@@ -1,17 +1,17 @@
 # GitHub integration review
 
-The private GitHub App is installed only on JaiAakash21/impacttrace-ai. App authentication, OAuth and repository discovery have been exercised. Credentials are stored locally and excluded from Git and images.
+The owner approved the tested bootstrap and it was merged as PR #1 at 7e358a457300c6ad6860f284aedb5b3636149e8f. The installed private App remains restricted to JaiAakash21/impacttrace-ai with read Actions/Contents/Pull requests and write Checks. Reporting mode stays enabled.
 
-The workflow caller pins the reusable implementation to commit ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7. The manifest pins both commerce consumers to the existing baseline commit 72ec020d4a7c271978c682ae5948f902ef8f63a1. These pins require owner review before they are entered in the connected repository configuration.
+The registered reusable workflow is .github/workflows/impacttrace-replay.yml at ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7. The approved baseline manifest pins consumers to 72ec020d4a7c271978c682ae5948f902ef8f63a1. The planned R1–R3 policy and frozen fixture were registered under the authenticated owner.
 
-The first bootstrap pull request adds the manifest to the repository. Its base branch currently lacks that manifest, so its own semantic check is expected to hold until the bootstrap is reviewed and available as an approved baseline. A follow-up test PR should change the actual provider's v1 default from standard to express. The observer runs both provider source trees with the same v1 flag and fixed consumer. A later verification run should use a reviewed consumer commit forwarding the selected method.
+Live proof PR #2 changes actual provider source. Actions run 52907889965 completed and Check 163798603527 reports Blocked with four confirmed regressions. The original coordinator run is run_a9319284a12d46f68885e275cf958efd.
 
-Register the trusted path .github/workflows/impacttrace-replay.yml and the exact implementation SHA above. The API independently verifies the OIDC workflow path and SHA, repository, Actions attempt, current PR revisions, consumer pins, policy and fixture. Fork execution is excluded from privileged handoff in the caller.
+Consumer repair a59a75ce498bab9059b8f3e37b27080342d5ba6c explicitly forwards the selected method. Actions run 52910136725 verified it against unchanged providers in linked run run_281bf8209ded41319822c3dc4bd01a74. All five mandatory scenarios and 15 rule checks passed. Repair Check 163805915947 is separately named so it preserves the original blocked semantic Check. Promote the consumer fix before depending on this result for a provider release. Neither proof branch is merged.
 
-The reference adapter executes Python processes on the disposable runner. It has not established protection against deliberately malicious code sharing the observer's OS user. Keep reporting mode and do not enable a required merge check until stronger isolation is tested.
+An earlier manual attempt timed out at the temporary endpoint and is retained as an inconclusive run. A fresh attempt completed. A socket-timeout retry regression and updated runner code are included in the submission branch; any new reusable pin must be reviewed before registration.
 
-The HTTPS tunnel is temporary. Its active address is stored in the GitHub App webhook setting and IMPACTTRACE_API_URL repository variable. Update both if the tunnel changes.
+The isolated local stack uses connected mode, disabled demo/dev login, and a temporary HTTPS tunnel. A durable Render deployment is prepared in PR #3; planning failed because the account needs payment information. No Render application/database resource was created by that failed plan.
 
-Live Gemini credentials were absent from this checkout. The user's separately supplied Gemini results are recorded as reported, rather than independently reproduced here.
+Current live Gemini reproduction remains pending the key. Independent blind benchmark authoring and stronger containment against malicious candidate code remain documented limitations. See the submission package for current validation and release gates.
 
-The current backend check has 39 passing tests and one skipped model test in Linux, plus the corrected focused integration suite. Changes to source pins, ingestion or the adapter must preserve these tests. The frontend build passed.
+Submission runner review: the caller now proposes 8b9afb677818b21a663f04cb4352873e5a52bbdc, which adds handling for the socket read timeout observed during the first manual attempt. The registered pin remains ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7 until the owner approves this update. The failed/passing proof records above retain their original identity.

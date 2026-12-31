@@ -226,7 +226,9 @@ def ingest_runner_observation_bundle(
         raise IngestionError(409, "REPO_MISMATCH", f"Repository '{submission.repository}' != '{repo.full_name}'.")
     if str(submission.repository_id) != str(expected_repo_id):
         raise IngestionError(409, "REPO_ID_MISMATCH", "Submitted repository_id does not match server record.")
-    if run.pull_request_number is not None and submission.pull_request_number != run.pull_request_number:
+    # Manual verification can omit PR metadata; its canonical run owns the PR
+    # association. An explicitly supplied conflicting PR is still rejected.
+    if submission.pull_request_number is not None and submission.pull_request_number != run.pull_request_number:
         raise IngestionError(409, "PR_MISMATCH", "Submitted pull request number does not match target run.")
     if submission.base_sha != run.base_revision:
         raise IngestionError(409, "BASE_SHA_MISMATCH", "Submitted base_sha does not match run base_revision.")

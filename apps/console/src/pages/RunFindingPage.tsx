@@ -153,6 +153,7 @@ export function RunFindingPage() {
   )
   const proposal = fd?.repair_proposals?.[0]
   const verifiedLink = run.verification_links.find((v) => v.parent_run_id === run.id)
+  const verificationDone = verifiedLink?.phase && ['complete', 'cancelled', 'superseded', 'system_error'].includes(verifiedLink.phase)
 
   function submitWaiver(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -243,10 +244,11 @@ export function RunFindingPage() {
                 <h3>With fix</h3>
                 <span className="badge">
                   {verifiedLink?.cleared ? <CircleCheck size={15} /> : <Clock3 size={15} />}
-                  {verifiedLink?.cleared ? 'Verified' : verifiedLink ? 'Running' : 'Not run yet'}
+                  {verifiedLink?.cleared ? 'Verified' : verificationDone ? 'Not cleared' : verifiedLink ? 'Running' : 'Not run yet'}
                 </span>
               </div>
-              <div className="amount">{verifiedLink?.cleared ? 'Cleared' : '—'}</div>
+              <div className="amount">{verifiedLink?.cleared && f ? formatMoneyValue(f.expected_value) : '—'}</div>
+              {verifiedLink && <div className="breakdown font-mono text-xs break-all">{verifiedLink.fix_digest}</div>}
               <div className="breakdown">
                 {verifiedLink ? <Link to={`/runs/${verifiedLink.verification_run_id}/verify`} className="text-primary underline">Inspect verification run</Link> : 'Awaiting fix verification'}
               </div>

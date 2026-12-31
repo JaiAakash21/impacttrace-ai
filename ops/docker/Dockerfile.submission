@@ -1,0 +1,26 @@
+FROM node:24-alpine AS console
+WORKDIR /console
+COPY apps/console/package*.json ./
+RUN npm ci
+COPY apps/console ./
+ENV VITE_API_BASE_URL=same-origin
+RUN npm run build
+
+FROM python:3.11-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    CONSOLE_DIST=/app/console-dist LOCAL_ARTIFACT_DIR=/var/data/evidence
+WORKDIR /app
+COPY pyproject.toml alembic.ini ./
+COPY packages ./packages
+COPY examples ./examples
+COPY db ./db
+COPY apps/api ./apps/api
+COPY apps/worker ./apps/worker
+COPY benchmarks ./benchmarks
+COPY ops/start_submission.py ./ops/start_submission.py
+RUN python -m pip install . && useradd --create-home --shell /bin/bash impacttrace
+COPY --from=console /console/dist ./console-dist
+EXPOSE 10000
+# The launcher creates the evidence directory and drops to impacttrace before
+# starting migrations, API and worker. The runner never executes customer code.
+CMD ["python", "ops/start_submission.py"]

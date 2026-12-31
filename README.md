@@ -40,7 +40,7 @@ Passing outcomes are always reported as **"No violation found"**—never `"Safe"
 
 ## Core Differentiation
 
-1. **Two-job trust boundary for connected PRs** — Untrusted PR code executes inside a secretless repository-owned GitHub Actions job (`contents: read` only). A separate trusted `handoff` job mints a short-lived OIDC JWT (`id-token: write`) to submit sanitized observations to the control plane.
+1. **Three-stage trust boundary for connected PRs** — Untrusted PR code executes inside a secretless repository-owned GitHub Actions job (`contents: read` only). OIDC preparation resolves frozen run context before replay. A separate trusted `handoff` job mints a short-lived OIDC JWT (`id-token: write`) to submit sanitized observations to the control plane.
 2. **Server-recomputed verdicts** — `POST /v1/runner/artifacts` validates server-owned repository, installation, workflow, harness, `head_sha` (distinct from `merge_sha`), `actions_run_id`, `actions_run_attempt`, and single-use OIDC `jti`, ignores any submitted decision, and recomputes the verdict from the observations and frozen policy.
 3. **Explicit adapter isolation** — Connected PR runs always wait for verified Actions evidence and never fall back to controlled demos. Unknown adapters halt cleanly with an actionable `Inconclusive` hold.
 4. **Chained 5-agent hybrid orchestration** — `Change Analyst → Impact Mapper → Probe Designer → Execution Runner → Rule Evaluator → Skeptic → Repair Agent`, operating within persisted call/token/probe budgets. Mandatory replay still executes deterministically when no LLM is configured.
@@ -57,9 +57,10 @@ flowchart LR
     WH --> API["FastAPI Control Plane<br/>(/v1 + 39-table DB)"]
     API --> Q["Durable Job Queue<br/>(60s lease, heartbeat, fencing)"]
     Q --> AG["5-Agent Orchestrator<br/>(Budgeted + Schema-Validated)"]
-    PR --> J1["GitHub Actions: replay<br/>(contents: read, NO secrets/OIDC)"]
+    PR --> PREP["GitHub Actions: prepare<br/>(OIDC + frozen context)"]
+    PREP --> J1["GitHub Actions: replay<br/>(contents: read, NO secrets/OIDC)"]
     J1 -->|"2 clean pairs:<br/>base vs head + pinned consumer"| ART["Sanitized Evidence Bundle<br/>(evidence_bundle.v1.json)"]
-    ART --> J2["GitHub Actions: handoff<br/>(id-token: write ONLY here)"]
+    ART --> J2["GitHub Actions: handoff<br/>(fresh id-token: write)"]
     J2 -->|"OIDC JWT + JTI"| ING["POST /v1/runner/artifacts<br/>(Server-side Policy Eval)"]
     ING --> EV["Deterministic Engine R1–R8<br/>(No LLM, No I/O)"]
     EV --> OUT["Transactional Outbox<br/>(Durable Check Run Publisher)"]
@@ -174,10 +175,10 @@ python -m pytest -v
 cd apps/console && npm run build
 ```
 
-Latest verified local run (2026-12-30):
+Reviewed bootstrap CI (2026-12-31), before the additional submission deployment checks:
 - `ruff check packages apps examples benchmarks db tests` → **All checks passed!**
-- `python -m pytest -v` → **35 passed, 1 skipped** (`test_opt_in_live_gemini_change_analyst` skipped because `GEMINI_API_KEY` is unset)
-- `npm run build` (`tsc --noEmit && vite build`) → **Passed (`481.74 kB` JS bundle)**
+- `python -m pytest -v` → **48 passed, 1 skipped** (`test_opt_in_live_gemini_change_analyst` skipped because `GEMINI_API_KEY` is unset)
+- `npm run build` (`tsc --noEmit && vite build`) → **Passed**
 - `docker compose config --quiet` → **Passed**
 
 ### 5. Docker Compose Stack
@@ -185,7 +186,7 @@ Latest verified local run (2026-12-30):
 cp .env.example .env
 docker compose up --build
 ```
-*(Starts PostgreSQL, API, worker, and Nginx-served console. Note: runtime startup was not executed on this Windows build machine because Docker Desktop daemon was stopped.)*
+Starts PostgreSQL, API, worker and the console. This topology passed a queued regression and linked-repair runtime proof locally and in GitHub CI.
 
 ---
 
@@ -211,7 +212,7 @@ impacttrace-ai/
 │   └── inventory/           # Second domain proof (R4, R6–R8)
 ├── benchmarks/              # 24-case catalog (16 public dev executed, 8 held-out slots)
 ├── ops/                     # Dockerfiles, Nginx config, Caddyfile, backup script
-├── .github/workflows/       # CI, controlled commerce proof, two-job isolated PR verify workflow
+├── .github/workflows/       # CI, controlled commerce proof, pinned three-stage PR replay workflow
 ├── docs/                    # Architecture, ADRs, API handoff spec, setup, demo kit, screenshots
 └── tests/                   # Unit, integration, contract, security, agent, resilience suites
 ```
@@ -220,7 +221,7 @@ impacttrace-ai/
 
 ## Implementation & Verification Status
 
-Full detail is maintained in [V4_1_STATUS.md](V4_1_STATUS.md).
+Current evidence is maintained in [docs/current-validation.md](docs/current-validation.md) and the [submission package](docs/submission/README.md). The V4.1 status matrix is historical.
 
 | Capability | Status | Verification |
 | --- | --- | --- |
@@ -231,7 +232,7 @@ Full detail is maintained in [V4_1_STATUS.md](V4_1_STATUS.md).
 | 5-agent chaining, probe alters run, rejection & outage fallback | **Implemented & Executed (Test Adapter)** | `test_v41_agents_execution.py` (3/3) |
 | 6-screen React Console + auth SSE + multi-viewport QA | **Implemented & Executed** | `npm run build` + `docs/screenshots/v41/qa-report.json` (24/24) |
 | Lease heartbeat renewal, fencing, concurrency, cancellation | **Implemented & Executed (SQLite)** | `test_v41_resilience.py` (3/3) |
-| Two-job `.github/workflows/impacttrace-verify.yml` on live repo | **Externally Blocked** | Requires GitHub App creds, tunnel, SHA-pinned actions & sandbox repo |
+| Pinned Actions execution on a live PR | **Executed** | [PR #2](https://github.com/JaiAakash21/impacttrace-ai/pull/2) completed handoff and received a server-evaluated Blocked Check with four findings. |
 | Live Gemini API inference (`GEMINI_API_KEY`) | **User-reported live validation** | Supplied Antigravity report states five roles passed. This checkout has no matching saved live receipt or configured model key, so independent reproduction remains pending. |
 | Docker Compose + PostgreSQL runtime startup | **Implemented & Executed Locally** | Four services running; migrations upgraded, downgraded and re-upgraded on PostgreSQL; queued regression blocked and linked repair passed. See [validation](docs/current-validation.md). |
 | 8 held-out blind benchmark cases & WooCommerce historical run | **Pending External Author / Runtime** | Unpopulated honestly; see [woocommerce_feasibility.md](benchmarks/evaluator/woocommerce_feasibility.md) |
@@ -241,13 +242,17 @@ Full detail is maintained in [V4_1_STATUS.md](V4_1_STATUS.md).
 ## Security & Privacy Model
 
 - **No untrusted execution on the coordinator:** Connected PR builds run solely in repository-owned GitHub Actions runners.
-- **Strict OIDC + secret isolation:** PR `replay` job receives zero secrets and zero `id-token: write`; only the separate `handoff` job receives OIDC issuance. Every token `jti` is recorded in `used_oidc_jtis` to block replay attacks.
+- **Strict OIDC + secret isolation:** PR `replay` job receives zero secrets and zero `id-token: write`; the separate `prepare` and `handoff` jobs receive OIDC issuance. Every token `jti` is recorded in `used_oidc_jtis` to block replay attacks.
 - **Connected-mode lockdown:** Setting `EXECUTION_MODE=connected_github` disables `/v1/auth/dev-session` and anonymous demo access automatically.
 - **Protected AI boundaries:** Agents cannot run shell commands, invent evidence IDs, modify `.github/workflows/`, `packages/policy/`, `policies/`, `tests/`, or `.impacttrace/`, approve repairs, or merge pull requests.
 - **Fork safety:** Fork pull requests are capped at advisory check conclusions (`action_required`).
 - **Configuration hygiene:** All secrets live in environment variables (see [`.env.example`](.env.example)); never commit credentials or private keys.
 
 ---
+
+## Submission package
+
+See [docs/submission/README.md](docs/submission/README.md) for the Devpost story, architecture, walkthrough script, release gates and Render deployment. The deployment plan must be reviewed before resources are created.
 
 ## Documentation
 
