@@ -254,8 +254,8 @@ export function StartPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="onboarding-title">GitHub Repository Onboarding &amp; Preflight</h2>
             <StatusBadge
-              value={ghStatus.data?.configured ? 'approved' : 'unavailable'}
-              labelOverride={ghStatus.data?.configured ? 'App configured' : 'Awaiting GitHub App credentials'}
+              value={(ghStatus.data?.configured ?? health.data?.github_app_configured) ? 'approved' : 'unavailable'}
+              labelOverride={(ghStatus.data?.configured ?? health.data?.github_app_configured) ? 'App configured' : 'Awaiting GitHub App credentials'}
             />
           </div>
           <p className="it-sub">
@@ -263,7 +263,7 @@ export function StartPage() {
           </p>
 
           <div className="flex flex-wrap gap-2 mt-4">
-            {ghStatus.data?.oauth_configured ? (
+            {(ghStatus.data?.oauth_configured ?? health.data?.github_oauth_configured) ? (
               <a href={api.githubOAuthLoginUrl('/')} className="action primary">
                 <Github size={16} />
                 <span>{me.data && !me.data.is_demo_guest ? `Signed in as ${me.data.name}` : 'Sign in with GitHub'}</span>
