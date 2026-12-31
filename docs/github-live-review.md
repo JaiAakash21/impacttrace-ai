@@ -2,7 +2,7 @@
 
 The private GitHub App is installed only on JaiAakash21/impacttrace-ai. App authentication, OAuth and repository discovery have been exercised. Credentials are stored locally and excluded from Git and images.
 
-The workflow caller pins the reusable implementation to commit e479b5c24490b291aa4838d8e901f66bf242eeef. The manifest pins both commerce consumers to the existing baseline commit 72ec020d4a7c271978c682ae5948f902ef8f63a1. These pins require owner review before they are entered in the connected repository configuration.
+The workflow caller pins the reusable implementation to commit ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7. The manifest pins both commerce consumers to the existing baseline commit 72ec020d4a7c271978c682ae5948f902ef8f63a1. These pins require owner review before they are entered in the connected repository configuration.
 
 The first bootstrap pull request adds the manifest to the repository. Its base branch currently lacks that manifest, so its own semantic check is expected to hold until the bootstrap is reviewed and available as an approved baseline. A follow-up test PR should change the actual provider's v1 default from standard to express. The observer runs both provider source trees with the same v1 flag and fixed consumer. A later verification run should use a reviewed consumer commit forwarding the selected method.
 

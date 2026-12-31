@@ -35,7 +35,7 @@ jobs:
   verify:
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.head.repo.fork
       }}
-    uses: JaiAakash21/impacttrace-ai/.github/workflows/impacttrace-replay.yml@e479b5c24490b291aa4838d8e901f66bf242eeef
+    uses: JaiAakash21/impacttrace-ai/.github/workflows/impacttrace-replay.yml@ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7
     with:
       base_sha: ${{ github.event.pull_request.base.sha || inputs.base_sha }}
       head_sha: ${{ github.event.pull_request.head.sha || inputs.head_sha }}
