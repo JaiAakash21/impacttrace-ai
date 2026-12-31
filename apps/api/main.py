@@ -51,6 +51,7 @@ from apps.api.services.ingestion import (
     ingest_runner_observation_bundle,
 )
 from apps.api.services.runner_context import RunnerContextRequest, resolve_runner_context
+from apps.api.static_console import mount_console
 from apps.worker.orchestrator import drain_all_jobs
 from apps.worker.publisher import publish_pending_outbox
 from apps.worker.queue import append_run_event, enqueue_stage_job
@@ -2582,6 +2583,8 @@ def create_app(
                 s.rollback()
                 return _err_response(exc.status_code, exc.code, exc.message)
 
+    if cfg.console_dist:
+        mount_console(app, cfg.console_dist)
     return app
 
 

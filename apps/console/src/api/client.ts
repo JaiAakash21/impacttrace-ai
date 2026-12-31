@@ -1,6 +1,9 @@
 import { z } from 'zod'
 
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') || 'http://127.0.0.1:8000'
+const configuredApiUrl = import.meta.env.VITE_API_BASE_URL as string | undefined
+export const API_BASE_URL = configuredApiUrl === 'same-origin'
+  ? window.location.origin
+  : configuredApiUrl?.replace(/\/$/, '') || 'http://127.0.0.1:8000'
 
 export class ApiError extends Error {
   status: number

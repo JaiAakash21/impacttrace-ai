@@ -1,3 +1,5 @@
+> Superseded demo draft. Use the current [submission package](../submission/README.md) and [walkthrough](../submission/walkthrough.md). The historical claims below describe an earlier checkpoint.
+
 # ImpactTrace AI — Hackathon Demo & Submission Kit
 
 *(Draft only — nothing has been submitted or published externally.)*

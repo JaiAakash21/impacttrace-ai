@@ -553,7 +553,7 @@ def test_connected_consumer_repair_preserves_provider_and_parent_evidence(tmp_pa
                            json=_submission({**ctx, "run_id": repair_id}, missing_control, actions_run_id="777002"))
     assert rejected.status_code == 409 and rejected.json()["code"] == "REPAIR_SUITE_DRIFT"
     ingested = client.post("/v1/runner/artifacts", headers={"Authorization": f"Bearer {_mint_oidc(private_key, run_id='777002')}"},
-                           json=_submission({**ctx, "run_id": repair_id}, fixed, actions_run_id="777002"))
+                           json=_submission({**ctx, "run_id": repair_id}, fixed, actions_run_id="777002", pull_request_number=None))
     assert ingested.status_code == 202, ingested.text
     assert ingested.json()["decision"] == "pass"
     with app.state.session_factory() as session:
