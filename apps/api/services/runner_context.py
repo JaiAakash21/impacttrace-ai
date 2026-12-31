@@ -55,7 +55,8 @@ def resolve_runner_context(session, body, token, settings, github, public_key=No
     workflow = run.approved_workflow_ref
     if not workflow and repo.trusted_workflow_path and repo.trusted_workflow_sha:
         workflow = f"{repo.full_name}/{repo.trusted_workflow_path}@{repo.trusted_workflow_sha}"
-    if not workflow:
+    pin = workflow.rsplit("@", 1)[-1] if workflow else ""
+    if len(pin) != 40 or any(c not in "0123456789abcdef" for c in pin):
         raise IngestionError(409, "WORKFLOW_NOT_APPROVED", "Approve the trusted workflow revision before replay.")
     try:
         claims = verify_github_oidc_token(

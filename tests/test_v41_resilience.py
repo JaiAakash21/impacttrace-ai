@@ -13,6 +13,7 @@ from sqlalchemy.sql.dml import Update
 from apps.worker.orchestrator import process_one_job
 from apps.worker.queue import (
     StaleLeaseError,
+    append_run_event,
     assert_lease_held,
     claim_next_job,
     enqueue_stage_job,
@@ -21,7 +22,7 @@ from apps.worker.queue import (
     reschedule_or_fail_job,
 )
 from db import create_db_engine, create_session_factory
-from db.models import InvestigationRun, Job, Policy, PolicyRevision, Project
+from db.models import InvestigationRun, Job, Policy, PolicyRevision, Project, RunEvent
 from db.repositories.seed import DEMO_WORKSPACE_ID, seed_demo_workspace
 from db.session import Base
 from packages.agents import DisabledModelAdapter
@@ -119,6 +120,28 @@ def test_lease_heartbeat_renewal_prevents_steal_and_reclaim_fences_stale_worker(
         final_j = s.get(Job, job_b.id)
         assert final_j is not None and final_j.status == "completed"
         assert s.get(InvestigationRun, run_id) is not None
+
+
+def test_stale_run_instances_allocate_distinct_event_sequences(tmp_path: Path) -> None:
+    engine = create_db_engine(f"sqlite:///{(tmp_path / 'events.db').as_posix()}")
+    Base.metadata.create_all(bind=engine)
+    sf = create_session_factory(engine)
+    with sf() as session:
+        seed_demo_workspace(session)
+        project = session.query(Project).filter_by(workspace_id=DEMO_WORKSPACE_ID, slug="commerce").one()
+        project_id, repository = project.id, project.repository_name
+    run_id = _make_run(sf, project_id, repository)
+    with sf() as first, sf() as second:
+        first_run = first.get(InvestigationRun, run_id)
+        stale_run = second.get(InvestigationRun, run_id)
+        append_run_event(first, first_run, event_type="first", stage="discovery", summary="First writer")
+        first.commit()
+        append_run_event(second, stale_run, event_type="second", stage="discovery", summary="Stale writer")
+        second.commit()
+    with sf() as session:
+        events = session.query(RunEvent).filter_by(run_id=run_id).order_by(RunEvent.sequence).all()
+        assert [event.sequence for event in events] == [1, 2]
+        assert session.get(InvestigationRun, run_id).last_event_seq == 2
 
 
 def test_refreshed_candidate_cannot_steal_a_peers_unexpired_lease(tmp_path: Path, monkeypatch) -> None:

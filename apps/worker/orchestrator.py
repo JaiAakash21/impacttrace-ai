@@ -66,7 +66,8 @@ from packages.contracts.models import (
     Waiver as WaiverContract,
 )
 from packages.evidence import ArtifactStore
-from packages.github.app_client import build_check_run_payload
+from packages.github.app_client import GitHubAppClient, build_check_run_payload
+from packages.github.manifest import parse_repo_config_yaml
 from packages.observability import get_logger, metrics, run_id_var
 from packages.policy.evaluator import evaluate_evidence_bundle
 
@@ -304,6 +305,7 @@ def _execute_stage_logic(
     artifact_store: ArtifactStore,
     model_adapter: ModelAdapter,
     budget: AgentBudget,
+    github_client: GitHubAppClient | None = None,
 ) -> tuple[dict[str, Any], bool]:
     """Execute one stage. Returns (next_payload, should_enqueue_next_stage)."""
     project = session.get(Project, run.project_id)
@@ -315,6 +317,27 @@ def _execute_stage_logic(
         run.phase = "discovery"
         if run.started_at is None:
             run.started_at = _utcnow()
+        if adapter_kind == "connected" and github_client and github_client.is_configured and run.github_installation_id:
+            context_data = dict(run.diff_context_json or {})
+            if run.pull_request_number is not None and "changed_files" not in context_data:
+                files = github_client.list_pull_request_files(
+                    installation_id=run.github_installation_id, repository_full_name=run.repository_name,
+                    pull_number=run.pull_request_number,
+                )
+                context_data["changed_files"] = [{
+                    "filename": f.get("filename"), "status": f.get("status"),
+                    "additions": f.get("additions"), "deletions": f.get("deletions"),
+                    "patch": str(f.get("patch") or "")[:4000],
+                } for f in files[:30]]
+            manifest_file = github_client.get_repository_file(
+                installation_id=run.github_installation_id, repository_full_name=run.repository_name,
+                path=".impacttrace/config.yaml", ref=run.base_revision,
+            )
+            if manifest_file:
+                manifest = parse_repo_config_yaml(manifest_file[0])
+                context_data["registered_actions"] = sorted({s.action_id for s in manifest.required_scenarios})
+            run.diff_context_json = context_data
+            reg_actions = _registered_actions_for(adapter_kind, run)
         context = {
             "repository": run.repository_name,
             "base_revision": run.base_revision,
@@ -877,6 +900,7 @@ def process_one_job(
     budget: AgentBudget | None = None,
     lease_seconds: int = 60,
     max_concurrency_per_repo: int = 1,
+    github_client: GitHubAppClient | None = None,
 ) -> bool:
     """Claim and execute a single durable job stage. Returns True if work was processed."""
     with session_factory() as session:
@@ -897,6 +921,11 @@ def process_one_job(
             assert_lease_held(session, job_id=job.id, fencing_token=token)
             run = session.get(InvestigationRun, job.run_id)
             if run is None:
+                mark_job_completed(session, job_id=job.id, fencing_token=token)
+                session.commit()
+                return True
+
+            if run.phase in {"complete", "system_error"}:
                 mark_job_completed(session, job_id=job.id, fencing_token=token)
                 session.commit()
                 return True
@@ -937,6 +966,7 @@ def process_one_job(
                 artifact_store=artifact_store,
                 model_adapter=model_adapter,
                 budget=eff_budget,
+                github_client=github_client,
             )
 
             assert_lease_held(session, job_id=job.id, fencing_token=token)

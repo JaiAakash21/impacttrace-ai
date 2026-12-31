@@ -32,6 +32,7 @@ def post(path, payload, token):
 
 
 def prepare_context(body, token):
+    deadline = time.monotonic() + 180
     for attempt in range(90):
         try:
             return post("/v1/runner/context", body, token)
@@ -43,10 +44,10 @@ def prepare_context(body, token):
                 code = None
             waiting = error.code == 409 and code in {"WAITING_FOR_RUN", "WAITING_FOR_ANALYSIS"}
             transient = error.code in {429, 502, 503, 504}
-            if (not waiting and not transient) or attempt == 89:
+            if (not waiting and not transient) or attempt == 89 or time.monotonic() >= deadline:
                 raise RuntimeError(f"Run preparation rejected: {code or 'HTTP_' + str(error.code)}") from None
         except urllib.error.URLError:
-            if attempt == 89:
+            if attempt == 89 or time.monotonic() >= deadline:
                 raise RuntimeError("Run preparation unavailable after bounded retries") from None
         time.sleep(2)
     raise RuntimeError("Run preparation exhausted retries")

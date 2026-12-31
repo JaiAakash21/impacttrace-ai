@@ -20,6 +20,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse,
 from pydantic import ValidationError
 from sqlalchemy import case, desc, func, or_, select, text
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from apps.api.auth import (
     AuthContext,
@@ -1063,9 +1064,23 @@ def create_app(
                 f.id for f in s.scalars(select(Finding).where(Finding.run_id == parent.id, Finding.classification == "regression")).all()
             ]
             if parent.provenance == "connected_pull_request":
-                # Connected PR repairs must never substitute controlled checkout variants.
+                if not parent.report_json or not p_findings:
+                    raise HTTPException(status_code=409, detail="Verify a confirmed finding with an immutable parent report.")
+                if len(body.fix_digest) != 40 or any(c not in "0123456789abcdef" for c in body.fix_digest):
+                    raise HTTPException(status_code=422, detail="Connected repairs require a full lowercase Git commit SHA.")
+                valid_findings = set(s.scalars(select(Finding.id).where(
+                    Finding.run_id == parent.id, Finding.classification == "regression",
+                )).all())
+                if not set(p_findings).issubset(valid_findings):
+                    raise HTTPException(status_code=404, detail="Finding does not belong to this parent regression.")
                 updated_consumers = dict(parent.consumer_revisions_json or {})
-                cand_rev = body.fix_digest
+                if body.fix_target == "consumer":
+                    if not updated_consumers:
+                        raise HTTPException(status_code=409, detail="Parent consumer revisions are not pinned.")
+                    updated_consumers = {consumer: body.fix_digest for consumer in updated_consumers}
+                    cand_rev = parent.candidate_revision
+                else:
+                    cand_rev = body.fix_digest
             else:
                 updated_consumers = (
                     {**parent.consumer_revisions_json, "checkout-a": body.fix_digest}
@@ -1093,6 +1108,11 @@ def create_app(
                 parent_finding_ids=p_findings,
             )
             v_run.github_repository_id = parent.github_repository_id
+            # A repair cannot silently change its oracle or test data.
+            v_run.policy_revision_id = parent.policy_revision_id
+            v_run.policy_digest = parent.policy_digest
+            v_run.fixture_id = parent.fixture_id
+            v_run.fixture_digest = parent.fixture_digest
             v_run.github_installation_id = parent.github_installation_id
             v_run.approved_workflow_ref = parent.approved_workflow_ref
             v_run.approved_harness_sha = parent.approved_harness_sha
@@ -2191,6 +2211,9 @@ def create_app(
         except WebhookVerificationError as exc:
             return _err_response(401, "INVALID_WEBHOOK", str(exc))
 
+        return await run_in_threadpool(_handle_github_event, ev)
+
+    def _handle_github_event(ev: Any) -> Any:
         install_id = ev.installation_id or 0
         metrics.inc("webhook_deliveries_total", event=ev.event_name)
         with session_factory() as s:
@@ -2305,6 +2328,15 @@ def create_app(
                     delivery.status = "workflow_not_approved"
                     s.commit()
                     return {"status": "ignored_unapproved_workflow", "delivery_id": ev.delivery_id}
+                expected_ref = f"{repo.full_name}/{repo.trusted_workflow_path}@{repo.trusted_workflow_sha}"
+                incoming_references = wf_run.get("referenced_workflows") or []
+                if wf_run.get("path") != repo.trusted_workflow_path and not any(
+                    item.get("path") == expected_ref and item.get("sha") == repo.trusted_workflow_sha
+                    for item in incoming_references
+                ):
+                    delivery.status = "unrelated_workflow"
+                    s.commit()
+                    return {"status": "ignored_unrelated_workflow", "delivery_id": ev.delivery_id}
                 try:
                     verified_workflow = gh_client.get_workflow_run(
                         installation_id=ev.installation_id,
@@ -2367,7 +2399,9 @@ def create_app(
                     return {"status": "ignored_different_actions_attempt", "delivery_id": ev.delivery_id}
                 existing_run.actions_run_id = existing_run.actions_run_id or wf_id
                 existing_run.actions_run_attempt = existing_run.actions_run_attempt or wf_att
-                if conclusion in ("failure", "timed_out", "cancelled") and existing_run.phase in ("queued", "awaiting_evidence"):
+                if (conclusion in ("failure", "timed_out", "cancelled")
+                        and not existing_run.evidence_bundle_digest
+                        and existing_run.phase not in ("complete", "system_error")):
                     existing_run.phase = "cancelled" if conclusion == "cancelled" else "complete"
                     existing_run.decision = None if conclusion == "cancelled" else "hold"
                     existing_run.decision_label = None if conclusion == "cancelled" else "Inconclusive"
@@ -2434,24 +2468,6 @@ def create_app(
                         InvestigationRun.phase.notin_(["cancelled", "superseded"]),
                     )
                 )
-                diff_files: list[dict[str, Any]] = []
-                if gh_client.is_configured and ev.installation_id and ev.pull_request_number is not None:
-                    with suppress(Exception):
-                        raw_files = gh_client.list_pull_request_files(
-                            installation_id=ev.installation_id,
-                            repository_full_name=ev.repository_full_name,
-                            pull_number=ev.pull_request_number,
-                        )
-                        diff_files = [
-                            {
-                                "filename": f.get("filename"),
-                                "status": f.get("status"),
-                                "additions": f.get("additions"),
-                                "deletions": f.get("deletions"),
-                                "patch": str(f.get("patch") or "")[:4000],
-                            }
-                            for f in raw_files[:30]
-                        ]
                 wf_ref = (
                     f"{repo.full_name}/{repo.trusted_workflow_path}@{repo.trusted_workflow_sha}"
                     if repo.trusted_workflow_path and repo.trusted_workflow_sha
@@ -2465,8 +2481,6 @@ def create_app(
                     pre_bound.approved_workflow_ref = wf_ref
                     pre_bound.is_fork = ev.is_fork
                     pre_bound.enforcement_mode = bool(repo.mode == "enforcement" and not ev.is_fork)
-                    if diff_files:
-                        pre_bound.diff_context_json = {"changed_files": diff_files}
                     new_run = pre_bound
                 else:
                     ctx = AuthContext(
@@ -2490,8 +2504,6 @@ def create_app(
                     new_run.approved_workflow_ref = wf_ref
                     new_run.is_fork = ev.is_fork
                     new_run.enforcement_mode = bool(repo.mode == "enforcement" and not ev.is_fork)
-                    if diff_files:
-                        new_run.diff_context_json = {"changed_files": diff_files}
                 # Supersede any prior active runs for the same PR on older heads!
                 if ev.pull_request_number is not None:
                     older_runs = s.scalars(

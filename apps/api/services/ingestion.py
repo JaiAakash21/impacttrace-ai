@@ -27,6 +27,7 @@ from db.models import (
     RuleEvaluation,
     TraceStepRecord,
     UsedOidcJti,
+    VerificationRun,
     Workspace,
 )
 from packages.contracts.digest import sha256_digest
@@ -35,10 +36,12 @@ from packages.contracts.models import (
     Consumer,
     EvidenceBundle,
     Policy,
+    ReleaseDecision,
     RevisionRef,
     RuleSpec,
     RunReport,
     Side,
+    VerificationLink,
     Workflow,
     decision_display_label,
 )
@@ -51,7 +54,7 @@ from packages.contracts.models import (
 from packages.evidence import ArtifactStore
 from packages.github.app_client import build_check_run_payload
 from packages.github.oidc import OidcVerificationError, verify_github_oidc_token
-from packages.policy.evaluator import evaluate_evidence_bundle
+from packages.policy.evaluator import evaluate_evidence_bundle, evaluate_repair_verification
 
 
 class IngestionError(Exception):
@@ -238,6 +241,9 @@ def ingest_runner_observation_bundle(
             expected_wf_prefix = f"{repo.full_name}/{repo.trusted_workflow_path}@{repo.trusted_workflow_sha}"
         else:
             expected_wf_prefix = f"{repo.full_name}/{repo.trusted_workflow_path}@"
+    pin = expected_wf_prefix.rsplit("@", 1)[-1]
+    if len(pin) != 40 or any(c not in "0123456789abcdef" for c in pin):
+        raise IngestionError(409, "MISSING_WORKFLOW_PIN", "Approve an immutable workflow SHA before ingesting evidence.")
 
     if run.approved_harness_sha and submission.harness_sha != run.approved_harness_sha:
         raise IngestionError(409, "HARNESS_SHA_MISMATCH", "Submitted harness_sha does not match approved harness revision.")
@@ -323,6 +329,53 @@ def ingest_runner_observation_bundle(
         required_repeats=run.required_repeats,
     )
 
+    repair_check = None
+    verification_link = None
+    if run.parent_run_id:
+        parent = session.get(InvestigationRun, run.parent_run_id)
+        verification = session.scalar(select(VerificationRun).where(VerificationRun.verification_run_id == run.id))
+        if parent is None or not parent.report_json or verification is None:
+            raise IngestionError(409, "PARENT_EVIDENCE_MISSING", "Linked verification requires the original immutable report.")
+        if parent.policy_digest != run.policy_digest or parent.fixture_digest != run.fixture_digest:
+            raise IngestionError(409, "REPAIR_CONTEXT_DRIFT", "Repair policy and fixture must match the original investigation.")
+        parent_report = RunReport.model_validate(parent.report_json)
+        parent_artifact = next((a for a in parent_report.artifacts if a.key.endswith("/evidence_bundle.v1.json")), None)
+        if parent_artifact is None:
+            raise IngestionError(409, "PARENT_EVIDENCE_MISSING", "Original scenario evidence is unavailable.")
+        parent_bundle = EvidenceBundle.model_validate_json(artifact_store.get_bytes(
+            parent_artifact.key, expected_sha256=parent_artifact.sha256,
+        ))
+        submitted_scenarios = {scenario.id: scenario for scenario in eval_bundle.scenarios}
+        for original in parent_bundle.scenarios:
+            if not (original.mandatory or original.is_control or original.is_alternate_selection):
+                continue
+            current = submitted_scenarios.get(original.id)
+            if current is None or any(getattr(current, key) != getattr(original, key) for key in (
+                "consumer_id", "workflow_id", "action_sequence", "normalized_input_digest", "expected_facts",
+                "applicable_rule_ids", "mandatory", "is_control", "is_alternate_selection",
+            )):
+                raise IngestionError(409, "REPAIR_SUITE_DRIFT", "Repair must retain the original mandatory, control and alternate-selection cases.")
+        original_ids = sorted({f.scenario_id for f in parent_report.findings if f.id in run.parent_finding_ids})
+        repair_check = evaluate_repair_verification(
+            parent_run_id=parent.id, parent_finding_ids=run.parent_finding_ids,
+            original_scenario_ids=original_ids, scenarios=eval_bundle.scenarios,
+            evaluations=evals, policy_rules={r.id: r for r in frozen_policy.rules}, decision=decision,
+        )
+        if not repair_check.cleared and decision in {ReleaseDecision.PASS, ReleaseDecision.PASS_WITH_ADVISORIES}:
+            decision = ReleaseDecision.HOLD
+            summary = "Inconclusive: linked repair did not complete every required verification check."
+        before = dict(parent.consumer_revisions_json or {})
+        after = dict(run.consumer_revisions_json or {})
+        verification_link = VerificationLink(
+            parent_run_id=parent.id, parent_finding_ids=run.parent_finding_ids,
+            fix_digest=verification.fix_digest,
+            consumer_revisions_before=before, consumer_revisions_after=after,
+            changed_consumers=sorted(k for k in after if after[k] != before.get(k)),
+            verified_all_mandatory=repair_check.mandatory_suite_passed,
+        )
+        verification.cleared = repair_check.cleared
+        verification.result_json = repair_check.model_dump(mode="json")
+
     stored_bundle = artifact_store.put_json(
         f"{run.workspace_id}/{run.id}/evidence_bundle.v1.json",
         bundle.model_dump(mode="json"),
@@ -402,8 +455,8 @@ def ingest_runner_observation_bundle(
         "coverage": coverage.model_dump(mode="json"),
         "applied_waivers": [w.model_dump(mode="json") for w in applied_waivers],
         "artifacts": [bundle_art_ref.model_dump(mode="json")],
-        "verification_link": None,
-        "repair_check": None,
+        "verification_link": verification_link.model_dump(mode="json") if verification_link else None,
+        "repair_check": repair_check.model_dump(mode="json") if repair_check else None,
         "evidence_bundle_digest": stored_bundle.sha256,
         "simulated_dependencies": [],
         "limitations": (

@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 
 import apps.worker.orchestrator as orch_mod
 import examples.inventory.adapter as inv_adapter_mod
+from apps.api.auth import create_session_token
 from apps.api.config import ApiSettings
 from apps.api.main import create_app
 from apps.worker.orchestrator import drain_all_jobs
@@ -27,7 +28,10 @@ from db.models import (
     Project,
     PublicationOutbox,
     Repository,
+    User,
+    VerificationRun,
     Workspace,
+    WorkspaceMembership,
 )
 from packages.agents import DisabledModelAdapter
 from packages.contracts.digest import sha256_digest
@@ -154,6 +158,7 @@ def _make_bundle(
     baseline_consumer_rev: str = CONSUMER_REV,
     candidate_consumer_rev: str = CONSUMER_REV,
     empty_obs: bool = False,
+    include_control: bool = False,
 ) -> EvidenceBundle:
     inputs = {"selected_method": "standard"}
     sc = Scenario(
@@ -229,11 +234,23 @@ def _make_bundle(
                     status_code=200,
                 )
             ]
+    scenarios = [sc]
+    if include_control:
+        control = sc.model_copy(update={"id": "sc-control", "is_control": True})
+        scenarios.append(control)
+        for att in list(attempts):
+            copied = att.model_copy(update={"execution_id": "control-" + att.execution_id, "scenario_id": control.id})
+            attempts.append(copied)
+            steps_map[copied.execution_id] = steps_map[att.execution_id]
+            for obs in [o for o in list(obs_list) if o.execution_id == att.execution_id]:
+                obs_list.append(obs.model_copy(update={
+                    "id": "control-" + obs.id, "execution_id": copied.execution_id, "attempt_key": copied.attempt_key,
+                }))
     return EvidenceBundle(
         run_id=run_id,
         policy=policy,
         fixture=fixture,
-        scenarios=[sc],
+        scenarios=scenarios,
         attempts=attempts,
         observations=obs_list,
         steps_by_execution=steps_map,
@@ -504,6 +521,51 @@ def test_runner_ingestion_recomputes_verdict_and_enforces_idempotency_and_jti(tm
         assert len(s.query(PublicationOutbox).filter_by(run_id=run.id, destination="github_check").all()) == 1
 
 
+def test_connected_consumer_repair_preserves_provider_and_parent_evidence(tmp_path: Path) -> None:
+    app, client, private_key, ctx = _setup_env(tmp_path)
+    original = _make_bundle(run_id=ctx["run_id"], policy=ctx["policy"], fixture=ctx["fixture"], include_control=True)
+    response = client.post("/v1/runner/artifacts", headers={"Authorization": f"Bearer {_mint_oidc(private_key)}"},
+                           json=_submission(ctx, original))
+    assert response.status_code == 202, response.text
+    parent_digest = response.json()["report_digest"]
+    with app.state.session_factory() as session:
+        owner = User(email="repair-owner@acme.dev", name="Owner", is_active=True)
+        session.add(owner)
+        session.flush()
+        session.add(WorkspaceMembership(workspace_id=ctx["ws_id"], user_id=owner.id, role="owner", active=True))
+        token, _ = create_session_token(session, user_id=owner.id, workspace_id=ctx["ws_id"])
+        session.commit()
+    fix_sha = "d" * 40
+    created = client.post(f"/v1/runs/{ctx['run_id']}/verify", headers={"Authorization": f"Bearer {token}"},
+                          json={"fix_digest": fix_sha})
+    assert created.status_code == 202, created.text
+    repair_id = created.json()["id"]
+    with app.state.session_factory() as session:
+        repair = session.get(InvestigationRun, repair_id)
+        assert (repair.base_revision, repair.candidate_revision) == (BASE_SHA, HEAD_SHA)
+        assert repair.consumer_revisions_json == {"checkout-svc": fix_sha}
+        assert repair.policy_digest == ctx["policy"].content_digest
+        assert repair.fixture_digest == ctx["fixture"].content_digest
+    fixed = _make_bundle(run_id=repair_id, policy=ctx["policy"], fixture=ctx["fixture"], candidate_method="standard",
+                         baseline_consumer_rev=fix_sha, candidate_consumer_rev=fix_sha, include_control=True)
+    missing_control = fixed.model_copy(update={"scenarios": [s for s in fixed.scenarios if not s.is_control]})
+    rejected = client.post("/v1/runner/artifacts", headers={"Authorization": f"Bearer {_mint_oidc(private_key, run_id='777002')}"},
+                           json=_submission({**ctx, "run_id": repair_id}, missing_control, actions_run_id="777002"))
+    assert rejected.status_code == 409 and rejected.json()["code"] == "REPAIR_SUITE_DRIFT"
+    ingested = client.post("/v1/runner/artifacts", headers={"Authorization": f"Bearer {_mint_oidc(private_key, run_id='777002')}"},
+                           json=_submission({**ctx, "run_id": repair_id}, fixed, actions_run_id="777002"))
+    assert ingested.status_code == 202, ingested.text
+    assert ingested.json()["decision"] == "pass"
+    with app.state.session_factory() as session:
+        repair = session.get(InvestigationRun, repair_id)
+        assert repair.report_json["repair_check"]["cleared"] is True
+        assert repair.report_json["verification_link"]["consumer_revisions_after"] == {"checkout-svc": fix_sha}
+        link = session.query(VerificationRun).filter_by(verification_run_id=repair_id).one()
+        assert link.cleared is True
+        parent = session.get(InvestigationRun, ctx["run_id"])
+        assert parent.report_digest == parent_digest and parent.decision == "block"
+
+
 def test_runner_ingestion_rejects_mismatches_stale_cancelled_empty_and_inactive(tmp_path: Path) -> None:
     app, client, priv_pem, ctx = _setup_env(tmp_path)
     bundle = _make_bundle(run_id=ctx["run_id"], policy=ctx["policy"], fixture=ctx["fixture"])
@@ -680,3 +742,16 @@ def test_runner_context_resolves_canonical_id_and_rejects_wrong_workflow(tmp_pat
     moved = {**body, "head_sha": "9" * 40}
     assert client.post("/v1/runner/context", json=moved,
                       headers={"Authorization": f"Bearer {token}"}).status_code == 409
+    with app.state.session_factory() as session:
+        run = session.get(InvestigationRun, ctx["run_id"])
+        run.approved_workflow_ref = f"{REPO_NAME}/{WF_PATH}@refs/heads/main"
+        session.commit()
+    unpinned_context = client.post("/v1/runner/context", json=body,
+                                  headers={"Authorization": f"Bearer {token}"})
+    assert unpinned_context.status_code == 409
+    assert unpinned_context.json()["code"] == "WORKFLOW_NOT_APPROVED"
+    bundle = _make_bundle(run_id=ctx["run_id"], policy=ctx["policy"], fixture=ctx["fixture"])
+    unpinned_ingestion = client.post("/v1/runner/artifacts", json=_submission(ctx, bundle),
+                                    headers={"Authorization": f"Bearer {token}"})
+    assert unpinned_ingestion.status_code == 409
+    assert unpinned_ingestion.json()["code"] == "MISSING_WORKFLOW_PIN"

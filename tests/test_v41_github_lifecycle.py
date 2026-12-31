@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 
 from apps.api.config import ApiSettings
 from apps.api.main import create_app
+from apps.worker.orchestrator import process_one_job
 from apps.worker.publisher import publish_pending_outbox
 from db.models import (
     GitHubInstallation,
@@ -402,6 +403,8 @@ def test_webhook_handshake_both_orders_pr_closed_and_durable_publisher(tmp_path:
             ws_id, proj_id, inst_pk = ws.id, proj.id, inst.id
 
         def _post_wh(event: str, delivery: str, body: dict[str, Any]) -> Any:
+            if event == "workflow_run":
+                body["workflow_run"].setdefault("path", ".github/workflows/impacttrace-verify.yml")
             raw = json.dumps(body).encode("utf-8")
             return client.post(
                 "/v1/webhooks/github",
@@ -413,7 +416,7 @@ def test_webhook_handshake_both_orders_pr_closed_and_durable_publisher(tmp_path:
                 },
             )
 
-        # Order A: PR webhook arrives first -> captures real PR diff files!
+        # PR acknowledgement has no GitHub API round trip. The worker enriches it.
         head_a = "1" * 40
         r_pr = _post_wh("pull_request", "del-a1", {
             "action": "opened",
@@ -427,6 +430,10 @@ def test_webhook_handshake_both_orders_pr_closed_and_durable_publisher(tmp_path:
         })
         assert r_pr.status_code == 202
         run_a = r_pr.json()["run_id"]
+        assert process_one_job(
+            app.state.session_factory, worker_id="enricher", artifact_store=app.state.artifact_store,
+            model_adapter=DisabledModelAdapter(), github_client=gh_client,
+        )
         with app.state.session_factory() as s:
             row = s.get(InvestigationRun, run_a)
             assert row is not None

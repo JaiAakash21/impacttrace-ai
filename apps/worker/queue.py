@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from sqlalchemy import func, or_, select, update
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, attributes
 
 from db.models import InvestigationRun, Job, RunEvent
 
@@ -29,8 +29,16 @@ def append_run_event(
     summary: str,
     payload: dict[str, Any] | None = None,
 ) -> RunEvent:
-    next_seq = int(run.last_event_seq) + 1
-    run.last_event_seq = next_seq
+    next_seq = session.scalar(
+        update(InvestigationRun)
+        .where(InvestigationRun.id == run.id)
+        .values(last_event_seq=InvestigationRun.last_event_seq + 1)
+        .returning(InvestigationRun.last_event_seq)
+        .execution_options(synchronize_session=False)
+    )
+    if next_seq is None:
+        raise ValueError("Cannot append an event to a missing run")
+    attributes.set_committed_value(run, "last_event_seq", next_seq)
     evt = RunEvent(
         workspace_id=run.workspace_id,
         run_id=run.id,

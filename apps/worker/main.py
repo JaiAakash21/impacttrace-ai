@@ -70,6 +70,7 @@ def main() -> None:
                 budget=budget,
                 lease_seconds=lease_s,
                 max_concurrency_per_repo=max_conc,
+                github_client=github,
             )
             if github.is_configured:
                 with session_factory() as publication_session:
