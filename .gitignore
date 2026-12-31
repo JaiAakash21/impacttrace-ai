@@ -35,3 +35,5 @@ artifacts/*-session.json
 
 # Temporary HTTPS tunnel endpoint and diagnostics
 artifacts/github-tunnel*
+artifacts/localtunnel*
+artifacts/tunnel-background*

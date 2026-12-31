@@ -31,6 +31,27 @@ def post(path, payload, token):
         return json.load(response)
 
 
+def prepare_context(body, token):
+    for attempt in range(90):
+        try:
+            return post("/v1/runner/context", body, token)
+        except urllib.error.HTTPError as error:
+            try:
+                detail = json.loads(error.read())
+                code = detail.get("code") if isinstance(detail, dict) else None
+            except (ValueError, UnicodeError):
+                code = None
+            waiting = error.code == 409 and code in {"WAITING_FOR_RUN", "WAITING_FOR_ANALYSIS"}
+            transient = error.code in {429, 502, 503, 504}
+            if (not waiting and not transient) or attempt == 89:
+                raise RuntimeError(f"Run preparation rejected: {code or 'HTTP_' + str(error.code)}") from None
+        except urllib.error.URLError:
+            if attempt == 89:
+                raise RuntimeError("Run preparation unavailable after bounded retries") from None
+        time.sleep(2)
+    raise RuntimeError("Run preparation exhausted retries")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("operation", choices=["prepare", "handoff"])
@@ -48,15 +69,7 @@ def main():
             "pull_request_number": int(os.environ["IMPACTTRACE_PR_NUMBER"]) if os.environ.get("IMPACTTRACE_PR_NUMBER") else None,
             "run_id": os.environ.get("IMPACTTRACE_RUN_ID") or None,
         }
-        for attempt in range(90):
-            try:
-                context = post("/v1/runner/context", body, token)
-                break
-            except urllib.error.HTTPError as error:
-                detail = json.loads(error.read())
-                if error.code != 409 or detail.get("code") not in {"WAITING_FOR_RUN", "WAITING_FOR_ANALYSIS"} or attempt == 89:
-                    raise RuntimeError("Run preparation rejected: " + str(detail.get("code"))) from None
-                time.sleep(2)
+        context = prepare_context(body, token)
         if not context.get("policy") or not context.get("fixture"):
             raise RuntimeError("Approve a policy and register a frozen fixture before execution.")
         context_path.write_text(json.dumps(context), encoding="utf-8")

@@ -113,10 +113,18 @@ def claim_next_job(
         lease_exp = now + timedelta(seconds=lease_seconds)
         res = session.execute(
             update(Job)
+            .execution_options(synchronize_session="fetch")
             .where(
                 Job.id == cand.id,
                 Job.status == old_status,
                 Job.fencing_token == old_token,
+                # A failed CAS rolls back and expires ORM candidates. A later
+                # candidate may refresh to a peer's newly leased row, so its
+                # eligibility must be checked again in the atomic UPDATE.
+                or_(
+                    (Job.status == "queued") & (Job.next_eligible_at <= now),
+                    (Job.status == "leased") & (Job.lease_expires_at <= now),
+                ),
             )
             .values(
                 status="leased",
