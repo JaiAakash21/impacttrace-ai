@@ -23,7 +23,18 @@ export function LiveRunPage() {
   const authToken = useUiStore((s) => s.authToken)
   const [events, setEvents] = useState<RunEventItem[]>([])
   const [sseMode, setSseMode] = useState<'connecting' | 'streaming' | 'polling'>('connecting')
+  const [artifactChecks, setArtifactChecks] = useState<Record<string, { status: number; sha256Header: string; computedSha256: string; backend: string; redacted: boolean; sizeBytes: number; match: boolean } | { error: string }>>({})
   const lastSeqRef = useRef(0)
+
+  const verifyArtifactMut = useMutation({
+    mutationFn: (artifactId: string) => api.verifyArtifact(runId, artifactId, authToken),
+    onSuccess: (res, artifactId) => {
+      setArtifactChecks((prev) => ({ ...prev, [artifactId]: res }))
+    },
+    onError: (err, artifactId) => {
+      setArtifactChecks((prev) => ({ ...prev, [artifactId]: { error: err instanceof Error ? err.message : 'Verification failed.' } }))
+    },
+  })
 
   const runQ = useQuery({
     queryKey: ['run', runId],
@@ -208,6 +219,41 @@ export function LiveRunPage() {
           })}
         </ol>
       </section>
+
+      {run.artifacts.length > 0 && (
+        <section className="it-section">
+          <h2 className="mb-3">Stored evidence artifacts</h2>
+          <div className="it-card space-y-3">
+            {run.artifacts.map((art) => {
+              const check = artifactChecks[art.id]
+              return (
+                <div key={art.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2 last:border-b-0 last:pb-0">
+                  <div className="min-w-0 flex-1">
+                    <div className="font-mono text-xs text-ink break-all">{art.storage_key} ({art.size_bytes} bytes · {art.redacted ? 'redacted' : 'raw'})</div>
+                    <div className="font-mono text-xs text-secondary break-all">Recorded digest: {art.sha256}</div>
+                    {check && 'error' in check && (
+                      <div role="alert" className="text-xs text-fail mt-1">{check.error}</div>
+                    )}
+                    {check && !('error' in check) && (
+                      <div role="status" className={`font-mono text-xs mt-1 break-all ${check.match ? 'text-pass' : 'text-fail'}`}>
+                        HTTP {check.status} · backend={check.backend} · {check.sizeBytes} bytes · redacted={String(check.redacted)} · {check.match ? 'SHA-256 verified' : 'DIGEST MISMATCH'} ({check.computedSha256})
+                      </div>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className="action"
+                    disabled={verifyArtifactMut.isPending}
+                    onClick={() => verifyArtifactMut.mutate(art.id)}
+                  >
+                    Verify integrity
+                  </button>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
 
       {events.length > 0 && (
         <section className="it-section">

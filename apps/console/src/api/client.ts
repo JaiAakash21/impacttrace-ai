@@ -405,6 +405,36 @@ export const api = {
     return request<{ items: RunSummary[]; total_count?: number; next_cursor: string | null }>(`/v1/runs${suffix}`, undefined, token)
   },
   getRun: (runId: string, token?: string | null) => request<RunDetail>(`/v1/runs/${encodeURIComponent(runId)}`, undefined, token),
+  verifyArtifact: async (runId: string, artifactId: string, token?: string | null) => {
+    const headers: Record<string, string> = {}
+    if (token) headers.Authorization = `Bearer ${token}`
+    const resp = await fetch(
+      `${API_BASE_URL}/v1/runs/${encodeURIComponent(runId)}/artifacts/${encodeURIComponent(artifactId)}`,
+      { headers },
+    )
+    if (!resp.ok) {
+      throw new ApiError(resp.status, `HTTP_${resp.status}`, `Artifact verification failed (${resp.status}).`)
+    }
+    const buf = await resp.arrayBuffer()
+    const hashBuf = await crypto.subtle.digest('SHA-256', buf)
+    const computedHex = Array.from(new Uint8Array(hashBuf))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('')
+    const headerSha = resp.headers.get('X-Artifact-SHA256') || ''
+    const backend = resp.headers.get('X-Artifact-Backend') || 'unknown'
+    const redacted = resp.headers.get('X-Artifact-Redacted') === 'true'
+    const normalized = headerSha.startsWith('sha256:') ? headerSha : `sha256:${headerSha}`
+    const computed = `sha256:${computedHex}`
+    return {
+      status: resp.status,
+      sha256Header: normalized,
+      computedSha256: computed,
+      backend,
+      redacted,
+      sizeBytes: buf.byteLength,
+      match: normalized === computed,
+    }
+  },
   getFinding: (findingId: string, token?: string | null) => request<ApiFinding>(`/v1/findings/${encodeURIComponent(findingId)}`, undefined, token),
   startDemo: (
     body: { variant?: 'checkout_a' | 'checkout_a_fixed'; domain?: 'commerce' | 'inventory'; execute_synchronously?: boolean },
