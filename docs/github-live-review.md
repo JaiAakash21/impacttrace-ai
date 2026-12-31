@@ -13,3 +13,5 @@ An earlier manual attempt timed out at the temporary endpoint and is retained as
 The isolated local stack uses connected mode, disabled demo/dev login, and a temporary HTTPS tunnel. A durable Render deployment is prepared in PR #3; planning failed because the account needs payment information. No Render application/database resource was created by that failed plan.
 
 Current live Gemini reproduction remains pending the key. Independent blind benchmark authoring and stronger containment against malicious candidate code remain documented limitations. See the submission package for current validation and release gates.
+
+Submission runner review: the caller now proposes 8b9afb677818b21a663f04cb4352873e5a52bbdc, which adds handling for the socket read timeout observed during the first manual attempt. The registered pin remains ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7 until the owner approves this update. The failed/passing proof records above retain their original identity.
