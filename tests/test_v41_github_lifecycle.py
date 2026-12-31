@@ -103,6 +103,18 @@ class _FakeGitHub:
             )
         if path == f"/repos/{REPO_NAME}":
             return httpx.Response(200, json={"id": REPO_ID, "full_name": REPO_NAME, "default_branch": "main"})
+        if path.startswith(f"/repos/{REPO_NAME}/actions/runs/"):
+            run_id = int(path.rsplit("/", 1)[1])
+            return httpx.Response(200, json={
+                "id": run_id, "run_attempt": 1,
+                "head_sha": ("2" if run_id == 3332 else "1") * 40,
+                "path": ".github/workflows/impacttrace-verify.yml" if run_id == 3332 else ".github/workflows/caller.yml",
+                "referenced_workflows": [] if run_id == 9999 else [{
+                    "path": f"{REPO_NAME}/.github/workflows/impacttrace-verify.yml@" + "a" * 40,
+                    "sha": ("b" if run_id == 9998 else "a") * 40,
+                }],
+                "conclusion": "success" if run_id == 3332 else "failure",
+            })
         if path == f"/repos/{REPO_NAME}/contents/.impacttrace/config.yaml":
             enc = base64.b64encode(MANIFEST_YAML.encode("utf-8")).decode("ascii")
             return httpx.Response(200, json={"encoding": "base64", "content": enc, "sha": "blob_cfg_123"})
@@ -420,7 +432,27 @@ def test_webhook_handshake_both_orders_pr_closed_and_durable_publisher(tmp_path:
             assert row is not None
             assert row.diff_context_json["changed_files"][0]["filename"] == "billing/defaults.py"
 
-        # workflow_run failure marks run inconclusive + queues check run outbox item!
+        # An unrelated CI failure must not bind or complete this investigation.
+        unrelated = _post_wh("workflow_run", "unrelated-ci", {
+            "action": "completed",
+            "installation": {"id": INST_ID},
+            "repository": {"id": REPO_ID, "full_name": REPO_NAME},
+            "workflow_run": {"id": 9999, "run_attempt": 1, "head_sha": head_a, "conclusion": "failure"},
+        })
+        assert unrelated.json()["status"] == "ignored_unrelated_workflow"
+        wrong_pin = _post_wh("workflow_run", "wrong-workflow-pin", {
+            "action": "completed",
+            "installation": {"id": INST_ID},
+            "repository": {"id": REPO_ID, "full_name": REPO_NAME},
+            "workflow_run": {"id": 9998, "run_attempt": 1, "head_sha": head_a, "conclusion": "failure"},
+        })
+        assert wrong_pin.json()["status"] == "ignored_unrelated_workflow"
+        with app.state.session_factory() as session:
+            investigation = session.get(InvestigationRun, run_a)
+            assert investigation.actions_run_id is None
+            assert investigation.phase != "complete"
+
+        # Approved workflow failure marks run inconclusive + queues check outbox.
         r_wf_fail = _post_wh("workflow_run", "del-a2", {
             "action": "completed",
             "installation": {"id": INST_ID},

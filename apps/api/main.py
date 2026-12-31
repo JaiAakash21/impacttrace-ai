@@ -2299,6 +2299,34 @@ def create_app(
                     delivery.status = "ignored_workflow_run"
                     s.commit()
                     return {"status": "ignored", "delivery_id": ev.delivery_id}
+                # A repository has many workflows. Only the registered workflow
+                # (or a caller referencing its exact reusable pin) may bind this run.
+                if not repo.trusted_workflow_path or not repo.trusted_workflow_sha:
+                    delivery.status = "workflow_not_approved"
+                    s.commit()
+                    return {"status": "ignored_unapproved_workflow", "delivery_id": ev.delivery_id}
+                try:
+                    verified_workflow = gh_client.get_workflow_run(
+                        installation_id=ev.installation_id,
+                        repository_full_name=repo.full_name,
+                        run_id=wf_id,
+                    )
+                except Exception:  # noqa: BLE001
+                    s.rollback()
+                    return _err_response(503, "WORKFLOW_LOOKUP_UNAVAILABLE", "Unable to verify the workflow run.")
+                expected_ref = f"{repo.full_name}/{repo.trusted_workflow_path}@{repo.trusted_workflow_sha}"
+                references = verified_workflow.get("referenced_workflows") or []
+                matches = verified_workflow.get("path") == repo.trusted_workflow_path or any(
+                    item.get("path") == expected_ref and item.get("sha") == repo.trusted_workflow_sha
+                    for item in references
+                )
+                if (not matches or str(verified_workflow.get("id")) != wf_id
+                        or verified_workflow.get("head_sha") != wf_head):
+                    delivery.status = "unrelated_workflow"
+                    s.commit()
+                    return {"status": "ignored_unrelated_workflow", "delivery_id": ev.delivery_id}
+                wf_att = str(verified_workflow.get("run_attempt") or "1")
+                conclusion = str(verified_workflow.get("conclusion") or "")
                 project = s.scalar(select(Project).where(Project.repository_id == repo.id))
                 if project is None:
                     delivery.status = "no_project_mapping"
@@ -2331,6 +2359,12 @@ def create_app(
                     existing_run.github_repository_id = ev.repository_id or repo.github_repo_id
                     existing_run.github_installation_id = ev.installation_id
                     existing_run.phase = "awaiting_evidence"
+                if existing_run.actions_run_id and (
+                    existing_run.actions_run_id != wf_id or existing_run.actions_run_attempt != wf_att
+                ):
+                    delivery.status = "different_actions_attempt"
+                    s.commit()
+                    return {"status": "ignored_different_actions_attempt", "delivery_id": ev.delivery_id}
                 existing_run.actions_run_id = existing_run.actions_run_id or wf_id
                 existing_run.actions_run_attempt = existing_run.actions_run_attempt or wf_att
                 if conclusion in ("failure", "timed_out", "cancelled") and existing_run.phase in ("queued", "awaiting_evidence"):

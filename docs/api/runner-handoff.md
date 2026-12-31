@@ -4,12 +4,19 @@ Connected repositories execute untrusted pull request code strictly inside their
 GitHub Actions environment. The ImpactTrace control plane **never** executes untrusted
 repository code directly and **never** accepts a runner-submitted release verdict.
 
-## Two-Job Trust Boundary
+## Three-Job Trust Boundary
+
+The caller pins the reusable workflow to an approved immutable commit.
+
+0. **`prepare` job (`permissions: contents: read, id-token: write`)**:
+   - Resolves its own reusable workflow SHA from GitHub OIDC and checks out that harness.
+   - Calls `POST /v1/runner/context` before executing repository code.
+   - Downloads the canonical run ID, frozen policy and fixture, and fixed consumer pins.
 
 1. **`replay` job (`permissions: contents: read`)**:
    - No secrets, no coordinator tokens, no model API keys, no `id-token: write`.
-   - Checks out `_base/` (approved config, policy, and observer adapter from the base revision)
-     and `_head/` (candidate PR head commit, distinct from `github.sha` merge ref).
+   - Checks out `_base/`, `_head/`, `_consumer/` and the independently pinned `_harness/`.
+   - The observer adapter is loaded from `_harness/`; configuration is approved on the base revision.
    - Executes two clean pairs (`repeat = 1, 2`) against the **same pinned consumer revision**.
    - Writes sanitized `EvidenceBundle` JSON (`evidence_bundle.v1.json`) and rejects empty output.
    - Uploads `impacttrace-evidence-<run_id>-<run_attempt>`.
@@ -61,14 +68,16 @@ ignored and recorded in the audit log. The API **always** recomputes the decisio
 Repositories provide `.impacttrace/adapter.py` on the approved base branch accepting:
 
 ```bash
-python _base/.impacttrace/adapter.py \
+python _harness/.impacttrace/adapter.py \
   --base-dir _base \
   --head-dir _head \
+  --consumer-dir _consumer \
   --base-sha <sha> \
   --head-sha <sha> \
   --consumer-revision <pinned-digest-or-sha> \
   --repeats 2 \
   --run-id <run_id> \
+  --context impacttrace-context.json \
   --output artifacts/runner-output/evidence_bundle.v1.json
 ```
 

@@ -245,6 +245,18 @@ class GitHubAppClient:
             data = resp.json()
             return list(data) if isinstance(data, list) else []
 
+    def get_workflow_run(
+        self, *, installation_id: int, repository_full_name: str, run_id: str,
+    ) -> dict[str, Any]:
+        headers = self._inst_headers(installation_id)
+        with self._http() as client:
+            response = client.get(
+                f"{self._api_base_url}/repos/{repository_full_name}/actions/runs/{run_id}",
+                headers=headers,
+            )
+            response.raise_for_status()
+            return dict(response.json())
+
     def list_workflow_runs(
         self,
         *,
