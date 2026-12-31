@@ -300,6 +300,19 @@ export interface PreflightResult {
   config_digest: string | null
 }
 
+export interface FixtureSummary {
+  id: string
+  project_id: string
+  slug: string
+  version: string
+  frozen_clock: string
+  random_seed: number
+  currency: string
+  data: Record<string, unknown>
+  content_digest: string
+  created_at: string
+}
+
 export interface PolicyDiffResponse {
   policy_id: string
   from_rev: string
@@ -428,6 +441,30 @@ export const api = {
     }, token),
   revokeWaiver: (waiverId: string, token?: string | null) =>
     request<{ waiver_id: string; revoked_at: string }>(`/v1/waivers/${encodeURIComponent(waiverId)}/revoke`, { method: 'POST' }, token),
+  listFixtures: (projectId?: string, token?: string | null) =>
+    request<{ items: FixtureSummary[] }>(
+      `/v1/fixtures${projectId ? `?project_id=${encodeURIComponent(projectId)}` : ''}`,
+      undefined,
+      token,
+    ),
+  registerFixture: (
+    body: {
+      project_id: string
+      slug: string
+      version: string
+      frozen_clock: string
+      random_seed: number
+      currency: string
+      data: Record<string, unknown>
+      expected_digest?: string
+    },
+    token?: string | null,
+  ) =>
+    request<{ id: string; project_id: string; slug: string; version: string; content_digest: string; status: string }>(
+      '/v1/fixtures',
+      { method: 'POST', body: JSON.stringify(body) },
+      token,
+    ),
   listPolicies: (token?: string | null) => request<PoliciesPayload>('/v1/policies', undefined, token),
   createPolicyDraft: (body: {
     project_id: string

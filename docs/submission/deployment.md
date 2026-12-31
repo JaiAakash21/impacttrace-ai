@@ -4,7 +4,9 @@
 
 The deployed service uses render.free.yaml on deploy/free-render. One free Docker web service in Singapore runs the console, API and worker. One free PostgreSQL 16 instance stores reports and evidence bytes. The database expires January 30, 2027. Export the evidence before expiry. The free service can sleep while idle. [Hosted console](https://impacttrace-ai-free-ftwf.onrender.com)
 
-The owner signed in on the hosted site, linked installation 199492149 and registered JaiAakash21/impacttrace-ai with runner pin 8b9afb677818b21a663f04cb4352873e5a52bbdc in reporting mode. The signed webhook and Actions URL point to the hosted site. The approved policy and fixture still need registration in the hosted workspace before a hosted regression proof.
+The owner signed in on the hosted site, linked installation 199492149 and registered JaiAakash21/impacttrace-ai with runner pin 8b9afb677818b21a663f04cb4352873e5a52bbdc in reporting mode. The signed webhook and Actions URL point to the hosted site. The approved policy and fixture still need registration in the hosted workspace before a hosted regression proof. Use `POST /v1/policies` + `POST /v1/policies/{id}/approve` and `POST /v1/fixtures` (added on `deploy/free-render`) while authenticated as the workspace owner. Retrieve stored PostgreSQL evidence with SHA-256 verification via `GET /v1/runs/{run_id}/artifacts/{artifact_id}`.
+
+**Important expiration note:** Free Render PostgreSQL database `impacttrace-submission-free` expires **January 30, 2027**. Export all evidence bundles, reports, and database backups before expiry.
 
 ## Paid deployment alternative
 

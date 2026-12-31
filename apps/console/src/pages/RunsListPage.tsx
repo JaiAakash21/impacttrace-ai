@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react'
-import { api, formatProvenance } from '../api/client'
+import { api, ApiError, formatProvenance } from '../api/client'
 import { useUiStore } from '../store/uiStore'
 import { StatusBadge } from '../components/StatusBadge'
 
@@ -21,8 +21,11 @@ export function RunsListPage() {
 
   const resetPaging = () => setCursorHistory([])
 
+  const health = useQuery({ queryKey: ['health'], queryFn: api.health, retry: 1 })
+  const connectedAuthRequired = Boolean(health.data?.connected_mode && !authToken)
+
   const runs = useQuery({
-    queryKey: ['runs', { verdict, repoQuery, consumerQuery, prQuery, startedAfter, startedBefore, currentCursor }],
+    queryKey: ['runs', { verdict, repoQuery, consumerQuery, prQuery, startedAfter, startedBefore, currentCursor, authToken }],
     queryFn: () =>
       api.listRuns(
         {
@@ -37,7 +40,8 @@ export function RunsListPage() {
         },
         authToken,
       ),
-    retry: 1,
+    enabled: !connectedAuthRequired,
+    retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 1,
   })
 
   const totalCount = runs.data?.total_count ?? runs.data?.items.length ?? 0
@@ -112,12 +116,20 @@ export function RunsListPage() {
         </div>
       </div>
 
-      {runs.isLoading && <div className="it-card it-sub mt-4">Loading runs…</div>}
-      {runs.isError && (
+      {connectedAuthRequired || (runs.error instanceof ApiError && runs.error.status === 401) ? (
+        <div className="it-card flex flex-wrap items-center justify-between gap-3 mt-4">
+          <span className="it-sub">Sign in with GitHub to view workspace runs.</span>
+          {health.data?.github_oauth_configured && (
+            <a href={api.githubOAuthLoginUrl('/runs')} className="action primary">Sign in with GitHub</a>
+          )}
+        </div>
+      ) : runs.isLoading ? (
+        <div className="it-card it-sub mt-4">Loading runs…</div>
+      ) : runs.isError ? (
         <div role="alert" className="it-banner it-banner-fail mt-4">
           Failed to load runs from the API. Verify the backend server is reachable and your session is active.
         </div>
-      )}
+      ) : null}
       {runs.data && runs.data.items.length === 0 && (
         <div className="it-card it-sub mt-4">
           No matching runs found. Adjust your filters or start an isolated replay from <Link to="/" className="text-primary underline">Start</Link>.

@@ -16,7 +16,13 @@ from urllib.parse import urlencode
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse, StreamingResponse
+from fastapi.responses import (
+    JSONResponse,
+    PlainTextResponse,
+    RedirectResponse,
+    Response,
+    StreamingResponse,
+)
 from pydantic import ValidationError
 from sqlalchemy import case, desc, func, or_, select, text
 from sqlalchemy.orm import Session
@@ -40,6 +46,7 @@ from apps.api.schemas import (
     DemoStartRequest,
     DevLoginRequest,
     LinkInstallationRequest,
+    RegisterFixtureRequest,
     RegisterRepositoryRequest,
     RepoPreflightRequest,
     UpdatePolicyDraftRequest,
@@ -92,12 +99,13 @@ from db.session import Base
 from packages.agents import ModelAdapter, build_model_adapter
 from packages.contracts.digest import sha256_digest
 from packages.contracts.models import (
-    Policy as PolicyContract,
-)
-from packages.contracts.models import (
+    FixtureSnapshot,
     RuleSpec,
 )
-from packages.evidence import ArtifactStore, build_artifact_store
+from packages.contracts.models import (
+    Policy as PolicyContract,
+)
+from packages.evidence import ArtifactStore, ArtifactStoreError, build_artifact_store
 from packages.github import (
     GitHubAppClient,
     WebhookVerificationError,
@@ -189,10 +197,22 @@ def _create_run_record(
             Policy.project_id == project.id,
             Policy.workspace_id == ctx.workspace_id,
             PolicyRevision.version == req.policy_revision,
+            PolicyRevision.status == "approved",
         )
         .order_by(desc(PolicyRevision.created_at))
     )
     if pol_rev is None:
+        pol_rev = session.scalar(
+            select(PolicyRevision)
+            .join(Policy, Policy.id == PolicyRevision.policy_id)
+            .where(
+                Policy.project_id == project.id,
+                Policy.workspace_id == ctx.workspace_id,
+                PolicyRevision.status == "approved",
+            )
+            .order_by(desc(PolicyRevision.created_at))
+        )
+    if pol_rev is None and provenance != "connected_pull_request":
         pol_rev = session.scalar(
             select(PolicyRevision)
             .join(Policy, Policy.id == PolicyRevision.policy_id)
@@ -984,6 +1004,41 @@ def create_app(
             data["report"] = run.report_json
             return data
 
+    @app.get("/v1/runs/{run_id}/artifacts/{artifact_id}")
+    def get_run_artifact(
+        run_id: str,
+        artifact_id: str,
+        authorization: str | None = Header(default=None),
+    ) -> Any:
+        """Retrieve a workspace-scoped evidence artifact with SHA-256 integrity validation."""
+        with session_factory() as s:
+            ctx = _auth(s, authorization)
+            art = s.scalar(
+                select(EvidenceArtifact).where(
+                    EvidenceArtifact.id == artifact_id,
+                    EvidenceArtifact.run_id == run_id,
+                    EvidenceArtifact.workspace_id == ctx.workspace_id,
+                )
+            )
+            if art is None:
+                raise HTTPException(status_code=404, detail="Artifact not found.")
+            try:
+                raw = store.get_bytes(art.storage_key, expected_sha256=art.sha256)
+            except FileNotFoundError as exc:
+                raise HTTPException(status_code=404, detail="Artifact payload missing from storage backend.") from exc
+            except ArtifactStoreError as exc:
+                raise HTTPException(status_code=409, detail=str(exc)) from exc
+            return Response(
+                content=raw,
+                media_type=art.media_type,
+                headers={
+                    "X-Artifact-SHA256": art.sha256,
+                    "X-Artifact-Backend": art.storage_backend,
+                    "X-Artifact-Redacted": str(art.redacted).lower(),
+                    "Cache-Control": "private, no-store",
+                },
+            )
+
     @app.get("/v1/runs/{run_id}/events")
     async def stream_run_events(
         run_id: str,
@@ -1532,6 +1587,115 @@ def create_app(
                     }
                     for w in rows
                 ]
+            }
+
+    # ------------------------------------------------------------------
+    # Frozen reference fixtures
+    # ------------------------------------------------------------------
+
+    @app.get("/v1/fixtures")
+    def list_fixtures(
+        project_id: str | None = Query(default=None),
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        with session_factory() as s:
+            ctx = _auth(s, authorization)
+            stmt = select(Fixture).where(Fixture.workspace_id == ctx.workspace_id)
+            if project_id:
+                proj = _resolve_project(s, ctx, project_id)
+                stmt = stmt.where(Fixture.project_id == proj.id)
+            rows = s.scalars(stmt.order_by(Fixture.created_at.desc())).all()
+            return {
+                "items": [
+                    {
+                        "id": fx.id,
+                        "project_id": fx.project_id,
+                        "slug": fx.slug,
+                        "version": fx.version,
+                        "frozen_clock": fx.frozen_clock.isoformat(),
+                        "random_seed": fx.random_seed,
+                        "currency": fx.currency,
+                        "data": fx.data_json,
+                        "content_digest": fx.content_digest,
+                        "created_at": fx.created_at.isoformat(),
+                    }
+                    for fx in rows
+                ]
+            }
+
+    @app.post("/v1/fixtures", status_code=201)
+    def register_fixture(
+        body: RegisterFixtureRequest,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        frozen_clock = body.frozen_clock if body.frozen_clock.tzinfo else body.frozen_clock.replace(tzinfo=UTC)
+        currency = body.currency.upper()
+        digest = FixtureSnapshot.compute_digest(
+            body.version, frozen_clock, body.random_seed, currency, body.data
+        )
+        if body.expected_digest and body.expected_digest.strip() != digest:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Fixture digest mismatch: computed {digest}, expected {body.expected_digest.strip()}.",
+            )
+        with session_factory() as s:
+            ctx = _auth(s, authorization)
+            require_role(ctx, "maintainer")
+            project = _resolve_project(s, ctx, body.project_id)
+            existing = s.scalar(
+                select(Fixture).where(
+                    Fixture.project_id == project.id,
+                    Fixture.workspace_id == ctx.workspace_id,
+                    Fixture.slug == body.slug,
+                    Fixture.version == body.version,
+                )
+            )
+            if existing is not None:
+                if existing.content_digest != digest:
+                    raise HTTPException(
+                        status_code=409,
+                        detail=f"Fixture '{body.slug}' v{body.version} already exists with a different digest.",
+                    )
+                return {
+                    "id": existing.id,
+                    "project_id": existing.project_id,
+                    "slug": existing.slug,
+                    "version": existing.version,
+                    "content_digest": existing.content_digest,
+                    "status": "already_registered",
+                }
+            fx = Fixture(
+                workspace_id=ctx.workspace_id,
+                project_id=project.id,
+                slug=body.slug,
+                version=body.version,
+                frozen_clock=frozen_clock,
+                random_seed=body.random_seed,
+                currency=currency,
+                data_json=body.data,
+                content_digest=digest,
+            )
+            s.add(fx)
+            s.flush()
+            s.add(
+                AuditLog(
+                    workspace_id=ctx.workspace_id,
+                    project_id=project.id,
+                    actor=ctx.email,
+                    action="fixture_registered",
+                    target_type="fixture",
+                    target_id=fx.id,
+                    after_ref=digest,
+                )
+            )
+            s.commit()
+            return {
+                "id": fx.id,
+                "project_id": fx.project_id,
+                "slug": fx.slug,
+                "version": fx.version,
+                "content_digest": fx.content_digest,
+                "status": "registered",
             }
 
     # ------------------------------------------------------------------

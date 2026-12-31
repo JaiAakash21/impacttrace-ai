@@ -66,15 +66,18 @@ export function StartPage() {
     enabled: Boolean(authToken),
     retry: 0,
   })
+  const connectedAuthRequired = Boolean(health.data?.connected_mode && !authToken)
   const ghStatus = useQuery({
     queryKey: ['github-status', authToken],
     queryFn: () => api.githubStatus(authToken),
-    retry: 1,
+    enabled: !connectedAuthRequired,
+    retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 1,
   })
   const recentRuns = useQuery({
     queryKey: ['runs', 'recent', authToken],
     queryFn: () => api.listRuns({ limit: 5 }, authToken),
-    retry: 1,
+    enabled: !connectedAuthRequired,
+    retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 1,
   })
 
   const activeInstId = selectedInstallId ?? ghStatus.data?.installations.find((i) => i.active)?.installation_id ?? null
@@ -451,8 +454,21 @@ export function StartPage() {
           <h2 id="recent-title">Recent runs</h2>
           <Link to="/runs" className="text-primary font-semibold text-sm">View all runs</Link>
         </div>
-        {recentRuns.isLoading && <div className="it-card it-sub">Loading recent runs…</div>}
-        {recentRuns.isError && <div className="it-banner it-banner-fail">Sign in or verify the API is reachable on port 8000.</div>}
+        {connectedAuthRequired || (recentRuns.error instanceof ApiError && recentRuns.error.status === 401) ? (
+          <div className="it-card flex flex-wrap items-center justify-between gap-3">
+            <span className="it-sub">Sign in with GitHub to inspect your workspace runs and approvals.</span>
+            {health.data?.github_oauth_configured && (
+              <a href={api.githubOAuthLoginUrl('/')} className="action primary">
+                <Github size={16} />
+                <span>Sign in with GitHub</span>
+              </a>
+            )}
+          </div>
+        ) : recentRuns.isLoading ? (
+          <div className="it-card it-sub">Loading recent runs…</div>
+        ) : recentRuns.isError ? (
+          <div className="it-banner it-banner-fail">Could not load runs from the API. Verify the service is reachable.</div>
+        ) : null}
         {recentRuns.data && recentRuns.data.items.length === 0 && (
           <div className="it-card it-sub">
             No executed runs yet. Start a run above or open <Link to="/finding-preview" className="text-primary underline">Sample Finding</Link>.

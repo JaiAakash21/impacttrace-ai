@@ -24,9 +24,13 @@ export function RulesPage() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
 
+  const healthQ = useQuery({ queryKey: ['health'], queryFn: api.health, retry: 1 })
+  const connectedAuthRequired = Boolean(healthQ.data?.connected_mode && !authToken)
   const projectsQ = useQuery({
     queryKey: ['projects', authToken],
     queryFn: () => api.listProjects(authToken),
+    enabled: !connectedAuthRequired,
+    retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 1,
   })
   const meQ = useQuery({
     queryKey: ['auth-me', authToken],
@@ -37,10 +41,18 @@ export function RulesPage() {
   const polQ = useQuery({
     queryKey: ['policies', authToken],
     queryFn: () => api.listPolicies(authToken),
+    enabled: !connectedAuthRequired,
+    retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 1,
   })
 
   const projects = projectsQ.data?.items ?? []
   const activeProject = projects.find((p) => p.slug === selectedProjectSlug) ?? projects[0]
+  const fixQ = useQuery({
+    queryKey: ['fixtures', activeProject?.slug, authToken],
+    queryFn: () => api.listFixtures(activeProject?.slug, authToken),
+    enabled: !connectedAuthRequired && Boolean(activeProject?.slug),
+    retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 1,
+  })
   const visiblePolicies = (polQ.data?.items ?? []).filter(
     (pol) => !activeProject || pol.project_id === activeProject.id,
   )
@@ -233,8 +245,18 @@ export function RulesPage() {
         </section>
       )}
 
-      {polQ.isLoading && <div className="it-card it-sub">Loading rules…</div>}
-      {polQ.isError && <div className="it-banner it-banner-fail">Could not load policies from the API.</div>}
+      {connectedAuthRequired || (polQ.error instanceof ApiError && polQ.error.status === 401) ? (
+        <div className="it-card flex flex-wrap items-center justify-between gap-3">
+          <span className="it-sub">Sign in with GitHub to inspect and approve business rules and reference fixtures.</span>
+          {healthQ.data?.github_oauth_configured && (
+            <a href={api.githubOAuthLoginUrl('/rules')} className="action primary">Sign in with GitHub</a>
+          )}
+        </div>
+      ) : polQ.isLoading ? (
+        <div className="it-card it-sub">Loading rules…</div>
+      ) : polQ.isError ? (
+        <div className="it-banner it-banner-fail">Could not load policies from the API.</div>
+      ) : null}
 
       {polQ.data && (
         <>
@@ -333,6 +355,25 @@ export function RulesPage() {
               ))}
             </section>
           ))}
+
+          <section className="it-card mt-6">
+            <h2 className="mb-3">Frozen reference fixtures</h2>
+            {!fixQ.data || fixQ.data.items.length === 0 ? (
+              <p className="it-sub">No frozen reference fixture registered for the selected project yet.</p>
+            ) : (
+              <ul className="it-rule-list">
+                {fixQ.data.items.map((fx) => (
+                  <li key={fx.id}>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <strong>{fx.slug} · v{fx.version}</strong>
+                      <span className="font-mono text-xs text-secondary">{fx.currency} · seed {fx.random_seed}</span>
+                    </div>
+                    <p className="font-mono text-xs text-secondary mt-1 break-all">{fx.content_digest}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
           <section className="it-grid-2 mt-6">
             <div className="it-card">
