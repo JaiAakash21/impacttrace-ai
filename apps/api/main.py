@@ -265,6 +265,7 @@ def create_app(
     engine = create_db_engine(cfg.database_url)
     session_factory = create_session_factory(engine)
     store = artifact_store or build_artifact_store(
+        engine=engine,
         backend=cfg.artifact_backend,
         local_dir=cfg.local_artifact_dir,
         max_bytes=cfg.artifact_max_bytes,

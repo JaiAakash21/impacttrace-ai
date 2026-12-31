@@ -26,6 +26,7 @@ def main() -> None:
     engine = create_db_engine()
     session_factory = create_session_factory(engine)
     store = build_artifact_store(
+        engine=engine,
         backend=os.environ.get("ARTIFACT_STORAGE_BACKEND", "local"),
         local_dir=Path(os.environ.get("LOCAL_ARTIFACT_DIR", "./artifacts/local-storage")),
         max_bytes=int(os.environ.get("ARTIFACT_MAX_BYTES", str(25 * 1024 * 1024))),
