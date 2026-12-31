@@ -24,7 +24,7 @@ The commerce inputs are controlled fixtures. The source checkouts, HTTP executio
 
 ## Verified engineering checks
 
-Submission revision c096664 passed 50 backend tests with one opt-in Gemini test skipped, Ruff, migrations, the public evaluator benchmark, the frontend build, and a PostgreSQL regression/linked-repair runtime proof in [GitHub CI](https://github.com/JaiAakash21/impacttrace-ai/actions/runs/52909925594). This includes deployment routing and configuration checks. Use current CI for the final revision's totals.
+Submission PR #3 passed 51 backend tests with one opt-in Gemini test skipped, Ruff, migrations, the public evaluator benchmark, the frontend build, and a PostgreSQL regression/linked-repair runtime proof in [GitHub CI](https://github.com/JaiAakash21/impacttrace-ai/actions/runs/52911508257). This includes deployment routing and configuration checks.
 
 Live model inference must be verified after configuring the local Gemini key. The user's earlier Antigravity report is separate from these independently reproduced checks. Do not reuse its token, latency or cost figures as measurements of the final deployment.
 

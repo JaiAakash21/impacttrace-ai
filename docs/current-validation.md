@@ -28,7 +28,7 @@ The isolated local frontend is `http://127.0.0.1:15174` and API is `http://127.0
 
 ## Remaining release gates
 
-1. The owner approved and merged bootstrap PR #1. Trusted workflow ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7 and consumer pin 72ec020d4a7c271978c682ae5948f902ef8f63a1 were registered. Further runner changes require a reviewed immutable pin.
+1. The owner approved and merged bootstrap PR #1. Trusted workflow ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7 and consumer pin 72ec020d4a7c271978c682ae5948f902ef8f63a1 were registered. PR #3 subsequently merged and the owner approved and registered runner 8b9afb677818b21a663f04cb4352873e5a52bbdc.
 2. Live PR #2 produced a Blocked semantic Check with four confirmed findings. Linked consumer verification run_281bf8209ded41319822c3dc4bd01a74 passed all five mandatory scenarios and 15 rule checks. Its separate Repair Verification Check preserves the original blocked semantic Check. Parent digest recomputation matched the stored failing report. See docs/submission/README.md for links.
 3. Configure `GEMINI_API_KEY` locally to reproduce live model-assisted discovery. No Gemini credential was available in this checkout. The user's separate live report remains user-reported.
 4. The submission image built and passed isolated PostgreSQL startup, SPA/API route and UID1000 checks. Render is connected, but its Blueprint plan failed with need_payment_info. Billing setup and a reviewed deployment approval are still required.

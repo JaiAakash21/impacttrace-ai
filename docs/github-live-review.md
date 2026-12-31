@@ -2,7 +2,7 @@
 
 The owner approved the tested bootstrap and it was merged as PR #1 at 7e358a457300c6ad6860f284aedb5b3636149e8f. The installed private App remains restricted to JaiAakash21/impacttrace-ai with read Actions/Contents/Pull requests and write Checks. Reporting mode stays enabled.
 
-The registered reusable workflow is .github/workflows/impacttrace-replay.yml at ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7. The approved baseline manifest pins consumers to 72ec020d4a7c271978c682ae5948f902ef8f63a1. The planned R1–R3 policy and frozen fixture were registered under the authenticated owner.
+The registered reusable workflow is .github/workflows/impacttrace-replay.yml at 8b9afb677818b21a663f04cb4352873e5a52bbdc. The approved baseline manifest pins consumers to 72ec020d4a7c271978c682ae5948f902ef8f63a1. The planned R1–R3 policy and frozen fixture were registered under the authenticated owner.
 
 Live proof PR #2 changes actual provider source. Actions run 52907889965 completed and Check 163798603527 reports Blocked with four confirmed regressions. The original coordinator run is run_a9319284a12d46f68885e275cf958efd.
 
@@ -14,4 +14,4 @@ The isolated local stack uses connected mode, disabled demo/dev login, and a tem
 
 Current live Gemini reproduction remains pending the key. Independent blind benchmark authoring and stronger containment against malicious candidate code remain documented limitations. See the submission package for current validation and release gates.
 
-Submission runner review: the caller now proposes 8b9afb677818b21a663f04cb4352873e5a52bbdc, which adds handling for the socket read timeout observed during the first manual attempt. The registered pin remains ce8b7c1d6b1da35b3756b0fc17c82709df84fbc7 until the owner approves this update. The failed/passing proof records above retain their original identity.
+PR #3 merged and the owner registered 8b9afb677818b21a663f04cb4352873e5a52bbdc in reporting mode. The historical proof records retain their original runner identity.
