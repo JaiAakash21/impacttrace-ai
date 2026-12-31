@@ -1,0 +1,121 @@
+{
+  "environment": "hosted_render_free",
+  "hosted_url": "https://impacttrace-ai-free-ftwf.onrender.com",
+  "render_service_id": "srv-dcr3ftuc6qcc738bgcj0",
+  "deployed_commit": "9c9c4f8df1cf969fc6e74565e3641b3f9722d34e",
+  "deploy_id": "dep-dcr4atmgekts738pcd60",
+  "database_expires_on": "2027-01-30",
+  "repository": "JaiAakash21/impacttrace-ai",
+  "repository_visibility": "PUBLIC",
+  "installation_id": 199492149,
+  "mode": "reporting",
+  "approved_workflow_pin": "8b9afb677818b21a663f04cb4352873e5a52bbdc",
+  "policy": {
+    "policy_id": "pol_eb41ffcc5ecd4c75a7b62dd315886f6e",
+    "revision_id": "polrev_b26403063ec2457d98d66bcdc791b79b",
+    "slug": "policy-commerce-v1",
+    "version": "1.0.0",
+    "status": "approved",
+    "approved_by": "keshvajaiaakash@gmail.com",
+    "content_digest": "sha256:6b189c5b45655d10deae11116dc6a95a89f5ee8bb01b8743b31140997edc273b"
+  },
+  "fixture": {
+    "fixture_id": "fix_96ab9ab1c1b74acab03d39e0c2147e97",
+    "slug": "fixture-cart-v1",
+    "version": "1.0.0",
+    "currency": "INR",
+    "random_seed": 42,
+    "content_digest": "sha256:475b078955fbd2c28e08fe89b2657929dbadbb9ee0c7ee9e846843144238bb5c"
+  },
+  "regression": {
+    "pull_request_url": "https://github.com/JaiAakash21/impacttrace-ai/pull/2",
+    "pull_request_state": "open_draft_unmerged",
+    "base_sha": "d2323949b8c53a5185b132e47c6cb8f5bcd4c1f3",
+    "head_sha": "20ab986fe6c758cfd53c02161f509f2d214c66e7",
+    "run_id": "run_69158166351d441fac50df4aad076c3a",
+    "decision": "block",
+    "decision_label": "Blocked",
+    "mandatory_coverage": "5/5 scenarios, 15 rule checks evaluated, 0 missing",
+    "replay_duration_seconds": 69.82,
+    "actions_run_id": 52962915147,
+    "actions_url": "https://github.com/JaiAakash21/impacttrace-ai/actions/runs/52962915147",
+    "check_run_id": 163980462161,
+    "check_name": "ImpactTrace AI — Semantic Compatibility",
+    "check_conclusion": "failure",
+    "check_url": "https://github.com/JaiAakash21/impacttrace-ai/runs/163980462161",
+    "gemini_model": "gemini:gemini-3.5-flash-lite",
+    "gemini_total_tokens": 3733,
+    "gemini_measured_cost_usd": 0.00275,
+    "gemini_notes": "Transient Gemini 503 UNAVAILABLE affected change_analyst, impact_mapper, and probe_designer; deterministic replay still ran and blocked; skeptic and repair_agent completed.",
+    "artifacts_verified_post_restart": [
+      {
+        "artifact_id": "art_4f2ba277a8704be4a6b5a8b8304ba029",
+        "filename": "evidence_bundle.v1.json",
+        "backend": "postgres",
+        "size_bytes": 164115,
+        "redacted": true,
+        "sha256": "sha256:742aad2f36b9d418674e507a9da2fcb1eb2205a1129c73877ee6b4eb36722c42",
+        "http_status": 200
+      },
+      {
+        "artifact_id": "art_d75d7ec9398e411cbb503247595eb197",
+        "filename": "report.v1.json",
+        "backend": "postgres",
+        "size_bytes": 47782,
+        "redacted": true,
+        "sha256": "sha256:d92efb7fb934343357c532bb71c297f98f1f38d02d41b74fff4b98ffb9582a87",
+        "http_status": 200
+      }
+    ]
+  },
+  "repair": {
+    "parent_run_id": "run_69158166351d441fac50df4aad076c3a",
+    "run_id": "run_0451f6168b774fe0ad835dad813e704c",
+    "fix_target": "consumer",
+    "fixed_consumer_sha": "a59a75ce498bab9059b8f3e37b27080342d5ba6c",
+    "decision": "pass",
+    "decision_label": "No violation found",
+    "cleared": true,
+    "mandatory_coverage": "5/5 scenarios, 15 rule checks passed",
+    "replay_duration_seconds": 125.82,
+    "report_digest": "sha256:46d3514d1604cf6dde629c3d1c65b6de63c9defe594727233d1cd8c25c24214a",
+    "actions_run_id": 52963535808,
+    "actions_url": "https://github.com/JaiAakash21/impacttrace-ai/actions/runs/52963535808",
+    "check_run_id": 163982389985,
+    "check_name": "ImpactTrace AI — Repair Verification",
+    "check_conclusion": "success",
+    "check_url": "https://github.com/JaiAakash21/impacttrace-ai/runs/163982389985",
+    "gemini_model": "gemini:gemini-3.5-flash-lite",
+    "gemini_total_tokens": 2361,
+    "gemini_measured_cost_usd": 0.00187,
+    "gemini_notes": "change_analyst, probe_designer, and skeptic completed; impact_mapper was strictly rejected for citing unknown evidence IDs; repair_agent skipped.",
+    "artifacts_verified_post_restart": [
+      {
+        "artifact_id": "art_380c294de5eb4e0bbe5ad224ab2b9169",
+        "filename": "evidence_bundle.v1.json",
+        "backend": "postgres",
+        "size_bytes": 165503,
+        "redacted": true,
+        "sha256": "sha256:9df73767689070ee85eca670491828562cb674b4b6e9b9eb7dd95385763534a3",
+        "http_status": 200
+      },
+      {
+        "artifact_id": "art_bc61b9f6d68445ec83949968a0d85678",
+        "filename": "report.v1.json",
+        "backend": "postgres",
+        "size_bytes": 31667,
+        "redacted": true,
+        "sha256": "sha256:db9c285d72e06d50f88956831f04ff3a134ec1ebada0479174a49807f75e5ac4",
+        "http_status": 200
+      }
+    ]
+  },
+  "restart_verification": {
+    "action": "Render Manual Deploy -> Restart service",
+    "event_time_local": "2026-12-31 17:53 IST",
+    "new_container_id": "fz95j",
+    "parent_verdict_preserved_as_blocked": true,
+    "policy_and_fixture_intact": true,
+    "all_four_postgres_artifacts_sha256_verified": true
+  }
+}
