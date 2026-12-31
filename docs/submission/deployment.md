@@ -1,6 +1,10 @@
 # Deployment and judge setup
 
-## Render deployment
+## Free submission instance
+
+The deployed service uses render.free.yaml on deploy/free-render. One free Docker web service in Singapore runs the console, API and worker. One free PostgreSQL 16 instance stores reports and evidence bytes. The database expires January 30, 2027. Export the evidence before expiry. The free service can sleep while idle. [Hosted console](https://impacttrace-ai-free-ftwf.onrender.com)
+
+## Paid deployment alternative
 
 `render.yaml` plans one Docker web service in Singapore, one persistent evidence disk and a PostgreSQL 16 database. The public origin serves both console and API. `ops/start_submission.py` normalizes the database URL, requires deployment secrets, disables local login/demo privileges, derives OAuth/cross-origin settings, migrates the database, drops privileges and supervises API plus worker.
 

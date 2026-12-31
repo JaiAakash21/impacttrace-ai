@@ -26,7 +26,9 @@ The commerce inputs are controlled fixtures. The source checkouts, HTTP executio
 
 Submission PR #3 passed 51 backend tests with one opt-in Gemini test skipped, Ruff, migrations, the public evaluator benchmark, the frontend build, and a PostgreSQL regression/linked-repair runtime proof in [GitHub CI](https://github.com/JaiAakash21/impacttrace-ai/actions/runs/52911508257). This includes deployment routing and configuration checks.
 
-Live model inference must be verified after configuring the local Gemini key. The user's earlier Antigravity report is separate from these independently reproduced checks. Do not reuse its token, latency or cost figures as measurements of the final deployment.
+In the separate live controlled checkout run, all five roles completed with gemini-3.5-flash-lite. The run used 3,671 input tokens and 945 output tokens over 85.5 seconds. It executed 20 baseline/candidate attempts, admitted zero extra scenario pairs, and the deterministic evaluator returned Blocked. [Run receipt](live-gemini.json)
+
+The public console and database readiness endpoint returned HTTP 200. The hosted database stores evidence bodies as well as run metadata. [Hosted console](https://impacttrace-ai-free-ftwf.onrender.com)
 
 The event asks for a running or inspectable build, repository/architecture access, an end-to-end video, and architecture/setup notes. These files prepare those deliverables; the final live URL, recorded video and judge access must be verified before submission. [Official requirements](https://zyrelyx-global-ai-hackathon.devpost.com/)
 
