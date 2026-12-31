@@ -11,7 +11,8 @@ Use observed results to close these items. This file does not assert that pendin
 - [ ] Local Gemini key configured and current live agent execution recorded with measured role/probe results.
 - [x] Submission deployment image built; isolated PostgreSQL readiness, SPA deep links and unprivileged startup passed. PR #3 merged and its runner pin was registered.
 - [ ] Render plan approved, secret values configured, public service deployed and restart persistence checked.
-- [ ] Hosted App callback/webhook/Actions URL updated and hosted connected proof passed.
+- [x] Hosted App callback, webhook, Actions URL, owner login, installation and repository registration verified.
+- [ ] Approve policy in hosted workspace and run connected regression proof.
 - [ ] Judge access to source and evidence verified without sharing owner credentials.
 - [x] Silent proof walkthrough captured locally with real connected reports, plus desktop/mobile screenshots.
 - [ ] Final video uploaded and its judge-visible link verified; add narration/live model trace if required.
