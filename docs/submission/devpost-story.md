@@ -40,4 +40,4 @@ Python, FastAPI, PostgreSQL, SQLite, SQLAlchemy, Alembic, Pydantic, Google Gemin
 
 ## Final fields to verify
 
-Use the deployed service URL and uploaded walkthrough URL after they are verified. Include every team member in the Devpost team. Provide judges access to the private repository or an explicitly approved source distribution. Do not state the linked repair cleared or cite live model metrics until its evidence is recorded.
+Use the deployed service URL and uploaded walkthrough URL after they are verified. Include every team member in the Devpost team. Provide judges access to the private repository or an explicitly approved source distribution. The linked repair cleared in the recorded GitHub proof. Live model metrics remain unverified until the local key is configured.

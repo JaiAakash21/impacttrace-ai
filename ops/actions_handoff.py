@@ -46,7 +46,7 @@ def prepare_context(body, token):
             transient = error.code in {429, 502, 503, 504}
             if (not waiting and not transient) or attempt == 89 or time.monotonic() >= deadline:
                 raise RuntimeError(f"Run preparation rejected: {code or 'HTTP_' + str(error.code)}") from None
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError):
             if attempt == 89 or time.monotonic() >= deadline:
                 raise RuntimeError("Run preparation unavailable after bounded retries") from None
         time.sleep(2)

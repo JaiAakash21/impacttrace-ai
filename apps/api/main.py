@@ -914,8 +914,11 @@ def create_app(
             vlinks = s.scalars(
                 select(VerificationRun).where(
                     or_(VerificationRun.parent_run_id == run.id, VerificationRun.verification_run_id == run.id)
-                )
+                ).order_by(VerificationRun.created_at.desc(), VerificationRun.id.desc())
             ).all()
+            verification_phases = dict(s.execute(select(InvestigationRun.id, InvestigationRun.phase).where(
+                InvestigationRun.id.in_([v.verification_run_id for v in vlinks]),
+            )).all()) if vlinks else {}
             data = _serialize_run_summary(run)
             data["findings"] = [
                 {
@@ -972,6 +975,7 @@ def create_app(
                     "verification_run_id": v.verification_run_id,
                     "fix_digest": v.fix_digest,
                     "cleared": v.cleared,
+                    "phase": verification_phases.get(v.verification_run_id),
                     "result": v.result_json,
                 }
                 for v in vlinks

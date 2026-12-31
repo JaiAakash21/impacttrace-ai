@@ -167,6 +167,7 @@ export interface RunDetail extends RunSummary {
     verification_run_id: string
     fix_digest: string
     cleared: boolean | null
+    phase?: string
     result: {
       original_case_passed: boolean
       control_case_passed: boolean

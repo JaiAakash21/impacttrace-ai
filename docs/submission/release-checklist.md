@@ -6,14 +6,15 @@ Use observed results to close these items. This file does not assert that pendin
 - [x] Real provider-source regression PR opened separately from the product code.
 - [x] Actions prepare/replay/handoff completed and server published a Blocked semantic Check.
 - [x] PostgreSQL runtime regression/repair proof passed in CI.
-- [x] Reviewed bootstrap CI passed 48 tests, frontend build, lint, migrations and public evaluator benchmark.
-- [ ] Linked connected consumer repair has a completed independent result with unchanged parent digest.
+- [x] Submission CI passed 50 tests, frontend build, lint, migrations and public evaluator benchmark.
+- [x] Linked connected consumer repair has a completed independent result with unchanged parent digest.
 - [ ] Local Gemini key configured and current live agent execution recorded with measured role/probe results.
-- [ ] Submission deployment changes tested and reviewed at their final commit.
+- [x] Submission deployment image built; isolated PostgreSQL readiness, SPA deep links and unprivileged startup passed. Source review remains in PR #3.
 - [ ] Render plan approved, secret values configured, public service deployed and restart persistence checked.
 - [ ] Hosted App callback/webhook/Actions URL updated and hosted connected proof passed.
 - [ ] Judge access to source and evidence verified without sharing owner credentials.
-- [ ] Walkthrough video recorded, uploaded and tested as a judge would open it.
+- [x] Silent proof walkthrough captured locally with real connected reports, plus desktop/mobile screenshots.
+- [ ] Final video uploaded and its judge-visible link verified; add narration/live model trace if required.
 - [ ] Devpost story, live build URL, source link, video and architecture/setup notes filled.
 - [ ] All team members listed and third-party/AI assistance disclosure included.
 - [ ] Owner reviews the final entry and submits it.
