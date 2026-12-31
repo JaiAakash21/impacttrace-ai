@@ -40,4 +40,4 @@ Python, FastAPI, PostgreSQL, SQLite, SQLAlchemy, Alembic, Pydantic, Google Gemin
 
 ## Final fields to verify
 
-Use the deployed service URL and uploaded walkthrough URL after they are verified. Include every team member in the Devpost team. Provide judges access to the private repository or an explicitly approved source distribution. The linked repair cleared in the recorded GitHub proof. Live model metrics remain unverified until the local key is configured.
+The public console is https://impacttrace-ai-free-ftwf.onrender.com. Include every team member in the Devpost team and provide judges access to the private repository or an approved source distribution. The linked repair cleared in the recorded GitHub proof. A separate controlled live run completed all five Gemini roles in 85.5 seconds with 3,671 input and 945 output tokens. The hosted workspace policy and hosted regression proof are still pending.
